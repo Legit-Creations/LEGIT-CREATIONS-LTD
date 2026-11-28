@@ -17,6 +17,22 @@ const Hero = () => {
 
       <div className="mx-auto grid min-h-[calc(100svh-var(--lgc-header-height,113px)-10px)] w-full max-w-[1320px] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-center gap-1 px-5 pb-2 sm:px-8 sm:pb-5 lg:min-h-[calc(100svh-var(--lgc-header-height,113px)-18px)] lg:grid-cols-[0.9fr_1.1fr] lg:grid-rows-1 lg:gap-0 lg:px-12 lg:py-8 xl:px-16">
         <div className="relative z-10 flex flex-col items-start pt-1 sm:pt-3 lg:py-8">
+          <div className="mb-6 flex items-center gap-4 sm:mb-8 lg:mb-10">
+            <Image
+              src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/logonobkg.png"
+              alt="Legit Creations"
+              width={176}
+              height={64}
+              priority
+              sizes="(max-width: 639px) 132px, 160px"
+              className="h-auto w-[132px] object-contain sm:w-[160px]"
+            />
+            <span aria-hidden="true" className="h-9 w-px bg-[#290F05]/20" />
+            <p className="m-0 max-w-[150px] font-[var(--font-inter)] text-[9px] font-semibold uppercase leading-[1.65] tracking-[0.16em] text-[#76513D] sm:max-w-[180px] sm:text-[10px]">
+              Efficiency is the product
+            </p>
+          </div>
+
           <div className="mb-4 flex items-center gap-3 sm:mb-6 lg:mb-8">
             <span className="h-px w-8 bg-[#D98A41]" />
             <p className="m-0 font-[var(--font-inter)] text-[10px] font-semibold uppercase tracking-[0.24em] text-[#76513D] sm:text-[11px]">
