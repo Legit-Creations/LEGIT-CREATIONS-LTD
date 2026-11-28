@@ -157,63 +157,6 @@ export default function Header() {
     };
   }, []);
 
-  // Keep the active navigation item synchronized with the section occupying
-  // at least 20% of the viewport. The hero intentionally has no nav item.
-  useEffect(() => {
-    let frameId = 0;
-    let previousScrollY = window.scrollY;
-
-    const updateActiveSection = () => {
-      if (frameId) return;
-
-      frameId = window.requestAnimationFrame(() => {
-        frameId = 0;
-        const viewportHeight = window.innerHeight;
-        const minimumVisibleHeight = viewportHeight * 0.2;
-        const visibleSections = navItems
-          .map((item) => {
-            const section = document.getElementById(item.href.slice(1));
-            if (!section) return null;
-
-            const rect = section.getBoundingClientRect();
-            const visibleTop = Math.max(0, rect.top);
-            const visibleBottom = Math.min(viewportHeight, rect.bottom);
-            const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-
-            return {
-              href: item.href,
-              visibleHeight,
-              centerDistance: Math.abs((visibleTop + visibleBottom) / 2 - viewportHeight / 2),
-            };
-          })
-          .filter(
-            (section): section is NonNullable<typeof section> =>
-              section !== null && section.visibleHeight >= minimumVisibleHeight,
-          )
-          .sort(
-            (a, b) =>
-              b.visibleHeight - a.visibleHeight ||
-              a.centerDistance - b.centerDistance,
-          );
-
-        const nextActiveLink = visibleSections[0]?.href ?? null;
-        setActiveLink((current) =>
-          current === nextActiveLink ? current : nextActiveLink,
-        );
-      });
-    };
-
-    updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection);
-
-    return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      window.removeEventListener('resize', updateActiveSection);
-      if (frameId) window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
   // Track the section occupying at least 20% of the viewport.
   // The hero intentionally has no matching navigation item.
   useEffect(() => {
