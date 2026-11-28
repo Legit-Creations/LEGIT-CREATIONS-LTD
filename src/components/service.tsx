@@ -216,7 +216,7 @@ export default function Services() {
                   {service.title}
                 </h3>
 
-                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.8] text-[#634B3F] sm:text-[15px]">
+                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.5] text-[#634B3F] sm:text-[15px]">
                   {service.description}
                 </p>
 
