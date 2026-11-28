@@ -185,7 +185,6 @@ export default function Services() {
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1180px) 45vw, 500px"
                   priority={index === 0}
-                  loading={index === 0 ? "eager" : "lazy"}
                   className="object-cover transition-transform duration-700 ease-out hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
                 />
               </div>
