@@ -161,6 +161,7 @@ export default function Header() {
   // The hero intentionally has no matching navigation item.
   useEffect(() => {
     let frameId = 0;
+    let previousScrollY = window.scrollY;
 
     const updateActiveSection = () => {
       if (frameId) return;
