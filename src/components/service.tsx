@@ -171,7 +171,7 @@ export default function Services() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#9A6033]">
               Thoughtful execution. Meaningful outcomes.
             </p>
-            <p className="text-[15px] leading-[1.8] text-[#563D32] sm:text-base">
+            <p className="text-[15px] leading-[1.6] text-[#563D32] sm:text-base">
               A deliberately small, senior-led team — with no junior handoffs.
               We design and develop digital products that solve real business
               problems, from business websites to complex web and commercial
