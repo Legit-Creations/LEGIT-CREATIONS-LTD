@@ -161,6 +161,7 @@ export default function Header() {
   // at least 20% of the viewport. The hero intentionally has no nav item.
   useEffect(() => {
     let frameId = 0;
+    let previousScrollY = window.scrollY;
 
     const updateActiveSection = () => {
       if (frameId) return;
@@ -223,6 +224,12 @@ export default function Header() {
 
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
+        const currentScrollY = window.scrollY;
+        const scrollDirection =
+          currentScrollY > previousScrollY ? 1 :
+          currentScrollY < previousScrollY ? -1 : 0;
+        previousScrollY = currentScrollY;
+
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
         const minimumVisibleHeight = viewportHeight * 0.2;
 
@@ -250,18 +257,23 @@ export default function Header() {
           })
           .filter(
             (section): section is NonNullable<typeof section> => section !== null,
-          )
-          .sort((a, b) => {
-            if (Math.abs(a.visibleHeight - b.visibleHeight) > 1) {
-              return b.visibleHeight - a.visibleHeight;
-            }
-            if (Math.abs(a.midpointDistance - b.midpointDistance) > 1) {
-              return a.midpointDistance - b.midpointDistance;
-            }
-            return a.top - b.top;
-          });
+          );
 
-        const nextActiveLink = visibleSections[0]?.href ?? '';
+        // While moving down, the next section takes over as soon as it
+        // occupies 20% of the viewport. Moving up applies the same rule
+        // in reverse, so the previous section reactivates at 20%.
+        const nextActiveLink =
+          scrollDirection > 0
+            ? visibleSections.at(-1)?.href ?? ''
+            : scrollDirection < 0
+              ? visibleSections[0]?.href ?? ''
+              : visibleSections.reduce(
+                  (best, section) =>
+                    !best || section.visibleHeight > best.visibleHeight
+                      ? section
+                      : best,
+                  null as (typeof visibleSections)[number] | null,
+                )?.href ?? '';
         setActiveLink((current) =>
           current === nextActiveLink ? current : nextActiveLink,
         );
