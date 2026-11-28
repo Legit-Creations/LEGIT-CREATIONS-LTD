@@ -33,18 +33,13 @@ const Hero = () => {
             </p>
           </div>
 
-          <div className="mb-4 flex items-center gap-3 sm:mb-6 lg:mb-8">
-            <span className="h-px w-8 bg-[#D98A41]" />
-            <p className="m-0 font-[var(--font-inter)] text-[10px] font-semibold uppercase tracking-[0.24em] text-[#76513D] sm:text-[11px]">
-              Independent digital studio
-            </p>
-          </div>
-
           <h1 className="sr-only">Legit Creations — digital product engineering, commerce solutions and intelligent systems</h1>
 
-          <p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(1rem,1.5vw,1.18rem)] leading-[1.75] text-[#634B3F] sm:leading-[1.85]">
-            We turn business ideas into thoughtful digital products, commerce experiences and intelligent systems — designed to help businesses move forward.
-          </p>
+<p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(1rem,1.5vw,1.18rem)] leading-[1.45] text-[#634B3F] sm:leading-[1.55]">
+  LEGIT CREATIONS LTD. is a West African technology startup in the Information &amp; Communication sector, focused on computer/software programming, consultancy, and related activities.
+  <br />
+  We build custom software, online shops, and smart systems that help solo founders, registered businesses, and growing companies serve their customers better and work more efficiently online.
+</p>
 
           <div className="mt-6 flex w-full max-w-[540px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-[#290F05]/15 pt-4 sm:mt-9 sm:gap-x-6 sm:pt-5 lg:mt-12 lg:pt-6">
             <div className="flex items-center gap-3">
