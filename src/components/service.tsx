@@ -202,7 +202,7 @@ export default function Services() {
             </h3>
           </div>
           <Link
-            href="/get-a-quote"
+            href="/contact"
             className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-6 border border-[#290F05] px-6 py-3 text-[11px] font-semibold tracking-[0.08em] text-[#290F05] transition-colors duration-300 hover:border-[#D98A41] hover:bg-[#D98A41] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none"
           >
             <span>Get a quote</span>
