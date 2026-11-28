@@ -35,7 +35,7 @@ const Hero = () => {
 
           <h1 className="sr-only">Legit Creations — digital product engineering, commerce solutions and intelligent systems</h1>
 
-<p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(1rem,1.5vw,1.18rem)] leading-[1.45] text-[#634B3F] sm:leading-[1.55]">
+<p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(0.875rem,1.1vw,1rem)] leading-[1.45] text-[#634B3F] sm:leading-[1.55]">
   LEGIT CREATIONS LTD. is a West African technology startup in the Information &amp; Communication sector, focused on computer/software programming, consultancy, and related activities.
   <br />
   We build custom software, online shops, and smart systems that help solo founders, registered businesses, and growing companies serve their customers better and work more efficiently online.
