@@ -7,6 +7,7 @@ import {
   AnimatePresence,
   motion,
   useReducedMotion,
+  type Variants,
 } from "framer-motion";
 
 const services = [
@@ -100,7 +101,7 @@ function CloseIcon() {
   );
 }
 
-const reveal = {
+const reveal: Variants = {
   hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
