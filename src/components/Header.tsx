@@ -207,16 +207,16 @@ export default function Header() {
         // in reverse, so the previous section reactivates at 20%.
         const nextActiveLink =
           scrollDirection > 0
-            ? visibleSections.at(-1)?.href ?? ''
+            ? visibleSections.at(-1)?.href ?? null
             : scrollDirection < 0
-              ? visibleSections[0]?.href ?? ''
+              ? visibleSections[0]?.href ?? null
               : visibleSections.reduce(
                   (best, section) =>
                     !best || section.visibleHeight > best.visibleHeight
                       ? section
                       : best,
                   null as (typeof visibleSections)[number] | null,
-                )?.href ?? '';
+                 )?.href ?? null;
         setActiveLink((current) =>
           current === nextActiveLink ? current : nextActiveLink,
         );
