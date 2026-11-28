@@ -213,6 +213,72 @@ export default function Header() {
     };
   }, []);
 
+  // Track the section occupying at least 20% of the viewport.
+  // The hero intentionally has no matching navigation item.
+  useEffect(() => {
+    let frameId = 0;
+
+    const updateActiveSection = () => {
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const minimumVisibleHeight = viewportHeight * 0.2;
+
+        const visibleSections = navItems
+          .map((item) => {
+            const sectionId = item.href.slice(1);
+            const section = document.getElementById(sectionId);
+            if (!section) return null;
+
+            const rect = section.getBoundingClientRect();
+            const visibleTop = Math.max(0, rect.top);
+            const visibleBottom = Math.min(viewportHeight, rect.bottom);
+            const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+
+            if (visibleHeight < minimumVisibleHeight) return null;
+
+            return {
+              href: item.href,
+              visibleHeight,
+              midpointDistance: Math.abs(
+                (visibleTop + visibleBottom) / 2 - viewportHeight / 2,
+              ),
+              top: rect.top,
+            };
+          })
+          .filter(
+            (section): section is NonNullable<typeof section> => section !== null,
+          )
+          .sort((a, b) => {
+            if (Math.abs(a.visibleHeight - b.visibleHeight) > 1) {
+              return b.visibleHeight - a.visibleHeight;
+            }
+            if (Math.abs(a.midpointDistance - b.midpointDistance) > 1) {
+              return a.midpointDistance - b.midpointDistance;
+            }
+            return a.top - b.top;
+          });
+
+        const nextActiveLink = visibleSections[0]?.href ?? '';
+        setActiveLink((current) =>
+          current === nextActiveLink ? current : nextActiveLink,
+        );
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   useEffect(() => {
     const navList = navListRef.current;
     if (!navList) return;
