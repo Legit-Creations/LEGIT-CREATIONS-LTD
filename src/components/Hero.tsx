@@ -1,57 +1,36 @@
 'use client';
 
 import Image from "next/image";
-import Link from "next/link";
 
 const Hero = () => {
   return (
     <section
       id="hero"
       aria-label="Legit Creations introduction"
-      className="relative isolate flex min-h-[calc(100svh-var(--lgc-header-height,113px))] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+18px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+28px)]"
+      className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+10px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+18px)]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#D98A41]/[0.075] blur-[90px]" />
-        <div className="absolute -bottom-64 -left-40 h-[34rem] w-[34rem] rounded-full bg-[#A76536]/[0.055] blur-[100px]" />
+        <div className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#D98A41]/[0.055] blur-[90px]" />
+        <div className="absolute -bottom-64 -left-40 h-[34rem] w-[34rem] rounded-full bg-[#A76536]/[0.045] blur-[100px]" />
         <div className="absolute inset-x-0 top-0 h-px bg-[#290F05]/[0.08]" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-2 px-5 pb-7 sm:px-8 sm:pb-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-0 lg:px-12 xl:px-16">
-        <div className="relative z-10 flex flex-col items-start pt-3 sm:pt-5 lg:py-12">
-          <div className="mb-7 flex items-center gap-3 sm:mb-9">
+      <div className="mx-auto grid min-h-[calc(100svh-var(--lgc-header-height,113px)-10px)] w-full max-w-[1320px] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-center gap-1 px-5 pb-2 sm:px-8 sm:pb-5 lg:min-h-[calc(100svh-var(--lgc-header-height,113px)-18px)] lg:grid-cols-[0.9fr_1.1fr] lg:grid-rows-1 lg:gap-0 lg:px-12 lg:py-8 xl:px-16">
+        <div className="relative z-10 flex flex-col items-start pt-1 sm:pt-3 lg:py-8">
+          <div className="mb-4 flex items-center gap-3 sm:mb-6 lg:mb-8">
             <span className="h-px w-8 bg-[#D98A41]" />
             <p className="m-0 font-[var(--font-inter)] text-[10px] font-semibold uppercase tracking-[0.24em] text-[#76513D] sm:text-[11px]">
               Independent digital studio
             </p>
           </div>
 
-          <h1 className="mb-6 max-w-[700px] font-[var(--font-questrial)] text-[clamp(2.75rem,6.2vw,5.65rem)] leading-[0.99] font-normal tracking-[-0.055em] text-[#290F05]">
-            Digital experiences,
-            <span className="mt-1 block text-[#A76536]">engineered for what’s next.</span>
-          </h1>
+          <h1 className="sr-only">Legit Creations — digital product engineering, commerce solutions and intelligent systems</h1>
 
-          <p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(0.94rem,1.35vw,1.08rem)] leading-[1.85] text-[#634B3F]">
+          <p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(1rem,1.5vw,1.18rem)] leading-[1.75] text-[#634B3F] sm:leading-[1.85]">
             We turn business ideas into thoughtful digital products, commerce experiences and intelligent systems — designed to help businesses move forward.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10">
-            <Link
-              href="#services"
-              className="group inline-flex min-h-12 items-center justify-center gap-4 rounded-full bg-[#290F05] px-6 py-3 font-[var(--font-inter)] text-[13px] font-medium text-[#F8F4EF] transition-colors duration-200 hover:bg-[#4A281A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none"
-            >
-              Explore our services
-              <span aria-hidden="true" className="text-base transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none">→</span>
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#290F05]/25 px-6 py-3 font-[var(--font-inter)] text-[13px] font-medium text-[#290F05] transition-colors duration-200 hover:border-[#A76536] hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none"
-            >
-              Start a conversation
-              <span aria-hidden="true" className="text-base">↗</span>
-            </Link>
-          </div>
-
-          <div className="mt-10 flex w-full max-w-[540px] flex-wrap items-center gap-x-6 gap-y-4 border-t border-[#290F05]/15 pt-5 sm:mt-14 sm:pt-6">
+          <div className="mt-6 flex w-full max-w-[540px] flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#290F05]/15 pt-4 sm:mt-9 sm:gap-x-6 sm:pt-5 lg:mt-12 lg:pt-6">
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="h-8 w-px bg-[#A76536]/70" />
               <div>
@@ -76,18 +55,18 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-[680px] items-center justify-center lg:min-h-[min(76vh,760px)] lg:max-w-none">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-[10%] rounded-full bg-[#D8B99F]/20 blur-[70px]" />
+        <div className="relative mx-auto flex h-full min-h-[30svh] max-h-[43svh] w-full max-w-[680px] items-center justify-center lg:min-h-0 lg:max-h-none lg:max-w-none">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-[12%] rounded-full bg-[#D8B99F]/15 blur-[70px]" />
           <Image
             src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/hero-abs-design.png"
             alt="Abstract 3D sculpture of interwoven copper and glass forms"
             width={1024}
             height={1024}
-            sizes="(max-width: 1023px) min(92vw, 680px), 54vw"
+            sizes="(max-width: 1023px) min(86vw, 560px), 54vw"
             priority
             fetchPriority="high"
             draggable={false}
-            className="relative z-[1] h-auto w-full max-w-[680px] object-contain drop-shadow-[0_24px_32px_rgba(74,40,26,0.07)]"
+            className="relative z-[1] h-full max-h-[43svh] w-auto max-w-full object-contain drop-shadow-[0_20px_28px_rgba(74,40,26,0.055)] lg:h-auto lg:max-h-none lg:w-full lg:max-w-[680px]"
           />
         </div>
       </div>
