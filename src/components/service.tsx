@@ -16,7 +16,7 @@ const services = [
     eyebrow: "Design & Development",
     title: "Digital Product Engineering",
     description:
-      "Turning ideas and business requirements into thoughtfully designed and developed digital products.",
+      "You bring the idea  whilst we introduce the requirements, and they become thoughtfully designed and developed digital products — websites that work, web apps people actually use, and systems that make your everyday work simpler.",
     tags: ["Product Strategy", "UI/UX Design", "Web Development", "Digital Products", "Landing Pages"],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/digital-service.png",
     imageAlt: "Digital product design and software engineering",
@@ -27,7 +27,7 @@ const services = [
     eyebrow: "Digital Commerce",
     title: "Commerce Solutions",
     description:
-      "Building digital commerce experiences that help businesses present, manage and sell their products and services online.",
+      "Talk about Commerce platforms built as all-in-one SaaS, open-source, or headless and custom builds — with storefront, checkout and secure payments through Paystack, Flutterwave and Stripe, plus inventory, fulfilment, marketing and customer support in one system. get a solution from Us (LGC)",
     tags: ["E-commerce", "Digital Storefronts", "Product Catalogues", "Online Shopping", "Commerce Platforms"],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/commerce-service.png",
     imageAlt: "Digital commerce storefront and online shopping experience",
@@ -38,7 +38,7 @@ const services = [
     eyebrow: "Systems & Integration",
     title: "Intelligent Systems & Automation",
     description:
-      "Connecting AI capabilities, automations and digital systems to simplify operations and improve how businesses work.",
+      "Our first class developer team boasts master hands-on skills in creating Intelligent systems combining AI, machine learning and automation to handle repetitive work, analyse data and streamline operations — workflow automation across CRM, ERP, finance, HR and support, AI agents for routing, drafting and decision support, and intelligent document processing for invoices, forms and records.",
     tags: ["AI Integration", "Workflow Automation", "Systems Setup", "Intelligent Apps", "Business Integration"],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/integration-service.png",
     imageAlt: "Connected digital systems and intelligent automation",
