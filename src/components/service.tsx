@@ -152,15 +152,28 @@ export default function Services() {
             </h2>
           </div>
 
-          <div className="max-w-[470px] md:justify-self-end md:pb-1">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A765F]">
+          <div className="max-w-[500px] md:justify-self-end md:pb-1">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A765F]">
               Thoughtful execution. Meaningful outcomes.
             </p>
-            <p className="text-[15px] leading-[1.75] text-[#634B3F] sm:text-base">
-              We help businesses turn ideas into useful digital experiences — from
-              well-crafted products and commerce platforms to connected systems
-              that make everyday work simpler.
-            </p>
+            <div className="space-y-3 text-[14px] leading-[1.5] tracking-[0.01em] text-[#634B3F] sm:text-[15px]">
+              <p>You have an idea. We turn it into something real.</p>
+              <p>
+                We listen to what your business needs. We design it clearly. We
+                build it properly. We connect it to the tools you already use.
+              </p>
+              <p>
+                We build websites that work. We build web apps people can actually
+                use. We build online stores that sell. We build systems that make
+                your everyday work simpler.
+              </p>
+              <p>
+                Read through our service list below to see what{" "}
+                <strong className="rounded-sm bg-[#E4D5C7] px-1.5 py-0.5 font-semibold text-[#290F05]">
+                  LGC can offer you today.
+                </strong>
+              </p>
+            </div>
           </div>
         </motion.div>
 
@@ -186,7 +199,7 @@ export default function Services() {
                   {service.title}
                 </h3>
 
-                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.7] text-[#634B3F] sm:text-[15px]">
+                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.5] text-[#634B3F] sm:text-[15px]">
                   {service.description}
                 </p>
 
