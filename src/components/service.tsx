@@ -203,10 +203,12 @@ export default function Services() {
                   {service.description}
                 </p>
 
-                <ul aria-label={`${service.title} capabilities`} className="mt-5 flex max-w-[540px] flex-wrap gap-x-2 gap-y-2 text-[10px] font-medium text-[#80695B] sm:text-[11px]">
-                  {service.tags.map((tag, tagIndex) => (
-                    <li key={tag} className="inline-flex items-center gap-2">
-                      {tagIndex > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#C18A5D]/70" />}
+                <ul aria-label={`${service.title} capabilities`} className="mt-6 flex max-w-[560px] flex-wrap gap-2">
+                  {service.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="inline-flex min-h-8 items-center rounded-full bg-[#E9E3DC] px-3 py-1.5 text-[10px] font-medium leading-none tracking-[0.01em] text-[#634B3F] transition-colors duration-200 hover:bg-[#DED3C8] sm:text-[11px]"
+                    >
                       {tag}
                     </li>
                   ))}
@@ -214,7 +216,7 @@ export default function Services() {
 
                 <Link
                   href={service.href}
-                  className="group mt-7 inline-flex min-h-10 items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#44291D] transition-colors hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-full border border-[#D8CBBF] bg-[#EAE4DD] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-[#44291D] shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:border-[#290F05] hover:bg-[#290F05] hover:text-[#F1EEE9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
                   aria-label={`Explore ${service.title}`}
                 >
                   <span>Explore service</span>
