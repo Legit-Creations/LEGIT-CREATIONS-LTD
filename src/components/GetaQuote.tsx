@@ -2,8 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { BRAND } from "@/config/branding";
-import { SERVICE_INQUIRY_OPTIONS, type ServiceSlug } from "@/data/services";
+import type { ServiceSlug } from "@/data/services";
 import {
   RevealContainer,
   RevealLine,
@@ -14,9 +13,17 @@ import {
 
 interface GetaQuoteProps {
   initialService?: ServiceSlug;
+  companyName: string;
+  contactEmail: string;
+  inquiryOptions: readonly { value: string; label: string }[];
 }
 
-export default function GetaQuote({ initialService }: GetaQuoteProps) {
+export default function GetaQuote({
+  initialService,
+  companyName,
+  contactEmail,
+  inquiryOptions,
+}: GetaQuoteProps) {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +51,7 @@ export default function GetaQuote({ initialService }: GetaQuoteProps) {
 
             <RevealLine as="p" className="mt-10 max-w-2xl text-base leading-8 text-black/55 sm:text-lg">
               For business inquiries, partnerships, digital projects,
-              investment opportunities, Software-as-a-Service and Business 2 Bussiness Integration or other matters concerning {BRAND.legalName}, use the form below.
+              investment opportunities, Software-as-a-Service and Business 2 Bussiness Integration or other matters concerning {companyName}, use the form below.
             </RevealLine>
           </RevealContainer>
         </div>
@@ -75,7 +82,7 @@ export default function GetaQuote({ initialService }: GetaQuoteProps) {
               </p>
 
               <ul className="mt-5 space-y-3 text-sm text-black/70">
-                {SERVICE_INQUIRY_OPTIONS.map((option) => (
+                {inquiryOptions.map((option) => (
                   <li key={option.value}>{option.label}</li>
                 ))}
               </ul>
@@ -100,10 +107,10 @@ export default function GetaQuote({ initialService }: GetaQuoteProps) {
                   This form is currently a front-end preview and has not sent
                   your message. Please contact us directly at{" "}
                   <a
-                    href={`mailto:${BRAND.email}`}
+                    href={`mailto:${contactEmail}`}
                     className="font-medium text-[#8A6048] underline underline-offset-4"
                   >
-                    {BRAND.email}
+                    {contactEmail}
                   </a>{" "}
                   while message delivery is being connected.
                 </p>
@@ -200,7 +207,7 @@ export default function GetaQuote({ initialService }: GetaQuoteProps) {
                       Select an option
                     </option>
 
-                    {SERVICE_INQUIRY_OPTIONS.map((option) => (
+                    {inquiryOptions.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
                       </option>
@@ -257,7 +264,7 @@ export default function GetaQuote({ initialService }: GetaQuoteProps) {
       <footer className="border-t border-black/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-10 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <p className="text-[9px] uppercase tracking-[0.35em] text-black/35">
-            {BRAND.legalName}
+            {companyName}
           </p>
 
           <p className="text-[9px] uppercase tracking-[0.3em] text-black/30">
