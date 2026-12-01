@@ -1,7 +1,3 @@
-/**
- * Centralized Branding & Identity Configuration
- * Single source of truth for brand-related data, metadata, and schema generation.
- */
 
 export interface Address {
   streetAddress: string;
@@ -51,11 +47,6 @@ export interface OrganizationSchema {
 
 const DEFAULT_SITE_URL = "https://legitcreations.com.ng";
 
-/**
- * Normalize a configured site URL to its HTTP(S) origin.
- * Paths, query strings, and trailing slashes are intentionally discarded so
- * every canonical URL is built from one stable origin.
- */
 export function normalizeSiteUrl(
   value: string,
   fallback = DEFAULT_SITE_URL,
@@ -144,8 +135,10 @@ export const BRAND: BrandConfig = {
 
   socialLinks: {
     whatsapp: "https://whatsapp.com/channel/0029Va5ijkz2ER6oUVAaLv0e",
-    x: "https://x.com/legitcreations_?s=11",
+    x: "https://x.com/legitcreations_",
     telegram: "https://t.me/legitcreationsltd",
+    youtube: "https://youtube.com/@legitcreationsltd",
+    tiktok: "https://www.tiktok.com/@legitcreationsltd",
   },
 
   regulatoryIds: [
@@ -156,14 +149,10 @@ export const BRAND: BrandConfig = {
 
 export const SITE_URL = normalizeSiteUrl(BRAND.domain);
 
-/** Build an absolute URL on the canonical site origin. */
 export function toSiteUrl(path: string): string {
   return new URL(path.replace(/^\/+/, ""), `${SITE_URL}/`).toString();
 }
 
-/**
- * Generate Organization + LocalBusiness JSON-LD schema.
- */
 export function generateOrganizationSchema(): OrganizationSchema {
   return {
     "@context": "https://schema.org",
@@ -225,8 +214,6 @@ export const SITE_NAME = BRAND.name;
 export const SITE_DESCRIPTION = BRAND.descriptions.short;
 export const SITE_DESCRIPTION_LONG = BRAND.descriptions.long;
 export const SITE_KEYWORDS = BRAND.keywords;
-
-// Keep asset references relative; Next.js metadataBase resolves them centrally.
 export const SITE_LOGO = BRAND.logo;
 export const SITE_FAVICON = BRAND.favicon;
 export const SITE_OG_IMAGE = BRAND.ogImage;
