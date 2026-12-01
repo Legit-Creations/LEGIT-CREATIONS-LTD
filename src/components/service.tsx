@@ -260,25 +260,36 @@ export default function Services() {
           ))}
         </div>
 
-        <motion.div
+                <motion.div
           {...motionProps}
-          className="mt-20 flex flex-col gap-7 rounded-[1.5rem] bg-[#EAE3DB] px-6 py-9 sm:mt-24 sm:px-10 sm:py-12 md:flex-row md:items-end md:justify-between"
+          className="mt-24 border-t border-[#D8CBBF] pt-12 sm:mt-32 sm:pt-16"
         >
-          <div>
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A6033]">
+          <div className="mb-8 flex items-center gap-4 sm:mb-10">
+            <p className="m-0 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A6033] sm:text-[11px]">
+              <span className="h-px w-6 bg-[#B98255]" />
               Legit Creations Ltd.
             </p>
-            <h3 className="max-w-[580px] font-[var(--font-questrial)] text-[clamp(2.2rem,5vw,4.2rem)] leading-[1.02] tracking-[-0.05em] text-[#290F05]">
-              Have something in mind? Let’s make it work.
-            </h3>
+            <span className="h-px flex-1 bg-[#E4DDD5]" />
           </div>
-          <Link
-            href="/contact"
-            className="group inline-flex min-h-11 shrink-0 items-center gap-4 rounded-full bg-[#290F05] px-5 py-3 text-[11px] font-semibold tracking-[0.06em] text-[#F1EEE9] transition-colors hover:bg-[#543426] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
-          >
-            <span>Get a quote</span>
-            <ArrowUpRight />
-          </Link>
+
+          <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between md:gap-16">
+            <h3 className="max-w-[680px] font-[var(--font-questrial)] text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.055em] text-[#290F05]">
+              Have something in mind?{" "}
+              <span className="text-[#A76536]">Let’s make it work.</span>
+            </h3>
+
+            <Link
+              href="/contact"
+              className="group inline-flex shrink-0 items-center justify-between gap-6 border-b border-[#290F05] pb-3 text-[#290F05] transition-colors duration-300 hover:border-[#A76536] hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] sm:min-w-[220px]"
+            >
+              <span className="font-[var(--font-questrial)] text-[clamp(1.25rem,2vw,1.65rem)] tracking-[-0.03em]">
+                Get a quote
+              </span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none">
+                <ArrowUpRight />
+              </span>
+            </Link>
+          </div>
         </motion.div>
       </div>
 
