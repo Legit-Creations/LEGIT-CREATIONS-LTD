@@ -95,9 +95,9 @@ const reveal: Variants = {
 function ServiceDivider() {
   return (
     <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1">
-      <span className="h-[7px] w-[7px] rounded-full bg-[#F4EFE7]" />
+      <span className="h-[7px] w-[7px] rounded-full bg-[#DCC5A2]" />
       <span className="h-[7px] w-[38px] rounded-full bg-[#DCC5A2]" />
-      <span className="h-[7px] w-[7px] rounded-full bg-[#F4EFE7]" />
+      <span className="h-[7px] w-[7px] rounded-full bg-[#DCC5A2]" />
     </div>
   );
 }
