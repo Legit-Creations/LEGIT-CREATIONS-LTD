@@ -191,7 +191,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
         </section>
 
-        <section aria-labelledby="faq-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
+        <section aria-labelledby="faq-heading" className="py-16 sm:py-20">
           <div className="max-w-2xl">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">04 / Helpful details</p>
             <h2 id="faq-heading" className="font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
@@ -211,26 +211,39 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
         </section>
 
-        <section className="pt-16 sm:pt-20">
-          <div className="rounded-[1.5rem] bg-[#290F05] px-6 py-10 text-[#F1EEE9] sm:px-10 sm:py-14 lg:px-14">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7A477]">Take the next step</p>
-            <h2 className="max-w-3xl font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
-              Ready to scope your {service.title.toLowerCase()} project?
-            </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#E2D2C6]/80">
-              Tell us what you are trying to achieve, what is getting in the way and when you would like to move. We can use that context to discuss a practical scope.
+        <section aria-labelledby="service-cta-heading" className="pt-16 sm:pt-20">
+          <div className="max-w-4xl py-5 sm:py-8">
+            <p className="mb-8 flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.22em] text-[#8A6D5C] sm:mb-10">
+              <span>{BRAND.legalName}</span>
+              <span aria-hidden="true" className="flex items-center gap-2 text-[#B99A85]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#B99A85]" />
+                <span className="h-px w-8 bg-[#B99A85] sm:w-10" />
+              </span>
             </p>
-            <Link
-              href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
-              className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#F1EEE9] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#290F05] transition-colors hover:bg-[#DCC9B8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+
+            <h2
+              id="service-cta-heading"
+              className="max-w-4xl font-[var(--font-questrial)] text-[clamp(2.65rem,7.2vw,5.6rem)] leading-[0.99] tracking-[-0.06em] text-[#290F05]"
             >
-              Start a project enquiry
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+              Have something in mind? Let’s make it work.
+            </h2>
+
+            <div className="mt-12 sm:mt-14">
+              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#44291D]">
+                Get a quote
+              </p>
+              <Link
+                href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
+                className="group inline-flex w-fit items-center gap-2 border-b border-[#44291D] pb-1 text-[1.65rem] leading-tight tracking-[-0.04em] text-[#290F05] transition-colors hover:border-[#A76536] hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] sm:text-[2rem]"
+              >
+                Get a quote
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-5 w-5 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-6 sm:w-6"
+                />
+              </Link>
+            </div>
           </div>
-          <p className="mt-6 text-center text-[9px] uppercase tracking-[0.2em] text-[#A18A7A]">
-            {BRAND.legalName}
-          </p>
         </section>
       </div>
     </main>
