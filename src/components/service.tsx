@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -92,6 +92,15 @@ const reveal: Variants = {
   },
 };
 
+function ServiceDivider() {
+  return (
+    <div aria-hidden="true" className="flex items-center justify-center gap-5 py-1">
+      <span className="h-5 w-5 rounded-full bg-[#F4EFE7]" />
+      <span className="h-5 w-28 rounded-full bg-[#DCC5A2]" />
+      <span className="h-5 w-5 rounded-full bg-[#F4EFE7]" />
+    </div>
+  );
+}
 export default function Services() {
   const [expandedImage, setExpandedImage] = useState<Service | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -179,6 +188,7 @@ export default function Services() {
 
         <div className="space-y-16 sm:space-y-20 lg:space-y-24">
           {services.map((service, index) => (
+            <Fragment key={service.number}>
             <motion.article
               key={service.number}
               {...motionProps}
@@ -257,6 +267,8 @@ export default function Services() {
                 </button>
               </motion.div>
             </motion.article>
+              {index < services.length - 1 ? <ServiceDivider /> : null}
+            </Fragment>
           ))}
         </div>
 
