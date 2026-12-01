@@ -2,21 +2,17 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { BRAND } from "@/config/branding";
+import { SERVICE_INQUIRY_OPTIONS, type ServiceSlug } from "@/data/services";
 import {
   RevealContainer,
   RevealLine,
   RevealSection,
 } from "@/components/motion/Reveal";
 
-const inquiryTypes = [
-  "General Inquiry",
-  "Business / Partnership",
-  "Digital Integration",
-  "Investment / Growth",
-  "SaaS / B2B",
-];
 
-export default function GetaQuote() {
+
+interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default function GetaQuote({ initialService }: GetaQuoteProps) {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -44,7 +40,7 @@ export default function GetaQuote() {
 
             <RevealLine as="p" className="mt-10 max-w-2xl text-base leading-8 text-black/55 sm:text-lg">
               For business inquiries, partnerships, digital projects,
-              investment opportunities, Software-as-a-Service and Business 2 Bussiness Integration or other matters concerning Legit Creations LTD, use the form below.
+              investment opportunities, Software-as-a-Service and Business 2 Bussiness Integration or other matters concerning {BRAND.legalName}, use the form below.
             </RevealLine>
           </RevealContainer>
         </div>
@@ -95,7 +91,7 @@ export default function GetaQuote() {
                 />
 
                 <h2 className="mt-8 font-display text-3xl uppercase">
-                  Message received.
+                  Enquiry form preview.
                 </h2>
 
                 <p className="mt-4 max-w-md text-sm leading-7 text-black/55">
@@ -253,7 +249,7 @@ export default function GetaQuote() {
       <footer className="border-t border-black/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-10 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-12">
           <p className="text-[9px] uppercase tracking-[0.35em] text-black/35">
-            LEGIT CREATIONS LTD
+            {BRAND.legalName}
           </p>
 
           <p className="text-[9px] uppercase tracking-[0.3em] text-black/30">
