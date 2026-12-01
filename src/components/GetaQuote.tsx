@@ -70,13 +70,11 @@ interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default
                 Areas of interest
               </p>
 
-              <div className="mt-5 space-y-3 text-sm text-black/70">
-                <p>Business &amp; Partnerships</p>
-                <p>Digital Integration</p>
-                <p>Investment &amp; Growth</p>
-                <p>General Inquiries</p>
-<p>SaaS &amp; B2B</p>
-              </div>
+              <ul className="mt-5 space-y-3 text-sm text-black/70">
+                {SERVICE_INQUIRY_OPTIONS.map((option) => (
+                  <li key={option.value}>{option.label}</li>
+                ))}
+              </ul>
             </div>
           </RevealSection>
 
@@ -95,9 +93,15 @@ interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default
                 </h2>
 
                 <p className="mt-4 max-w-md text-sm leading-7 text-black/55">
-                  Thank you for reaching out. Your message has been received.
-                  We appreciate you taking the time to contact Contra Atlantis
-                  Group.
+                  This form is currently a front-end preview and has not sent
+                  your message. Please contact us directly at{" "}
+                  <a
+                    href={`mailto:${BRAND.email}`}
+                    className="font-medium text-[#8A6048] underline underline-offset-4"
+                  >
+                    {BRAND.email}
+                  </a>{" "}
+                  while message delivery is being connected.
                 </p>
 
                 <button
@@ -184,7 +188,7 @@ interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default
                   <select
                     id="inquiry"
                     name="inquiry"
-                    defaultValue=""
+                    defaultValue={initialService ?? ""}
                     required
                     className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-sm outline-none focus:border-[#B08A32]"
                   >
@@ -192,9 +196,9 @@ interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default
                       Select an option
                     </option>
 
-                    {inquiryTypes.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
+                    {SERVICE_INQUIRY_OPTIONS.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
                       </option>
                     ))}
                   </select>
