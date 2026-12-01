@@ -30,12 +30,12 @@ export async function generateMetadata({
   const canonicalUrl = toSiteUrl(`/services/${service.slug}`);
 
   return {
-    title: { absolute: service.seo.title },
+    title: { absolute: `${service.seo.title} | ${BRAND.name}` },
     description: service.seo.description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
       type: "website",
-      title: service.seo.title,
+      title: `${service.seo.title} | ${BRAND.name}`,
       description: service.seo.description,
       url: canonicalUrl,
       siteName: BRAND.name,
@@ -68,10 +68,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       url: SITE_URL,
     },
     url: pageUrl,
-    areaServed: {
-      "@type": "Country",
-      name: BRAND.address.addressCountry,
-    },
   };
 
   const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
