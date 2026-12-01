@@ -307,6 +307,16 @@ export const SERVICES: ServiceOffering[] = [
   },
 ];
 
+export const SERVICE_INQUIRY_OPTIONS = [
+  { value: "general-inquiry", label: "General Inquiry" },
+  ...SERVICES.map((service) => ({
+    value: service.slug,
+    label: service.title,
+  })),
+  { value: "business-partnership", label: "Business / Partnership" },
+  { value: "investment-growth", label: "Investment / Growth" },
+] as const;
+
 export function getServiceBySlug(slug: string): ServiceOffering | undefined {
   return SERVICES.find((service) => service.slug === slug);
 }
