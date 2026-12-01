@@ -128,9 +128,9 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Digital Product Engineering | Legit Creations",
+      title: "Digital Product Engineering",
       description:
-        "Plan, design and develop business websites and web applications with Legit Creations LTD. Practical product thinking, responsive experiences and maintainable engineering.",
+        "Plan, design and develop business websites and web applications . Practical product thinking, responsive experiences and maintainable engineering.",
     },
   },
   {
@@ -214,9 +214,9 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Commerce Solutions | Legit Creations",
+      title: "Commerce Solutions",
       description:
-        "Build or improve your online storefront with Legit Creations LTD. Responsive commerce experiences, clearer product discovery and carefully scoped checkout integrations.",
+        "Build or improve your online storefront . Responsive commerce experiences, clearer product discovery and carefully scoped checkout integrations.",
     },
   },
   {
@@ -300,7 +300,7 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Intelligent Systems & Automation | Legit Creations",
+      title: "Intelligent Systems & Automation",
       description:
         "Connect business tools, streamline repeatable workflows and introduce carefully scoped AI integrations with Legit Creations LTD.",
     },
