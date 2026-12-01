@@ -33,5 +33,12 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   const serviceSlug = Array.isArray(serviceParam) ? serviceParam[0] : serviceParam;
   const service = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
 
-  return (\n    <GetaQuote\n      initialService={service?.slug}\n      companyName={BRAND.legalName}\n      contactEmail={BRAND.email}\n      inquiryOptions={SERVICE_INQUIRY_OPTIONS}\n    />\n  );
+  return (
+    <GetaQuote
+      initialService={service?.slug}
+      companyName={BRAND.legalName}
+      contactEmail={BRAND.email}
+      inquiryOptions={SERVICE_INQUIRY_OPTIONS}
+    />
+  );
 }
