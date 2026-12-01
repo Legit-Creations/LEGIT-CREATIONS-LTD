@@ -260,32 +260,34 @@ export default function Services() {
           ))}
         </div>
 
-                <motion.div
+        <motion.div
           {...motionProps}
-          className="mt-24 border-t border-[#D8CBBF] pt-12 sm:mt-32 sm:pt-16"
+          className="mt-20 max-w-[560px] sm:mt-24"
         >
-          <div className="mb-8 flex items-center gap-4 sm:mb-10">
-            <p className="m-0 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A6033] sm:text-[11px]">
-              <span className="h-px w-6 bg-[#B98255]" />
-              Legit Creations Ltd.
+          <p className="mb-7 flex items-center gap-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8A6D5C] sm:mb-8 sm:text-[11px]">
+            <span>Legit Creations Ltd.</span>
+            <span aria-hidden="true" className="flex items-center gap-1.5 text-[#B99A85]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#B99A85]" />
+              <span className="h-px w-7 bg-[#B99A85]" />
+            </span>
+          </p>
+
+          <h3 className="max-w-[520px] font-[var(--font-questrial)] text-[clamp(2.35rem,5.4vw,3.35rem)] leading-[1.02] tracking-[-0.055em] text-[#290F05]">
+            Have something in mind? Let’s make it work.
+          </h3>
+
+          <div className="mt-9 sm:mt-10">
+            <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#290F05]">
+              Get a quote
             </p>
-            <span className="h-px flex-1 bg-[#E4DDD5]" />
-          </div>
-
-          <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between md:gap-16">
-            <h3 className="max-w-[680px] font-[var(--font-questrial)] text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] tracking-[-0.055em] text-[#290F05]">
-              Have something in mind?{" "}
-              <span className="text-[#A76536]">Let’s make it work.</span>
-            </h3>
-
             <Link
               href="/contact"
-              className="group inline-flex shrink-0 items-center justify-between gap-6 border-b border-[#290F05] pb-3 text-[#290F05] transition-colors duration-300 hover:border-[#A76536] hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] sm:min-w-[220px]"
+              className="group inline-flex w-fit items-center gap-2 border-b border-[#290F05] pb-1 text-[#290F05] transition-colors duration-300 hover:border-[#A76536] hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
             >
-              <span className="font-[var(--font-questrial)] text-[clamp(1.25rem,2vw,1.65rem)] tracking-[-0.03em]">
+              <span className="font-[var(--font-questrial)] text-[1.65rem] leading-tight tracking-[-0.035em] sm:text-[1.8rem]">
                 Get a quote
               </span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 motion-reduce:transition-none">
+              <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
                 <ArrowUpRight />
               </span>
             </Link>
