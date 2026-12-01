@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import GetaQuote from "@/components/GetaQuote";
 import { generatePageMetadata, SITE_URL } from "@/config/branding";
+import { getServiceBySlug } from "@/data/services";
 
 export const metadata: Metadata = {
   ...generatePageMetadata(
@@ -24,6 +25,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
-  return <GetaQuote />;
+interface ContactPageProps {
+  searchParams: Promise<{ service?: string | string[] }>;
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const { service: serviceParam } = await searchParams;
+  const serviceSlug = Array.isArray(serviceParam) ? serviceParam[0] : serviceParam;
+  const service = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+
+  return <GetaQuote initialService={service?.slug} />;
 }
