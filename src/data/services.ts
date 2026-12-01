@@ -42,6 +42,7 @@ export interface ServiceOffering {
 export const SERVICE_CONTACT = {
   companyName: BRAND.legalName,
   email: BRAND.email,
+  registrationNumber: BRAND.regulatoryIds.find((item) => item.name === "RC Number")?.value,
   href: "/contact",
 } as const;
 
