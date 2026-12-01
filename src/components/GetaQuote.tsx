@@ -12,7 +12,11 @@ import {
 
 
 
-interface GetaQuoteProps {\n  initialService?: ServiceSlug;\n}\n\nexport default function GetaQuote({ initialService }: GetaQuoteProps) {
+interface GetaQuoteProps {
+  initialService?: ServiceSlug;
+}
+
+export default function GetaQuote({ initialService }: GetaQuoteProps) {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
