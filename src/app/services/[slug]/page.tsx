@@ -1,0 +1,242 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { BRAND, SITE_URL, toSiteUrl } from "@/config/branding";
+import {
+  SERVICES,
+  SERVICE_CONTACT,
+  getServiceBySlug,
+} from "@/data/services";
+
+interface ServicePageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return SERVICES.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ServicePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) return {};
+
+  const canonicalUrl = toSiteUrl(`/services/${service.slug}`);
+
+  return {
+    title: { absolute: service.seo.title },
+    description: service.seo.description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      type: "website",
+      title: service.seo.title,
+      description: service.seo.description,
+      url: canonicalUrl,
+      siteName: BRAND.name,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: service.seo.title,
+      description: service.seo.description,
+    },
+  };
+}
+
+export default async function ServiceDetailPage({ params }: ServicePageProps) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) notFound();
+
+  const pageUrl = toSiteUrl(`/services/${service.slug}`);
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.title,
+    serviceType: service.eyebrow,
+    description: service.summary,
+    provider: {
+      "@type": "Organization",
+      "@id": toSiteUrl("#organization"),
+      name: BRAND.legalName,
+      url: SITE_URL,
+    },
+    url: pageUrl,
+    areaServed: {
+      "@type": "Country",
+      name: BRAND.address.addressCountry,
+    },
+  };
+
+  const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
+
+  return (
+    <main className="min-h-screen bg-[#F1EEE9] text-[#290F05]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd }}
+      />
+
+      <div className="mx-auto max-w-[1180px] px-5 pb-20 pt-8 sm:px-8 sm:pb-28 lg:px-12">
+        <nav aria-label="Breadcrumb" className="mb-10 flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[#947B6D]">
+          <Link href="/services" className="transition-colors hover:text-[#A76536]">
+            Services
+          </Link>
+          <ChevronRight aria-hidden="true" className="h-3 w-3" />
+          <span aria-current="page" className="text-[#634B3F]">{service.title}</span>
+        </nav>
+
+        <header className="relative overflow-hidden rounded-[1.5rem] bg-[#EAE3DB] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#B98255]/20 sm:h-96 sm:w-96" />
+          <div className="relative max-w-4xl">
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A76536]">
+              <span className="h-px w-7 bg-[#B98255]" />
+              {service.number} / {service.eyebrow}
+            </p>
+            <h1 className="max-w-4xl font-[var(--font-questrial)] text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.96] tracking-[-0.055em] text-[#290F05]">
+              {service.title}
+            </h1>
+            <p className="mt-7 max-w-3xl font-[var(--font-questrial)] text-xl leading-snug text-[#8A6048] sm:text-2xl lg:text-3xl">
+              {service.outcomeHeadline}
+            </p>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#634B3F] sm:text-base sm:leading-8">
+              {service.summary}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
+                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#290F05] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F1EEE9] transition-colors hover:bg-[#543426] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+              >
+                Discuss your project
+                <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#D8CBBF] bg-[#F1EEE9]/70 px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#44291D] transition-colors hover:border-[#A76536] hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+              >
+                Explore all services
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        <section aria-labelledby="challenge-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
+          <div className="grid gap-8 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
+            <div>
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">01 / The challenge</p>
+              <h2 id="challenge-heading" className="max-w-sm font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+                Where progress gets held back.
+              </h2>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {service.painPoints.map((point) => (
+                <li key={point} className="flex gap-3 rounded-xl border border-[#E0D6CC] bg-[#F7F4F0] p-5 text-sm leading-6 text-[#634B3F]">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E9DED2] text-[#A76536]">
+                    <Check aria-hidden="true" className="h-3 w-3" />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="deliverables-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">02 / What we deliver</p>
+            <h2 id="deliverables-heading" className="font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+              Practical work, shaped around the outcome.
+            </h2>
+          </div>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2">
+            {service.deliverables.map((item, index) => (
+              <article key={item.title} className="rounded-xl border border-[#E0D6CC] bg-[#F7F4F0] p-6 sm:p-7">
+                <p className="text-[10px] font-semibold tabular-nums tracking-[0.15em] text-[#A76536]">0{index + 1}</p>
+                <h3 className="mt-5 font-[var(--font-questrial)] text-xl leading-snug text-[#290F05]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#765D50]">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="process-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">03 / Our approach</p>
+          <h2 id="process-heading" className="max-w-xl font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+            A clear path from first conversation to handover.
+          </h2>
+          <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {service.processSteps.map((step, index) => (
+              <li key={step.title} className="rounded-xl border border-[#E0D6CC] bg-[#EAE3DB] p-5 sm:p-6">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A76536]">Step 0{index + 1}</p>
+                <h3 className="mt-5 font-[var(--font-questrial)] text-lg leading-snug text-[#290F05]">{step.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-[#765D50]">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-label="Company information" className="border-b border-[#D8CBBF] py-8">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#D8CBBF] bg-[#EAE3DB] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#44291D]">{SERVICE_CONTACT.companyName}</p>
+              {SERVICE_CONTACT.registrationNumber ? (
+                <p className="mt-1 text-xs text-[#765D50]">RC {SERVICE_CONTACT.registrationNumber}</p>
+              ) : null}
+            </div>
+            <a href={`mailto:${SERVICE_CONTACT.email}`} className="text-sm font-medium text-[#8A6048] underline decoration-[#B98255]/50 underline-offset-4 hover:text-[#290F05]">
+              {SERVICE_CONTACT.email}
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">04 / Helpful details</p>
+            <h2 id="faq-heading" className="font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+              Common questions.
+            </h2>
+          </div>
+          <div className="mt-8 divide-y divide-[#D8CBBF] border-y border-[#D8CBBF]">
+            {service.faqs.map((faq) => (
+              <details key={faq.question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-sm font-semibold text-[#44291D] marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]">
+                  {faq.question}
+                  <span aria-hidden="true" className="font-light text-xl text-[#A76536] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="max-w-3xl pt-4 pr-8 text-sm leading-7 text-[#765D50]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="pt-16 sm:pt-20">
+          <div className="rounded-[1.5rem] bg-[#290F05] px-6 py-10 text-[#F1EEE9] sm:px-10 sm:py-14 lg:px-14">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7A477]">Take the next step</p>
+            <h2 className="max-w-3xl font-[var(--font-questrial)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+              Ready to scope your {service.title.toLowerCase()} project?
+            </h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#E2D2C6]/80">
+              Tell us what you are trying to achieve, what is getting in the way and when you would like to move. We can use that context to discuss a practical scope.
+            </p>
+            <Link
+              href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
+              className="group mt-8 inline-flex min-h-12 items-center gap-3 rounded-full bg-[#F1EEE9] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#290F05] transition-colors hover:bg-[#DCC9B8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+            >
+              Start a project enquiry
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <p className="mt-6 text-center text-[9px] uppercase tracking-[0.2em] text-[#A18A7A]">
+            {BRAND.legalName}
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}
