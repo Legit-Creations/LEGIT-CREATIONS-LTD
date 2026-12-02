@@ -5,6 +5,7 @@ import { SERVICE_INQUIRY_OPTIONS } from "@/data/services";
 import { escapeHtml, validateContactPayload } from "@/lib/contact-validation";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const allowedInquiries = SERVICE_INQUIRY_OPTIONS.map((option) => option.value);
 const inquiryLabels = new Map(
