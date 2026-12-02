@@ -1,126 +1,143 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { BRAND } from "@/config/branding";
+import { SERVICE_INQUIRY_OPTIONS } from "@/data/services";
+import { escapeHtml, validateContactPayload } from "@/lib/contact-validation";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const allowedInquiries = SERVICE_INQUIRY_OPTIONS.map((option) => option.value);
+const inquiryLabels = new Map<string, string>(
+  SERVICE_INQUIRY_OPTIONS.map((option) => [option.value, option.label]),
+);
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== new URL(request.url).host) {
+        return NextResponse.json(
+          { success: false, error: "This request could not be verified." },
+          { status: 403 },
+        );
+      }
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "This request could not be verified." },
+        { status: 403 },
+      );
+    }
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > 12_000) {
+    return NextResponse.json(
+      { success: false, error: "Your message is too large." },
+      { status: 413 },
+    );
+  }
+
+  let body: unknown;
   try {
-    const body = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Please submit a valid form." },
+      { status: 400 },
+    );
+  }
 
-    const name = body.name?.trim();
-    const email = body.email?.trim();
-    const intent = body.intent?.trim();
-    const message = body.message?.trim();
+  const validation = validateContactPayload(body, allowedInquiries);
+  if (!validation.success) {
+    return NextResponse.json(
+      { success: false, error: validation.error },
+      { status: 400 },
+    );
+  }
 
-    if (!name || !email || !intent || !message) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Please complete all required fields.",
-        },
-        { status: 400 }
-      );
-    }
+  const { name, email, organization, inquiry, message, website } = validation.data;
 
-    if (!process.env.RESEND_API_KEY) {
-      console.error("RESEND_API_KEY is missing.");
+  // Hidden honeypot: silently accept bot submissions without sending email.
+  if (website) {
+    return NextResponse.json({ success: true }, { status: 200 });
+  }
 
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Email service is not configured.",
-        },
-        { status: 500 }
-      );
-    }
+  if (!process.env.RESEND_API_KEY) {
+    console.error("Contact form cannot send: RESEND_API_KEY is not configured.");
+    return NextResponse.json(
+      {
+        success: false,
+        error: "Our email service is temporarily unavailable. Please email us directly.",
+      },
+      { status: 503 },
+    );
+  }
 
+  try {
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const inquiryLabel = inquiryLabels.get(inquiry) ?? "Website enquiry";
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeOrganization = escapeHtml(organization || "Not provided");
+    const safeMessage = escapeHtml(message);
 
     const { data, error } = await resend.emails.send({
-      from: "onboarding@resend.dev",
-      to: "operations@legitcreations.com.ng",
+      from: "LGC Website <website@legitcreations.com.ng>",
+      to: [BRAND.email],
       replyTo: email,
-      subject: `${intent} — Executive Contact`,
+      subject: `New website enquiry: ${inquiryLabel}`,
+      text: [
+        "New enquiry received through the Legit Creations website",
+        "",
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Organisation: ${organization || "Not provided"}`,
+        `Enquiry type: ${inquiryLabel}`,
+        "",
+        "Message:",
+        message,
+      ].join("\n"),
       html: `
-        <div style="font-family: Arial, Helvetica, sans-serif; color: #111; line-height: 1.6; max-width: 700px; margin: 0 auto;">
-
-          <h2 style="margin-bottom: 24px;">
-            New Executive Contact Inquiry
-          </h2>
-
-          <p>
-            <strong>Name</strong><br />
-            ${escapeHtml(name)}
-          </p>
-
-          <p>
-            <strong>Email</strong><br />
-            ${escapeHtml(email)}
-          </p>
-
-          <p>
-            <strong>Strategic Intent</strong><br />
-            ${escapeHtml(intent)}
-          </p>
-
-          <hr style="border: 0; border-top: 1px solid #ddd; margin: 28px 0;" />
-
-          <p>
-            <strong>Message</strong>
-          </p>
-
-          <p style="white-space: pre-wrap;">
-            ${escapeHtml(message)}
-          </p>
-
-          <hr style="border: 0; border-top: 1px solid #ddd; margin: 28px 0;" />
-
-          <p style="font-size: 12px; color: #777;">
-            Submitted through the Legit Creations LTD contact form.
-          </p>
-
+        <div style="font-family:Arial,Helvetica,sans-serif;color:#21150f;line-height:1.65;max-width:680px;margin:0 auto">
+          <div style="padding:24px;background:#f4f0eb;border-bottom:3px solid #6b2b1b">
+            <p style="margin:0;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#765846">Legit Creations Ltd</p>
+            <h1 style="margin:12px 0 0;font-size:22px">New website enquiry</h1>
+          </div>
+          <div style="padding:24px;border:1px solid #e8e1db">
+            <p><strong>Name</strong><br />${safeName}</p>
+            <p><strong>Email</strong><br />${safeEmail}</p>
+            <p><strong>Organisation</strong><br />${safeOrganization}</p>
+            <p><strong>Enquiry type</strong><br />${escapeHtml(inquiryLabel)}</p>
+            <hr style="border:0;border-top:1px solid #e8e1db;margin:24px 0" />
+            <p><strong>Message</strong></p>
+            <p style="white-space:pre-wrap">${safeMessage}</p>
+          </div>
+          <p style="font-size:11px;color:#887b72;padding:0 24px">Submitted through legitcreations.com.ng</p>
         </div>
       `,
     });
 
     if (error) {
-      console.error("Resend error:", error);
-
+      console.error("Resend rejected contact email:", error);
       return NextResponse.json(
         {
           success: false,
-          error: "Unable to send your message.",
+          error: "We could not send your message just now. Please try again shortly.",
         },
-        { status: 500 }
+        { status: 502 },
       );
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        id: data?.id,
-      },
-      { status: 200 }
-    );
+    return NextResponse.json({ success: true, id: data?.id }, { status: 200 });
   } catch (error) {
-    console.error("Contact API error:", error);
-
+    console.error("Contact email delivery failed:", error);
     return NextResponse.json(
       {
         success: false,
-        error: "Something went wrong while sending your message.",
+        error: "We could not send your message just now. Please try again shortly.",
       },
-      { status: 500 }
+      { status: 502 },
     );
   }
-}
-
-/**
- * Prevent submitted text from being interpreted as HTML.
- */
-function escapeHtml(value: string) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
 }
