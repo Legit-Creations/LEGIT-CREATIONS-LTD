@@ -69,7 +69,7 @@ export async function POST(request: Request) {
         `Enquiry type: ${inquiryLabel}`,
         "",
         message,
-      ].join("\\n"),
+      ].join("\n"),
       html: `
         <div style="font-family:Arial,Helvetica,sans-serif;color:#171717;line-height:1.65;max-width:680px;margin:0 auto">
           <h2>New website enquiry</h2>
