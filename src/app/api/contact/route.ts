@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const allowedInquiries = SERVICE_INQUIRY_OPTIONS.map((option) => option.value);
-const inquiryLabels = new Map(
+const inquiryLabels = new Map<string, string>(
   SERVICE_INQUIRY_OPTIONS.map((option) => [option.value, option.label]),
 );
 
