@@ -7,7 +7,7 @@ const Hero = () => {
     <section
       id="hero"
       aria-label="Legit Creations introduction"
-      className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+10px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+18px)]"
+      className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+10px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+18px)] border-0 border-b border-[#545454]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#D98A41]/[0.055] blur-[90px]" />

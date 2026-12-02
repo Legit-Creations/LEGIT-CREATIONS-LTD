@@ -137,7 +137,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-[#F1EEE9] px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      className="relative overflow-hidden bg-[#F1EEE9] px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#545454]"
     >
       <div className="mx-auto max-w-[1180px]">
         <motion.div
