@@ -137,7 +137,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-[#F1EEE9] px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#545454]"
+      className="relative overflow-hidden bg-whitesmoke px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#545454]"
     >
       <div className="mx-auto max-w-[1180px]">
         <motion.div
@@ -157,7 +157,7 @@ export default function Services() {
               className="max-w-[560px] font-[var(--font-questrial)] text-[clamp(2.7rem,6.3vw,5.5rem)] leading-[0.98] tracking-[-0.055em] text-[#290F05]"
             >
               Built for the{" "}
-              <span className="text-[#A76536]">work that moves you forward.</span>
+              <span className="text-[#B42824]">work that moves you forward.</span>
             </h2>
           </div>
 
@@ -226,7 +226,7 @@ export default function Services() {
 
                 <Link
                   href={service.href}
-                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#01020a] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-white shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:bg-[#B80016] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
+                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#D6342E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-white shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:bg-white hover:text-[#B42824] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
                   aria-label={`Explore ${service.title}`}
                 >
                   <span>Explore service</span>
