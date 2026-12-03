@@ -202,7 +202,7 @@ export default function Services() {
               <div className={index % 2 === 1 ? "md:order-2" : ""}>
                 <div className="mb-5 flex items-center gap-3">
                   <span className="font-[var(--font-questrial)] text-xs tabular-nums text-[#A76536]">{service.number}</span>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#947B6D]">{service.eyebrow}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#947B6D]">{service.eyebrow}</span>
                 </div>
 
                 <h3 className="max-w-[560px] font-[var(--font-questrial)] text-[clamp(2rem,4vw,3.55rem)] leading-[1.04] tracking-[-0.045em] text-[#290F05]">
