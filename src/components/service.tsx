@@ -40,7 +40,7 @@ const services = [
     description:
       "Our first class developer team boasts master hands-on skills in creating Intelligent systems combining AI, machine learning and automation to handle repetitive work, analyse data and streamline operations — workflow automation across CRM, ERP, finance, HR and support, AI agents for routing, drafting and decision support, and intelligent document processing for invoices, forms and records.",
     tags: ["AI Integration", "Workflow Automation", "Systems Setup", "Intelligent Apps", "Business Integration"],
-    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/integration-service.png",
+    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/auto-garden.jpeg",
     imageAlt: "Connected digital systems and intelligent automation",
     href: "/services/intelligent-systems-automation",
   },
