@@ -29,7 +29,7 @@ const services = [
     description:
       "Talk about Commerce platforms built as all-in-one SaaS, open-source, or headless and custom builds — with storefront, checkout and secure payments through Paystack, Flutterwave and Stripe, plus inventory, fulfilment, marketing and customer support in one system. get a solution from Us (LGC)",
     tags: ["E-commerce", "Digital Storefronts", "Product Catalogues", "Online Shopping", "Commerce Platforms"],
-    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/commerce-service.png",
+    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/commerce-garden.jpeg",
     imageAlt: "Digital commerce storefront and online shopping experience",
     href: "/services/commerce-solutions",
   },
