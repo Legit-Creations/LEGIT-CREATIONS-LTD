@@ -165,7 +165,7 @@ export default function Services() {
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A765F]">
               Thoughtful execution. Meaningful outcomes.
             </p>
-            <div className="space-y-3 text-[14px] leading-[1.5] tracking-[0.01em] text-[#634B3F] sm:text-[15px]">
+            <div className="space-y-3 text-[14px] leading-[1.5] tracking-[0.01em] text-black sm:text-[15px]">
               <p>You have an idea. We turn it into something real.</p>
               <p>
                 We listen to what your business needs. We design it clearly. We
@@ -209,7 +209,7 @@ export default function Services() {
                   {service.title}
                 </h3>
 
-                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.5] text-[#634B3F] sm:text-[15px]">
+                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.5] text-black sm:text-[15px]">
                   {service.description}
                 </p>
 
