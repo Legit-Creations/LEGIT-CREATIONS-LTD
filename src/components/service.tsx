@@ -18,8 +18,8 @@ const services = [
     description:
       "You bring the idea  whilst we introduce the requirements, and they become thoughtfully designed and developed digital products — websites that work, web apps people actually use, and systems that make your everyday work simpler.",
     tags: ["Product Strategy", "UI/UX Design", "Web Development", "Digital Products", "Landing Pages"],
-    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/digital-service.png",
-    imageAlt: "Digital product design and software engineering",
+    image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/digital-garden.png",
+    imageAlt: "Woman holding a laptop against a red graphic background",
     href: "/services/digital-product-engineering",
   },
   {
@@ -254,7 +254,7 @@ export default function Services() {
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1180px) 45vw, 500px"
                     priority={index === 0}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+                    className={`${index === 0 ? "object-contain bg-white" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none`}
                   />
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#1D100B]/60 to-transparent px-4 pb-4 pt-12 text-[10px] font-semibold uppercase tracking-[0.14em] text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
                     <span>View image</span>
