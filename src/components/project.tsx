@@ -38,9 +38,9 @@ export default function Project() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased"
+      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased px-6"
     >
-      <div className="relative w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden mb-6">
         <Image
           src={BANNER_SRC}
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
