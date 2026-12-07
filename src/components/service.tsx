@@ -186,6 +186,11 @@ export default function Services() {
           </div>
         </motion.div>
 
+        <div
+          aria-hidden="true"
+          className="mb-16 border-t border-[#545454] sm:mb-20 lg:mb-24"
+        />
+
         <div className="space-y-16 sm:space-y-20 lg:space-y-24">
           {services.map((service, index) => (
             <Fragment key={service.number}>
