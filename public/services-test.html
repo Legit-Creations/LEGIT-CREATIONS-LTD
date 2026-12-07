@@ -1,58 +1,309 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crimson &amp; Oxblood Button</title>
+
+  <meta
+    name="description"
+    content="Explore the latest digital design projects by King Marvis and Legit Creations."
+  />
+
+  <title>LGC Project</title>
+
+  <!-- Font connections -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
     :root {
+      --bg-dark: #141313;
+      --frame-white: #ffffff;
+      --text-white: #FCFCFC;
+      --text-muted: #a3a3a3;
 
-      --btn-bg: ;
-      --btn-text: #B59E7C;
+      --font-body: "Inter", sans-serif;
+      --font-heading: "Alata", sans-serif;
+    }
+
+    /* Reset */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #B42824;
-     co #B428243B; #B59E7C26
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: 100%;
       min-height: 100vh;
-      margin: 0;
-      font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    .lgc-btn {
-      background-color: var(--btn-bg);
-      color: var(--btn-text);
-      border-radius: 12px;
-      padding: 12px 28px;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    .lgc-btn:hover {
-      background-color: var(--btn-bg-hover);
-      box-shadow: 0 6px 20px rgba(184, 29, 36, 0.4);
-      transform: translateY(-1px);
+    /* Main page wrapper */
+    .page-wrapper {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      margin: 0 auto;
+
+      background-color: var(--bg-dark);
     }
 
-    .lgc-btn:active {
-      transform: translateY(0);
+    /* Top framed photo block */
+    .photo-card-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
     }
 
-    .lgc-btn:focus-visible {
-      outline: 3px solid var(--btn-outline);
-      outline-offset: 3px;
+    .photo-card-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Intro paragraph section */
+    .intro-section {
+      width: 100%;
+      padding: 24px;
+    }
+
+    .intro-paragraph {
+      width: 100%;
+      
+
+      font-size: clamp(11px, 2.3vw, 20px);
+      font-weight: 400;
+      line-height: 1.42;
+      letter-spacing: -0.01em;
+
+      color: var(--text-white);
+      overflow-wrap: break-word;
+    }
+
+    /* Featured project section */
+    .featured-section {
+      width: 100%;
+      padding: 0 16px 32px;
+      text-align: center;
+    }
+
+    .featured-heading {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+
+      max-width: 100%;
+
+      margin-bottom: 24px;
+
+      font-family: var(--font-heading);
+      font-size: clamp(34px, 6.2vw, 56px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+
+      color: var(--text-white);
+    }
+
+    /* First heading line */
+    .line-newest {
+      position: relative;
+      display: inline-block;
+      padding-right: 48px;
+      white-space: nowrap;
+    }
+
+    .year-tag {
+      position: relative;
+      top: 0.25em;
+
+      margin-left: 4px;
+
+      font-family: var(--font-body);
+      font-size: clamp(9px, 1.6vw, 14px);
+      font-weight: 400;
+      letter-spacing: 0;
+
+      color: var(--text-muted);
+      vertical-align: baseline;
+    }
+
+    /* Second heading line */
+    .line-project {
+      position: relative;
+      display: inline-block;
+
+      margin-top: 2px;
+      padding-left: 36px;
+
+      white-space: nowrap;
+    }
+
+    .modern-tag {
+      position: relative;
+      top: -0.15em;
+
+      margin-right: 10px;
+
+      font-family: var(--font-body);
+      font-size: clamp(9px, 1.6vw, 14px);
+      font-weight: 400;
+      letter-spacing: 0;
+
+      color: var(--text-muted);
+      vertical-align: baseline;
+    }
+
+    /* Featured project description */
+    .subcopy {
+      width: 100%;
+      max-width: 250px;
+
+      margin: 0 auto;
+
+      font-family: var(--font-body);
+      font-size: clamp(9px, 1.75vw, 14.5px);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-sacing: 0;
+
+      color: var(--text-white);
+      overflow-wrap: break-word;
+    }
+
+    /* Tablet responsiveness */
+    @media (min-width: 600px) {
+      .intro-section {
+        padding: 28px;
+      }
+
+      .featured-section {
+        padding-bottom: 40px;
+      }
+    }
+
+    /* Desktop responsiveness */
+    @media (min-width: 1024px) {
+      .intro-section {
+        padding: 32px;
+      }
+
+      .featured-section {
+        padding-bottom: 48px;
+      }
+    }
+
+    /* Small mobile screens */
+    @media (max-width: 360px) {
+      .intro-section {
+        padding: 20px;
+      }
+      .featured-section {
+        padding-right: 10px;
+        padding-left: 10px;
+      }
+
+      .featured-heading {
+        font-size: clamp(30px, 8.5vw, 34px);
+      }
+
+      .line-newest {
+        padding-right: 32px;
+      }
+
+      .line-project {
+        padding-left: 24px;
+      }
+
+      .modern-tag {
+        margin-right: 6px;
+      }
+
+      .subcopy {
+        max-width: 240px;
+      }
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <button type="button" class="lgc-btn">Get Started</button>
+  <main class="page-wrapper">
+
+    <!-- Project banner image -->
+    <div class="photo-card-wrap">
+      <img
+        src="/public/Your paragraph text.jpeg"
+        alt="Hand holding a stylus over a drawing tablet next to a laptop"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <!-- Introduction -->
+    <section class="intro-section">
+      <p class="intro-paragraph">
+        The design projects followed by King Marvis are developed across several design plans with an intelligent and custom-made approach from a developer.
+      </p>
+    </section>
+
+    <!-- Featured project -->
+    <section class="featured-section">
+
+      <h1 class="featured-heading">
+
+        <span class="line-newest">
+          Our Newest<span class="year-tag">(2024)</span>
+        </span>
+
+        <span class="line-project">
+          <span class="modern-tag">Modern</span>Project
+        </span>
+
+      </h1>
+
+      <p class="subcopy">
+        Sustainability is part of culture, creativity, technology. And entrepreneurship by King Marvis and cuts across all planning decisions, production and testing of a digital creation made with intelligence.
+      </p>
+
+    </section>
+
+  </main>
 
 </body>
 </html>
