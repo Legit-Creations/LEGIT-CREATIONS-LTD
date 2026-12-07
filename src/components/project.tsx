@@ -1,4 +1,8 @@
+"use client";
+
+import Image from "next/image";
 import { Alata } from "next/font/google";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 const alata = Alata({
   subsets: ["latin"],
@@ -6,224 +10,89 @@ const alata = Alata({
   display: "swap",
 });
 
+const BANNER_SRC =
+  "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg";
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function Project() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: "hidden" as const,
+        whileInView: "visible" as const,
+        viewport: { once: true, amount: 0.18 },
+        variants: reveal,
+      };
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="project-section"
+      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased"
     >
-      <style jsx>{`
-        .project-section {
-          --project-bg: #141313;
-          --project-text: #fcfcfc;
-          --project-muted: #a3a3a3;
-
-          width: 100%;
-          max-width: 100%;
-          overflow-x: clip;
-          background-color: var(--project-bg);
-          color: var(--project-text);
-          font-family: var(--font-inter), "Inter", sans-serif;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-          border-bottom: 1px solid #545454;
-        }
-
-        .photo-card-wrap {
-          position: relative;
-          width: 100%;
-          overflow: hidden;
-        }
-
-        .photo-card-wrap img {
-          display: block;
-          width: 100%;
-          height: auto;
-          object-fit: cover;
-          object-position: center;
-        }
-
-        .intro-section {
-          width: 100%;
-          padding: 24px;
-        }
-
-        .intro-paragraph {
-          width: 100%;
-          font-size: clamp(11px, 2.3vw, 20px);
-          font-weight: 400;
-          line-height: 1.42;
-          letter-spacing: -0.01em;
-          color: var(--project-text);
-          overflow-wrap: break-word;
-        }
-
-        .featured-section {
-          width: 100%;
-          padding: 0 16px 32px;
-          text-align: center;
-        }
-
-        .featured-heading {
-          display: inline-flex;
-          flex-direction: column;
-          align-items: center;
-          max-width: 100%;
-          margin: 0 0 24px;
-          color: var(--project-text);
-          font-family: "Alata", sans-serif;
-          font-size: clamp(34px, 6.2vw, 56px);
-          font-weight: 400;
-          line-height: 1.12;
-          letter-spacing: -0.025em;
-        }
-
-        .line-newest {
-          position: relative;
-          display: inline-block;
-          padding-right: 48px;
-          white-space: nowrap;
-        }
-
-        .year-tag {
-          position: relative;
-          top: 0.25em;
-          margin-left: 4px;
-          color: var(--project-muted);
-          font-family: var(--font-inter), "Inter", sans-serif;
-          font-size: clamp(9px, 1.6vw, 14px);
-          font-weight: 400;
-          letter-spacing: 0;
-          vertical-align: baseline;
-        }
-
-        .line-project {
-          position: relative;
-          display: inline-block;
-          margin-top: 2px;
-          padding-left: 36px;
-          white-space: nowrap;
-        }
-
-        .modern-tag {
-          position: relative;
-          top: -0.15em;
-          margin-right: 10px;
-          color: var(--project-muted);
-          font-family: var(--font-inter), "Inter", sans-serif;
-          font-size: clamp(9px, 1.6vw, 14px);
-          font-weight: 400;
-          letter-spacing: 0;
-          vertical-align: baseline;
-        }
-
-        .subcopy {
-          width: 100%;
-          max-width: 250px;
-          margin: 0 auto;
-          color: var(--project-text);
-          font-family: var(--font-inter), "Inter", sans-serif;
-          font-size: clamp(9px, 1.75vw, 14.5px);
-          font-weight: 500;
-          line-height: 1.5;
-          letter-spacing: 0;
-          overflow-wrap: break-word;
-        }
-
-        @media (min-width: 600px) {
-          .intro-section {
-            padding: 28px;
-          }
-
-          .featured-section {
-            padding-bottom: 40px;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .intro-section {
-            padding: 32px;
-          }
-
-          .featured-section {
-            padding-bottom: 48px;
-          }
-        }
-
-        @media (max-width: 360px) {
-          .intro-section {
-            padding: 20px;
-          }
-
-          .featured-section {
-            padding-right: 10px;
-            padding-left: 10px;
-          }
-
-          .featured-heading {
-            font-size: clamp(30px, 8.5vw, 34px);
-          }
-
-          .line-newest {
-            padding-right: 32px;
-          }
-
-          .line-project {
-            padding-left: 24px;
-          }
-
-          .modern-tag {
-            margin-right: 6px;
-          }
-
-          .subcopy {
-            max-width: 240px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .project-section {
-            scroll-behavior: auto;
-          }
-        }
-      `}</style>
-
-      <div className="photo-card-wrap">
-        <img
-          src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg"
+      <div className="relative w-full overflow-hidden">
+        <Image
+          src={BANNER_SRC}
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
-          fetchPriority="high"
-          decoding="async"
+          width={1600}
+          height={900}
+          sizes="100vw"
+          priority
+          className="block h-auto w-full object-cover object-center"
         />
       </div>
 
-      <div className="intro-section">
-        <p className="intro-paragraph">
+      <motion.div
+        {...motionProps}
+        className="w-full p-6 sm:p-7 lg:p-8"
+      >
+        <p className="w-full break-words text-[clamp(11px,2.3vw,20px)] font-normal leading-[1.42] tracking-[-0.01em] text-[#fcfcfc]">
           The design projects followed by King Marvis are developed across
           several design plans with an intelligent and custom-made approach
           from a developer.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="featured-section">
-        <h2 id="projects-heading" className={`featured-heading ${alata.className}`}>
-          <span className="line-newest">
-            Our Newest<span className="year-tag">(2024)</span>
+      <motion.div
+        {...motionProps}
+        className="w-full px-2.5 pb-8 text-center sm:px-4 sm:pb-10 lg:pb-12"
+      >
+        <h2
+          id="projects-heading"
+          className={`${alata.className} mb-6 inline-flex max-w-full flex-col items-center text-[clamp(30px,6.2vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-[#fcfcfc]`}
+        >
+          <span className="relative inline-block whitespace-nowrap pr-8 sm:pr-12">
+            Our Newest
+            <span className="relative top-[0.25em] ml-1 align-baseline font-[var(--font-inter)] text-[clamp(9px,1.6vw,14px)] font-normal tracking-normal text-[#a3a3a3]">
+              (2024)
+            </span>
           </span>
 
-          <span className="line-project">
-            <span className="modern-tag">Modern</span>Project
+          <span className="relative mt-0.5 inline-block whitespace-nowrap pl-6 sm:pl-9">
+            <span className="relative -top-[0.15em] mr-1.5 align-baseline font-[var(--font-inter)] text-[clamp(9px,1.6vw,14px)] font-normal tracking-normal text-[#a3a3a3] sm:mr-2.5">
+              Modern
+            </span>
+            Project
           </span>
         </h2>
 
-        <p className="subcopy">
+        <p className="mx-auto w-full max-w-[240px] break-words font-[var(--font-inter)] text-[clamp(9px,1.75vw,14.5px)] font-medium leading-[1.5] tracking-normal text-[#fcfcfc] sm:max-w-[250px]">
           Sustainability is part of culture, creativity, technology. And
           entrepreneurship by King Marvis and cuts across all planning
           decisions, production and testing of a digital creation made with
           intelligence.
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }
