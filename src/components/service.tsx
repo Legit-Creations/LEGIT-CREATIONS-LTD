@@ -226,7 +226,7 @@ export default function Services() {
 
                 <Link
                   href={service.href}
-                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#D6342E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-white shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:bg-white hover:text-[#B42824] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
+                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 bg-[#D6342E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-white shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:bg-white hover:text-[#B42824] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
                   aria-label={`Explore ${service.title}`}
                 >
                   <span>Explore service</span>
