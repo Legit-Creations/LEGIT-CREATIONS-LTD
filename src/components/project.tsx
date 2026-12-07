@@ -1,51 +1,33 @@
-import type { Metadata } from "next";
-import Header from "@/components/Header";
+import { Alata } from "next/font/google";
 
-export const metadata: Metadata = {
-  title: "Projects | Legit Creations",
-  description:
-    "Explore the latest digital design projects by King Marvis and Legit Creations.",
-  alternates: {
-    canonical: "/projects",
-  },
-  openGraph: {
-    title: "Projects | Legit Creations",
-    description:
-      "Explore the latest digital design projects by King Marvis and Legit Creations.",
-    url: "/projects",
-    type: "website",
-  },
-};
+const alata = Alata({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
-export default function ProjectsPage() {
+export default function Project() {
   return (
-    <main className="page-wrapper">
-      <Header />
-
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Alata&display=swap"
-      />
-
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="project-section"
+    >
       <style jsx>{`
-        .page-wrapper {
+        .project-section {
           --project-bg: #141313;
           --project-text: #fcfcfc;
           --project-muted: #a3a3a3;
 
           width: 100%;
           max-width: 100%;
-          min-height: 100vh;
-          margin: 0 auto;
           overflow-x: clip;
-
           background-color: var(--project-bg);
           color: var(--project-text);
           font-family: var(--font-inter), "Inter", sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
+          border-bottom: 1px solid #545454;
         }
 
         .photo-card-wrap {
@@ -89,7 +71,6 @@ export default function ProjectsPage() {
           align-items: center;
           max-width: 100%;
           margin: 0 0 24px;
-
           color: var(--project-text);
           font-family: "Alata", sans-serif;
           font-size: clamp(34px, 6.2vw, 56px);
@@ -109,7 +90,6 @@ export default function ProjectsPage() {
           position: relative;
           top: 0.25em;
           margin-left: 4px;
-
           color: var(--project-muted);
           font-family: var(--font-inter), "Inter", sans-serif;
           font-size: clamp(9px, 1.6vw, 14px);
@@ -130,7 +110,6 @@ export default function ProjectsPage() {
           position: relative;
           top: -0.15em;
           margin-right: 10px;
-
           color: var(--project-muted);
           font-family: var(--font-inter), "Inter", sans-serif;
           font-size: clamp(9px, 1.6vw, 14px);
@@ -143,7 +122,6 @@ export default function ProjectsPage() {
           width: 100%;
           max-width: 250px;
           margin: 0 auto;
-
           color: var(--project-text);
           font-family: var(--font-inter), "Inter", sans-serif;
           font-size: clamp(9px, 1.75vw, 14.5px);
@@ -205,7 +183,7 @@ export default function ProjectsPage() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .page-wrapper {
+          .project-section {
             scroll-behavior: auto;
           }
         }
@@ -220,16 +198,16 @@ export default function ProjectsPage() {
         />
       </div>
 
-      <section className="intro-section">
+      <div className="intro-section">
         <p className="intro-paragraph">
           The design projects followed by King Marvis are developed across
           several design plans with an intelligent and custom-made approach
           from a developer.
         </p>
-      </section>
+      </div>
 
-      <section className="featured-section">
-        <h1 className="featured-heading">
+      <div className="featured-section">
+        <h2 id="projects-heading" className={`featured-heading ${alata.className}`}>
           <span className="line-newest">
             Our Newest<span className="year-tag">(2024)</span>
           </span>
@@ -237,7 +215,7 @@ export default function ProjectsPage() {
           <span className="line-project">
             <span className="modern-tag">Modern</span>Project
           </span>
-        </h1>
+        </h2>
 
         <p className="subcopy">
           Sustainability is part of culture, creativity, technology. And
@@ -245,7 +223,7 @@ export default function ProjectsPage() {
           decisions, production and testing of a digital creation made with
           intelligence.
         </p>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }
