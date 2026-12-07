@@ -38,7 +38,7 @@ export default function Project() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased px-6"
+      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased py-6"
     >
       <div className="relative w-full overflow-hidden mb-6">
         <Image
