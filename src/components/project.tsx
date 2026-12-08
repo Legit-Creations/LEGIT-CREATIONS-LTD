@@ -14,7 +14,7 @@ const BANNER_SRC =
   "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg";
 
 const EMC_BG_SRC = "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg";
-const EMC_LOGO_SRC = "/https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png";
+const EMC_LOGO_SRC = "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png";
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 24 },
