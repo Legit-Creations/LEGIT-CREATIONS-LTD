@@ -21,7 +21,7 @@ const reveal: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -197,7 +197,13 @@ export default function Project() {
     >
       <style>{EMC_STYLES}</style>
 
-      <div className="relative mb-6 w-full overflow-hidden">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.012 }}
+        whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mb-6 w-full overflow-hidden"
+      >
         <Image
           src={BANNER_SRC}
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
@@ -207,7 +213,7 @@ export default function Project() {
           priority
           className="block h-auto w-full object-cover object-center"
         />
-      </div>
+      </motion.div>
 
       <motion.div {...motionProps} className="w-full p-6 sm:p-7 lg:p-8">
         <p className="w-full break-words text-[clamp(11px,2.3vw,20px)] font-normal leading-[1.42] tracking-[-0.01em] text-[#fcfcfc]">
@@ -249,10 +255,13 @@ export default function Project() {
       </motion.div>
 
       <motion.div {...motionProps} className="w-full">
-        <a
+        <motion.a
           href="#eagles-market-consults"
           className="projectEmc"
           aria-label="Eagles' Market Consults — Merchandise"
+          whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.997 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
         >
           <img
             src={EMC_BG_SRC}
@@ -292,7 +301,7 @@ export default function Project() {
               <polyline points="8 6 18 6 18 16" />
             </svg>
           </div>
-        </a>
+        </motion.a>
       </motion.div>
     </section>
   );
