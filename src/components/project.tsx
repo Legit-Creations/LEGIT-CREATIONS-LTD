@@ -91,13 +91,13 @@ export default function Project() {
         />
       </div>
 
-      <section className={`w-full px-5 py-6 sm:px-7 lg:px-8 ${reveal}`}>
+      <section data-project-reveal className={`w-full px-5 py-6 sm:px-7 lg:px-8 ${reveal}`}>
         <p className="m-0 w-full break-words text-[clamp(11px,2.3vw,20px)] font-normal leading-[1.42] tracking-[-0.01em] text-[#FCFCFC]">
           The design projects followed by King Marvis are developed across several design plans with an intelligent and custom-made approach from a developer.
         </p>
       </section>
 
-      <section className={`w-full px-4 pb-8 text-center sm:pb-10 lg:pb-12 ${reveal}`}>
+      <section data-project-reveal className={`w-full px-4 pb-8 text-center sm:pb-10 lg:pb-12 ${reveal}`}>
         <h2 className="mx-auto mb-6 inline-flex max-w-full flex-col items-center font-[family-name:Alata] text-[clamp(34px,6.2vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-[#FCFCFC] max-[360px]:text-[clamp(30px,8.5vw,34px)]">
           <span className="relative mt-3 inline-block whitespace-nowrap pr-12 max-[360px]:pr-8">
             Our Newest
@@ -120,7 +120,7 @@ export default function Project() {
 
       <section
         aria-label="Featured Projects"
-        className={`w-full ${reveal}`}
+        data-project-reveal className={`w-full ${reveal}`}
       >
         <a
           href="https://65dcea70b89a9.site123.me/"
@@ -169,7 +169,7 @@ export default function Project() {
 
       <section
         aria-label="Interior Categories"
-        className={`w-full bg-[#050505] px-[clamp(10px,2.5vw,24px)] py-[clamp(8px,2vw,16px)] ${reveal}`}
+        data-project-reveal className={`w-full bg-[#050505] px-[clamp(10px,2.5vw,24px)] py-[clamp(8px,2vw,16px)] ${reveal}`}
       >
         <div className="flex w-full flex-row items-stretch justify-between gap-[clamp(8px,2vw,18px)]">
           <a
