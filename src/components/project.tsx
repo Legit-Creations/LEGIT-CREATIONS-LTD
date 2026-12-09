@@ -14,6 +14,7 @@ const styles = `
     width: 100%;
     max-width: 100%;
     overflow: hidden;
+    padding:12px 0;
     background: var(--project-bg);
     color: var(--project-white);
     font-family: var(--project-font);
@@ -84,7 +85,10 @@ const styles = `
     color: var(--project-white);
   }
 
-  .lgc-project-newest { display: inline-block; position: relative; padding-right: 48px; white-space: nowrap; }
+  .lgc-project-newest { display: inline-block; position: relative; padding-right: 48px; white-space: nowrap;
+  margin-top:12px;
+    
+  }
   .lgc-project-year {
     position: relative; top: .25em; margin-left: 4px;
     font-family: var(--project-font); font-size: clamp(9px,1.6vw,14px);
@@ -305,7 +309,7 @@ export default function Project() {
 
       <div className="lgc-project-banner">
         <img
-          src="/IMG_8155.jpeg"
+          src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg"
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
           fetchPriority="high"
           decoding="async"
