@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Arimo, Inter, Lato, Questrial, Ubuntu } from "next/font/google";
+import { Alata, Arimo, Inter, Lato, Questrial, Ubuntu } from "next/font/google";
 import "./globals.css";
 import ClientProtector from "@/components/ClientProtector";
 import {
@@ -16,6 +16,13 @@ import {
   SITE_DESCRIPTION_LONG,
   SITE_DESCRIPTION,
 } from "@/config/branding";
+
+const alata = Alata({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-alata",
+});
 
 const arimo = Arimo({
   subsets: ["latin"],
@@ -134,7 +141,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${ubuntu.variable} ${questrial.variable} ${arimo.variable} ${lato.variable} scroll-smooth`}
+      className={`${inter.variable} ${ubuntu.variable} ${questrial.variable} ${arimo.variable} ${lato.variable} ${alata.variable} scroll-smooth`}
     >
       <body className="antialiased bg-obsidian text-bone selection:bg-gold/30">
         {/* Client-side protection */}
