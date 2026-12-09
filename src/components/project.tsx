@@ -98,7 +98,7 @@ export default function Project() {
       </section>
 
       <section className={`w-full px-4 pb-8 text-center sm:pb-10 lg:pb-12 ${reveal}`}>
-        <h2 className="mx-auto mb-6 inline-flex max-w-full flex-col items-center font-[Alata,sans-serif] text-[clamp(34px,6.2vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-[#FCFCFC] max-[360px]:text-[clamp(30px,8.5vw,34px)]">
+        <h2 className="mx-auto mb-6 inline-flex max-w-full flex-col items-center font-[family-name:Alata] text-[clamp(34px,6.2vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-[#FCFCFC] max-[360px]:text-[clamp(30px,8.5vw,34px)]">
           <span className="relative mt-3 inline-block whitespace-nowrap pr-12 max-[360px]:pr-8">
             Our Newest
             <span className="relative top-[0.25em] ml-1 align-baseline font-[var(--font-inter)] text-[clamp(9px,1.6vw,14px)] font-normal tracking-normal text-[#A3A3A3]">
@@ -159,7 +159,7 @@ export default function Project() {
           </div>
 
           <div className="absolute inset-x-0 bottom-0 z-[2] flex h-[clamp(38px,10vw,62px)] items-center justify-between bg-[rgba(15,13,12,0.68)] px-[clamp(18px,4.5vw,38px)] backdrop-blur-[2px]">
-            <span className="font-[Alata,sans-serif] text-[clamp(12px,2.8vw,19px)] font-bold tracking-[0.01em] text-[#FCFCFC]">
+            <span className="font-[family-name:Alata] text-[clamp(12px,2.8vw,19px)] font-bold tracking-[0.01em] text-[#FCFCFC]">
               Merchandise
             </span>
             <ArrowUpRight />
