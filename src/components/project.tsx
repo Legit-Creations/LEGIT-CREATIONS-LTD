@@ -1,308 +1,405 @@
 "use client";
 
-import Image from "next/image";
-import { Alata } from "next/font/google";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useEffect, useRef } from "react";
 
-const alata = Alata({
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
+const revealTargets = "[data-project-reveal]";
 
-const BANNER_SRC =
-  "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg";
-
-const EMC_BG_SRC = "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg";
-const EMC_LOGO_SRC = "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png";
-
-const reveal: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const EMC_STYLES = `
-  .projectEmc {
-    position: relative;
-    display: block;
+const styles = `
+  .lgc-project-page {
+    --project-bg: #141313;
+    --project-white: #fcfcfc;
+    --project-muted: #a3a3a3;
+    --project-font: var(--font-inter), "Inter", sans-serif;
+    --project-heading: "Alata", sans-serif;
     width: 100%;
-    aspect-ratio: 800 / 354;
-    min-height: 195px;
+    max-width: 100%;
     overflow: hidden;
-    text-decoration: none;
-    color: #FCFCFC;
-    background-color: #1f1a16;
+    background: var(--project-bg);
+    color: var(--project-white);
+    font-family: var(--project-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  .projectEmc__bg {
-    position: absolute;
-    inset: 0;
+  .lgc-project-page *,
+  .lgc-project-page *::before,
+  .lgc-project-page *::after { box-sizing: border-box; }
+
+  .lgc-project-page img { display: block; max-width: 100%; }
+
+  .lgc-project-page [data-project-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  .lgc-project-page [data-project-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lgc-project-banner { position: relative; width: 100%; overflow: hidden; }
+  .lgc-project-banner img {
     width: 100%;
-    height: 100%;
+    height: auto;
     object-fit: cover;
-    object-position: center 48%;
-    transform: scale(1.01);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    object-position: center;
+    transform: scale(1.025);
+    opacity: 0;
+    animation: lgcBannerSettle 680ms cubic-bezier(.2,.8,.2,1) forwards;
   }
 
-  .projectEmc:hover .projectEmc__bg {
-    transform: scale(1.045);
+  @keyframes lgcBannerSettle {
+    to { opacity: 1; transform: scale(1); }
   }
 
-  .projectEmc__overlay {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at 50% 48%,
-      rgba(15, 13, 11, 0.44) 0%,
-      rgba(15, 13, 11, 0.62) 100%
-    );
-    pointer-events: none;
+  .lgc-project-intro { width: 100%; padding: 24px; }
+  .lgc-project-intro p {
+    width: 100%;
+    font-size: clamp(11px, 2.3vw, 20px);
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: -.01em;
+    color: var(--project-white);
+    overflow-wrap: break-word;
   }
 
-  .projectEmc__center {
-    position: relative;
-    z-index: 2;
-    height: calc(100% - clamp(38px, 10vw, 62px));
-    display: flex;
+  .lgc-project-featured {
+    width: 100%;
+    padding: 0 16px 32px;
+    text-align: center;
+  }
+
+  .lgc-project-featured h2 {
+    display: inline-flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px 16px 0;
-    gap: clamp(8px, 2.2vw, 14px);
+    max-width: 100%;
+    margin: 0 0 24px;
+    font-family: var(--project-heading);
+    font-size: clamp(34px, 6.2vw, 56px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+    color: var(--project-white);
   }
 
+  .lgc-project-newest { display: inline-block; position: relative; padding-right: 48px; white-space: nowrap; }
+  .lgc-project-year {
+    position: relative; top: .25em; margin-left: 4px;
+    font-family: var(--project-font); font-size: clamp(9px,1.6vw,14px);
+    font-weight: 400; letter-spacing: 0; color: var(--project-muted); vertical-align: baseline;
+  }
+  .lgc-project-modernline { display: inline-block; position: relative; margin-top: 2px; padding-left: 36px; white-space: nowrap; }
+  .lgc-project-modern {
+    position: relative; top: -.15em; margin-right: 10px;
+    font-family: var(--project-font); font-size: clamp(9px,1.6vw,14px);
+    font-weight: 400; letter-spacing: 0; color: var(--project-muted); vertical-align: baseline;
+  }
+  .lgc-project-subcopy {
+    width: 100%; max-width: 250px; margin: 0 auto;
+    font-family: var(--project-font); font-size: clamp(9px,1.75vw,14.5px);
+    font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    color: var(--project-white); overflow-wrap: break-word;
+  }
+
+  .lgc-project-showcase { width: 100%; }
+  .projectEmc {
+    position: relative; display: block; width: 100%; aspect-ratio: 800 / 354;
+    min-height: 195px; overflow: hidden; text-decoration: none;
+    color: var(--project-white); background: #1f1a16;
+  }
+  .projectEmc__bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 48%; transform: scale(1.01);
+    transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+  }
+  .projectEmc:hover .projectEmc__bg,
+  .projectEmc:focus-visible .projectEmc__bg { transform: scale(1.035); }
+  .projectEmc__overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 48%, rgba(15,13,11,.44) 0%, rgba(15,13,11,.62) 100%);
+    pointer-events: none;
+  }
+  .projectEmc__center {
+    position: relative; z-index: 2; height: calc(100% - clamp(38px,10vw,62px));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 12px 16px 0; gap: clamp(8px,2.2vw,14px);
+  }
   .projectEmc__badge {
-    position: relative;
-    width: clamp(56px, 13.5vw, 96px);
-    height: clamp(56px, 13.5vw, 96px);
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 30% 22%,
-      #ffffff 0%,
-      #f3eee8 100%
-    );
-    border: 1.5px solid rgba(252, 252, 252, 0.92);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow:
-      0 2px 4px rgba(20, 19, 19, 0.55),
-      5px 10px 18px -2px rgba(46, 30, 16, 0.52),
-      0 18px 32px -6px rgba(20, 19, 19, 0.75),
-      -3px -2px 12px rgba(224, 48, 48, 0.12),
-      4px 5px 16px rgba(235, 168, 30, 0.22),
-      inset 0 2px 3px rgba(252, 252, 252, 0.96),
-      inset 0 -3px 6px rgba(163, 163, 163, 0.34);
-    transition:
-      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative; width: clamp(56px,13.5vw,96px); height: clamp(56px,13.5vw,96px);
+    border-radius: 50%; background: radial-gradient(circle at 30% 22%, #fff 0%, #f3eee8 100%);
+    border: 1.5px solid rgba(252,252,252,.92); display: flex; align-items: center;
+    justify-content: center; overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(20,19,19,.55), 5px 10px 18px -2px rgba(46,30,16,.52),
+      0 18px 32px -6px rgba(20,19,19,.75), -3px -2px 12px rgba(224,48,48,.12),
+      4px 5px 16px rgba(235,168,30,.22), inset 0 2px 3px rgba(252,252,252,.96),
+      inset 0 -3px 6px rgba(163,163,163,.34);
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1), box-shadow 280ms cubic-bezier(.2,.8,.2,1);
   }
-
-  .projectEmc__badge img {
-    width: 84%;
-    height: 84%;
-    object-fit: contain;
+  .projectEmc__badge img { width: 84%; height: 84%; object-fit: contain; }
+  .projectEmc:hover .projectEmc__badge,
+  .projectEmc:focus-visible .projectEmc__badge {
+    transform: translateY(-2px) scale(1.025);
+    box-shadow: 0 4px 6px rgba(20,19,19,.55), 7px 14px 24px -2px rgba(46,30,16,.52),
+      0 24px 40px -6px rgba(20,19,19,.75), -4px -3px 14px rgba(224,48,48,.12),
+      5px 7px 20px rgba(235,168,30,.22), inset 0 2px 4px rgba(252,252,252,.96),
+      inset 0 -3px 7px rgba(163,163,163,.34);
   }
-
-  .projectEmc:hover .projectEmc__badge {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow:
-      0 4px 6px rgba(20, 19, 19, 0.55),
-      7px 14px 24px -2px rgba(46, 30, 16, 0.52),
-      0 24px 40px -6px rgba(20, 19, 19, 0.75),
-      -4px -3px 14px rgba(224, 48, 48, 0.12),
-      5px 7px 20px rgba(235, 168, 30, 0.22),
-      inset 0 2px 4px rgba(252, 252, 252, 0.96),
-      inset 0 -3px 7px rgba(163, 163, 163, 0.34);
-  }
-
+  .projectEmc:active .projectEmc__badge { transform: translateY(0) scale(.99); }
   .projectEmc__title {
-    font-family: var(--font-inter), sans-serif;
-    font-size: clamp(15px, 3.8vw, 28px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    color: #FCFCFC;
-    text-shadow: 0 2px 10px rgba(20, 19, 19, 0.65);
+    font-family: var(--project-font); font-size: clamp(15px,3.8vw,28px);
+    font-weight: 700; line-height: 1.2; letter-spacing: -.015em;
+    color: var(--project-white); text-shadow: 0 2px 10px rgba(20,19,19,.65);
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1);
   }
-
+  .projectEmc:hover .projectEmc__title,
+  .projectEmc:focus-visible .projectEmc__title { transform: translateY(-1px); }
   .projectEmc__footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 2;
-    height: clamp(38px, 10vw, 62px);
-    padding: 0 clamp(18px, 4.5vw, 38px);
-    background-color: rgba(15, 13, 12, 0.68);
-    backdrop-filter: blur(2px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    height: clamp(38px,10vw,62px); padding: 0 clamp(18px,4.5vw,38px);
+    background: rgba(15,13,12,.68); backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: space-between;
   }
-
   .projectEmc__category {
-    font-family: "Alata", sans-serif;
-    font-size: clamp(12px, 2.8vw, 19px);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: #FCFCFC;
+    font-family: var(--project-heading); font-size: clamp(12px,2.8vw,19px);
+    font-weight: 700; letter-spacing: .01em; color: var(--project-white);
   }
-
   .projectEmc__arrow {
-    width: clamp(14px, 3.2vw, 22px);
-    height: clamp(14px, 3.2vw, 22px);
-    color: #FCFCFC;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    width: clamp(14px,3.2vw,22px); height: clamp(14px,3.2vw,22px);
+    color: var(--project-white); transition: transform 280ms cubic-bezier(.2,.8,.2,1);
   }
+  .projectEmc:hover .projectEmc__arrow,
+  .projectEmc:focus-visible .projectEmc__arrow { transform: translate(3px,-3px); }
 
-  .projectEmc:hover .projectEmc__arrow {
-    transform: translate(3px, -3px);
+  .lgc-category-section {
+    width: 100%; background: #050505;
+    padding: clamp(8px,2vw,16px) clamp(10px,2.5vw,24px);
   }
+  .lgc-category-flex {
+    display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;
+    gap: clamp(8px,2vw,18px); width: 100%;
+  }
+  .lgc-category-card {
+    position: relative; display: flex; align-items: flex-end; flex: 1 1 0;
+    min-width: 0; aspect-ratio: 16 / 9; min-height: 68px; overflow: hidden;
+    text-decoration: none; color: var(--project-white); background: #1f1a16;
+  }
+  .lgc-category-card__bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    object-position: center; transform: scale(1.01);
+    transition: transform 380ms cubic-bezier(.2,.8,.2,1);
+  }
+  .lgc-category-card:hover .lgc-category-card__bg,
+  .lgc-category-card:focus-visible .lgc-category-card__bg { transform: scale(1.045); }
+  .lgc-category-card__scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,.78) 0%, rgba(8,8,8,.28) 55%, rgba(8,8,8,.14) 100%);
+    pointer-events: none;
+  }
+  .lgc-category-card__content {
+    position: relative; z-index: 2; width: 100%;
+    padding: clamp(6px,1.4vw,14px) clamp(8px,1.8vw,16px);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .lgc-category-card__label {
+    font-family: var(--project-font); font-size: clamp(10px,2.3vw,18px);
+    font-weight: 500; line-height: 1.2; letter-spacing: -.01em;
+    color: var(--project-white); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0,0,0,.65);
+  }
+  .lgc-category-card__arrow {
+    width: clamp(11px,2vw,16px); height: clamp(11px,2vw,16px);
+    flex-shrink: 0; color: var(--project-white);
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1);
+  }
+  .lgc-category-card:hover .lgc-category-card__arrow,
+  .lgc-category-card:focus-visible .lgc-category-card__arrow { transform: translate(2px,2px); }
 
+  @media (min-width: 600px) {
+    .lgc-project-intro { padding: 28px; }
+    .lgc-project-featured { padding-bottom: 40px; }
+    .lgc-project-subcopy { max-width: 360px; }
+  }
+  @media (min-width: 1024px) {
+    .lgc-project-intro { padding: 32px; }
+    .lgc-project-featured { padding-bottom: 48px; }
+    .lgc-project-subcopy { max-width: 440px; }
+  }
+  @media (max-width: 360px) {
+    .lgc-project-intro { padding: 20px; }
+    .lgc-project-featured { padding-right: 10px; padding-left: 10px; }
+    .lgc-project-featured h2 { font-size: clamp(30px,8.5vw,34px); }
+    .lgc-project-newest { padding-right: 32px; }
+    .lgc-project-modernline { padding-left: 24px; }
+    .lgc-project-modern { margin-right: 6px; }
+    .lgc-project-subcopy { max-width: 240px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .projectEmc__bg,
-    .projectEmc__badge,
-    .projectEmc__arrow {
-      transition: none;
-    }
+    .lgc-project-page [data-project-reveal] { opacity: 1; transform: none; transition: none; }
+    .lgc-project-banner img { animation: none; opacity: 1; transform: none; }
+    .projectEmc__bg, .projectEmc__badge, .projectEmc__title, .projectEmc__arrow,
+    .lgc-category-card__bg, .lgc-category-card__arrow { transition: none; }
   }
 `;
 
-export default function Project() {
-  const prefersReducedMotion = useReducedMotion();
+function ArrowUpRight() {
+  return (
+    <svg className="projectEmc__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="6" y1="18" x2="18" y2="6" />
+      <polyline points="8 6 18 6 18 16" />
+    </svg>
+  );
+}
 
-  const motionProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: "hidden" as const,
-        whileInView: "visible" as const,
-        viewport: { once: true, amount: 0.18 },
-        variants: reveal,
-      };
+function ArrowDiagonal() {
+  return (
+    <svg className="lgc-category-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="6" y1="6" x2="18" y2="18" />
+      <polyline points="18 8 18 18 8 18" />
+    </svg>
+  );
+}
+
+export default function Project() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const targets = root.querySelectorAll<HTMLElement>(revealTargets);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      targets.forEach((element) => element.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    targets.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
+      ref={rootRef}
       id="projects"
-      aria-labelledby="projects-heading"
-      className="w-full max-w-full overflow-x-clip border-b border-[#545454] bg-[#141313] font-[var(--font-inter)] text-[#fcfcfc] antialiased py-6"
+      aria-label="Legit Creations projects"
+      className="lgc-project-page border-b border-[#545454]"
     >
-      <style>{EMC_STYLES}</style>
+      <style>{styles}</style>
 
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.012 }}
-        whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mb-6 w-full overflow-hidden"
-      >
-        <Image
-          src={BANNER_SRC}
+      <div className="lgc-project-banner">
+        <img
+          src="/IMG_8155.jpeg"
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
-          width={1600}
-          height={900}
-          sizes="100vw"
-          priority
-          className="block h-auto w-full object-cover object-center"
+          fetchPriority="high"
+          decoding="async"
         />
-      </motion.div>
+      </div>
 
-      <motion.div {...motionProps} className="w-full p-6 sm:p-7 lg:p-8">
-        <p className="w-full break-words text-[clamp(11px,2.3vw,20px)] font-normal leading-[1.42] tracking-[-0.01em] text-[#fcfcfc]">
-          The design projects followed by King Marvis are developed across
-          several design plans with an intelligent and custom-made approach
-          from a developer.
+      <section className="lgc-project-intro" data-project-reveal>
+        <p>
+          The design projects followed by King Marvis are developed across several design plans with an intelligent and custom-made approach from a developer.
         </p>
-      </motion.div>
+      </section>
 
-      <motion.div
-        {...motionProps}
-        className="w-full px-2.5 pb-8 text-center sm:px-4 sm:pb-10 lg:pb-12"
-      >
-        <h2
-          id="projects-heading"
-          className={`${alata.className} mb-6 inline-flex max-w-full flex-col items-center text-[clamp(30px,6.2vw,56px)] font-normal leading-[1.12] tracking-[-0.025em] text-[#fcfcfc]`}
-        >
-          <span className="relative inline-block whitespace-nowrap pr-8 sm:pr-12">
-            Our Newest
-            <span className="relative top-[0.25em] ml-1 align-baseline font-[var(--font-inter)] text-[clamp(9px,1.6vw,14px)] font-normal tracking-normal text-[#a3a3a3]">
-              (2024)
-            </span>
+      <section className="lgc-project-featured" data-project-reveal>
+        <h2>
+          <span className="lgc-project-newest">
+            Our Newest<span className="lgc-project-year">(2024)</span>
           </span>
-
-          <span className="relative mt-0.5 inline-block whitespace-nowrap pl-6 sm:pl-9">
-            <span className="relative -top-[0.15em] mr-1.5 align-baseline font-[var(--font-inter)] text-[clamp(9px,1.6vw,14px)] font-normal tracking-normal text-[#a3a3a3] sm:mr-2.5">
-              Modern
-            </span>
-            Project
+          <span className="lgc-project-modernline">
+            <span className="lgc-project-modern">Modern</span>Project
           </span>
         </h2>
-
-        <p className="mx-auto w-full max-w-[240px] break-words font-[var(--font-inter)] text-[clamp(9px,1.75vw,14.5px)] font-medium leading-[1.5] tracking-normal text-[#fcfcfc] sm:max-w-[250px]">
-          Sustainability is part of culture, creativity, technology. And
-          entrepreneurship by King Marvis and cuts across all planning
-          decisions, production and testing of a digital creation made with
-          intelligence.
+        <p className="lgc-project-subcopy">
+          Sustainability is part of culture, creativity, technology. And entrepreneurship by King Marvis and cuts across all planning decisions, production and testing of a digital creation made with intelligence.
         </p>
-      </motion.div>
+      </section>
 
-      <motion.div {...motionProps} className="w-full">
-        <motion.a
-          href="#eagles-market-consults"
+      <section className="lgc-project-showcase" aria-label="Featured Projects" data-project-reveal>
+        <a
+          href="https://65dcea70b89a9.site123.me/"
           className="projectEmc"
           aria-label="Eagles' Market Consults — Merchandise"
-          whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.997 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <img
-            src={EMC_BG_SRC}
+            src="/IMG_8169.jpeg"
             alt="Boutique shelves displaying curated handbags, wallets, and footwear"
             className="projectEmc__bg"
             loading="lazy"
             decoding="async"
           />
-
           <div className="projectEmc__overlay" />
-
           <div className="projectEmc__center">
             <div className="projectEmc__badge">
-              <img
-                src={EMC_LOGO_SRC}
-                alt="Eagles' Market Consults logo"
-                loading="lazy"
-                decoding="async"
-              />
+              <img src="/IMG_8170.png" alt="Eagles' Market Consults logo" loading="lazy" decoding="async" />
             </div>
             <h3 className="projectEmc__title">Eagles’ Market Consults</h3>
           </div>
-
           <div className="projectEmc__footer">
             <span className="projectEmc__category">Merchandise</span>
-            <svg
-              className="projectEmc__arrow"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={3}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <line x1="6" y1="18" x2="18" y2="6" />
-              <polyline points="8 6 18 6 18 16" />
-            </svg>
+            <ArrowUpRight />
           </div>
-        </motion.a>
-      </motion.div>
+        </a>
+      </section>
+
+      <section className="lgc-category-section" aria-label="Interior Categories" data-project-reveal>
+        <div className="lgc-category-flex">
+          <a href="https://65dcea70b89a9.site123.me/retai/autos" className="lgc-category-card"
+            aria-label="Automobiles" target="_blank" rel="noopener noreferrer">
+            <img src="/IMG_8166.jpeg"
+              alt="Explore the automobiles catalog at Eagles Market Consults, including sedans and SUVs."
+              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+            <div className="lgc-category-card__scrim" />
+            <div className="lgc-category-card__content">
+              <span className="lgc-category-card__label">Automobiles</span>
+              <ArrowDiagonal />
+            </div>
+          </a>
+
+          <a href="https://65dcea70b89a9.site123.me/retai/home-products" className="lgc-category-card"
+            aria-label="Home Products" target="_blank" rel="noopener noreferrer">
+            <img src="/IMG_8185.png"
+              alt="Discover furniture, decor, appliances, and accessories at Eagles Market Consults."
+              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+            <div className="lgc-category-card__scrim" />
+            <div className="lgc-category-card__content">
+              <span className="lgc-category-card__label">Home Products</span>
+              <ArrowDiagonal />
+            </div>
+          </a>
+
+          <a href="https://65dcea70b89a9.site123.me/our-services/real-estate-portfolio" className="lgc-category-card"
+            aria-label="Real Estates" target="_blank" rel="noopener noreferrer">
+            <img src="/IMG_8168.jpeg"
+              alt="Explore property listings from Eagles Market Consults."
+              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+            <div className="lgc-category-card__scrim" />
+            <div className="lgc-category-card__content">
+              <span className="lgc-category-card__label">Real Estates</span>
+              <ArrowDiagonal />
+            </div>
+          </a>
+        </div>
+      </section>
     </section>
   );
 }
