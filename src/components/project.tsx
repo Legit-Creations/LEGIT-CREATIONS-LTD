@@ -365,7 +365,7 @@ export default function Project() {
         <div className="lgc-category-flex">
           <a href="https://65dcea70b89a9.site123.me/retai/autos" className="lgc-category-card"
             aria-label="Automobiles" target="_blank" rel="noopener noreferrer">
-            <img src="/IMG_8166.jpeg"
+            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8187.jpeg"
               alt="Explore the automobiles catalog at Eagles Market Consults, including sedans and SUVs."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
             <div className="lgc-category-card__scrim" />
@@ -377,7 +377,7 @@ export default function Project() {
 
           <a href="https://65dcea70b89a9.site123.me/retai/home-products" className="lgc-category-card"
             aria-label="Home Products" target="_blank" rel="noopener noreferrer">
-            <img src="/IMG_8185.png"
+            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8186.jpeg"
               alt="Discover furniture, decor, appliances, and accessories at Eagles Market Consults."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
             <div className="lgc-category-card__scrim" />
@@ -389,7 +389,7 @@ export default function Project() {
 
           <a href="https://65dcea70b89a9.site123.me/our-services/real-estate-portfolio" className="lgc-category-card"
             aria-label="Real Estates" target="_blank" rel="noopener noreferrer">
-            <img src="/IMG_8168.jpeg"
+            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8188.jpeg"
               alt="Explore property listings from Eagles Market Consults."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
             <div className="lgc-category-card__scrim" />
