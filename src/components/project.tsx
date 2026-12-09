@@ -14,7 +14,6 @@ const styles = `
     width: 100%;
     max-width: 100%;
     overflow: hidden;
-    padding:12px 0;
     background: var(--project-bg);
     color: var(--project-white);
     font-family: var(--project-font);
@@ -303,7 +302,7 @@ export default function Project() {
       ref={rootRef}
       id="projects"
       aria-label="Legit Creations projects"
-      className="lgc-project-page border-b border-[#545454]"
+      className="lgc-project-page border-b border-[#545454] py-12"
     >
       <style>{styles}</style>
 
