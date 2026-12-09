@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const revealSelector = "[data-project-reveal]";
 
@@ -42,6 +42,12 @@ function ArrowDiagonal() {
 
 export default function Project() {
   const rootRef = useRef<HTMLElement>(null);
+  const [bannerVisible, setBannerVisible] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setBannerVisible(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -87,7 +93,7 @@ export default function Project() {
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
           fetchPriority="high"
           decoding="async"
-          className="block h-auto w-full scale-[1.01] object-cover object-center transition-transform duration-700 ease-out motion-reduce:transform-none"
+          className={`block h-auto w-full object-cover object-center transition-[opacity,transform] duration-[680ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${bannerVisible ? "scale-100 opacity-100" : "scale-[1.025] opacity-0"}`}
         />
       </div>
 
