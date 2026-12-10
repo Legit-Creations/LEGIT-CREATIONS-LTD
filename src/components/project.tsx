@@ -163,7 +163,7 @@ const styles = `
   }
   .projectEmc__category {
     font-family: var(--project-heading); font-size: clamp(12px,2.8vw,19px);
-    font-weight: 700; letter-spacing: .01em; color: var(--project-white);
+    font-weight: normal; letter-spacing: .02em; color: var(--project-white);
   }
   .projectEmc__arrow {
     width: clamp(14px,3.2vw,22px); height: clamp(14px,3.2vw,22px);
