@@ -482,6 +482,250 @@ const styles = `
     .lgc-category-card__bg, .lgc-category-card__arrow,
     .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none; transition: none; }
   }
+
+    /* External-link interstitial — native-sheet inspired visual refresh */
+    .lgc-link-backdrop {
+      padding: 18px;
+      background: rgba(5, 5, 7, .78);
+      backdrop-filter: blur(18px) saturate(.78);
+      -webkit-backdrop-filter: blur(18px) saturate(.78);
+    }
+    .lgc-link-dialog {
+      width: min(100%, 600px);
+      max-height: calc(100dvh - 36px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 1px solid rgba(190,190,205,.28);
+      border-radius: 34px;
+      background: linear-gradient(155deg, rgba(37,37,42,.985), rgba(25,25,30,.99) 62%, rgba(22,22,27,.995));
+      box-shadow: 0 32px 100px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.07);
+      animation: lgcDialogIn 420ms cubic-bezier(.2,.78,.2,1) both;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.2) transparent;
+    }
+    .lgc-link-dialog::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      left: 50%;
+      width: 58px;
+      height: 6px;
+      border-radius: 99px;
+      transform: translateX(-50%);
+      background: rgba(180,180,190,.42);
+      box-shadow: none;
+    }
+    .lgc-link-dialog__top {
+      align-items: center;
+      min-height: 112px;
+      padding: 42px 30px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .lgc-link-dialog__brand {
+      gap: 16px;
+      color: rgba(237,237,243,.78);
+      font-size: clamp(11px, 2.3vw, 16px);
+      line-height: 1.55;
+      letter-spacing: .14em;
+    }
+    .lgc-link-dialog__mark {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border: 0;
+      border-radius: 13px;
+      color: #e4e8f2;
+      background: rgba(255,255,255,.09);
+      font-size: 23px;
+    }
+    .lgc-link-dialog__close {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
+      border: 0;
+      color: rgba(245,245,250,.76);
+      background: rgba(255,255,255,.085);
+      font-size: 25px;
+    }
+    .lgc-link-dialog__body {
+      padding: clamp(28px, 6vw, 48px);
+    }
+    .lgc-link-dialog__eyebrow {
+      margin-bottom: 20px;
+      color: #a9c9d0;
+      font-size: clamp(10px, 1.8vw, 13px);
+      letter-spacing: .16em;
+    }
+    .lgc-link-dialog h3 {
+      max-width: 520px;
+      margin-bottom: 17px;
+      font-family: var(--project-font), Arial, sans-serif;
+      font-size: clamp(29px, 6.2vw, 43px);
+      font-weight: 500;
+      line-height: 1.17;
+      letter-spacing: -.035em;
+    }
+    .lgc-link-dialog__description {
+      max-width: 510px;
+      color: rgba(245,245,249,.88);
+      font-size: clamp(15px, 3.2vw, 23px);
+      line-height: 1.62;
+    }
+    .lgc-link-dialog__destination {
+      gap: 18px;
+      margin-top: 32px;
+      padding: 22px 24px;
+      min-height: 112px;
+      border: 1px solid rgba(220,220,232,.22);
+      border-radius: 23px;
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    .lgc-link-dialog__destination-icon {
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      border-radius: 17px;
+      color: #9dc0ff;
+      background: rgba(142,174,230,.14);
+      font-size: 28px;
+    }
+    .lgc-link-dialog__destination-copy { gap: 7px; }
+    .lgc-link-dialog__destination-label {
+      color: rgba(230,230,239,.58);
+      font-size: 11px;
+      letter-spacing: .15em;
+    }
+    .lgc-link-dialog__destination-url {
+      color: #f0f1f7;
+      font-size: clamp(14px, 2.8vw, 20px);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .lgc-link-dialog__actions {
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .lgc-link-dialog__continue, .lgc-link-dialog__cancel {
+      min-height: 68px;
+      border-radius: 999px;
+      font-size: clamp(14px, 2.6vw, 19px);
+      font-weight: 600;
+    }
+    .lgc-link-dialog__continue {
+      border: 1px solid rgba(190,215,255,.72);
+      color: #101b31;
+      background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
+      box-shadow: 0 8px 28px rgba(105,151,235,.22);
+    }
+    .lgc-link-dialog__continue:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 34px rgba(105,151,235,.32);
+    }
+    .lgc-link-dialog__cancel {
+      min-height: 64px;
+      border: 1px solid rgba(220,220,232,.28);
+      color: rgba(250,250,253,.94);
+      background: rgba(255,255,255,.015);
+    }
+    .lgc-link-dialog__cancel:hover { background: rgba(255,255,255,.075); }
+    .lgc-link-dialog__footnote {
+      margin-top: 25px;
+      color: rgba(230,230,239,.54);
+      font-size: clamp(11px, 2vw, 14px);
+      line-height: 1.55;
+    }
+  
+    /* Category confirmation keeps its below-card placement, using the same sheet language. */
+    .lgc-category-confirm {
+      width: min(100%, 600px);
+      margin: 20px auto 4px;
+      border: 1px solid rgba(190,190,205,.24);
+      border-radius: 26px;
+      background: linear-gradient(155deg, #29292e, #1a1a1f 72%);
+      box-shadow: 0 20px 58px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .lgc-category-confirm::before {
+      height: 5px;
+      width: 58px;
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      top: 13px;
+      border-radius: 99px;
+      background: rgba(180,180,190,.38);
+    }
+    .lgc-category-confirm__inner { padding: 34px clamp(20px,4.5vw,34px) 28px; }
+    .lgc-category-confirm__top { margin-bottom: 22px; }
+    .lgc-category-confirm__tag {
+      color: #a9c9d0;
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
+    .lgc-category-confirm__close {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      color: rgba(255,255,255,.76);
+      background: rgba(255,255,255,.055);
+    }
+    .lgc-category-confirm h3 {
+      margin-bottom: 12px;
+      font-family: var(--project-font), Arial, sans-serif;
+      font-size: clamp(25px,4.5vw,34px);
+      font-weight: 500;
+      letter-spacing: -.03em;
+    }
+    .lgc-category-confirm__description {
+      color: rgba(245,245,249,.82);
+      font-size: clamp(13px,2.4vw,16px);
+      line-height: 1.65;
+    }
+    .lgc-category-confirm__destination-label {
+      margin-top: 22px;
+      color: rgba(230,230,239,.52);
+      letter-spacing: .14em;
+    }
+    .lgc-category-confirm__url {
+      color: #dce7ff;
+      font-size: clamp(12px,2.3vw,15px);
+      font-weight: 600;
+    }
+    .lgc-category-confirm__actions { gap: 11px; margin-top: 24px; }
+    .lgc-category-confirm__actions button {
+      min-height: 54px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .lgc-category-confirm__go {
+      border-color: rgba(190,215,255,.72);
+      color: #101b31;
+      background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
+    }
+    .lgc-category-confirm__back {
+      border-color: rgba(220,220,232,.25);
+      background: rgba(255,255,255,.025);
+    }
+    @media (max-width: 600px) {
+      .lgc-link-backdrop { padding: 14px; }
+      .lgc-link-dialog { width: 100%; max-height: calc(100dvh - 28px); border-radius: 30px; }
+      .lgc-link-dialog__top { min-height: 96px; padding: 38px 20px 20px; gap: 10px; }
+      .lgc-link-dialog__brand { gap: 12px; font-size: 10px; letter-spacing: .12em; }
+      .lgc-link-dialog__mark { width: 42px; height: 42px; flex-basis: 42px; }
+      .lgc-link-dialog__close { width: 44px; height: 44px; flex-basis: 44px; }
+      .lgc-link-dialog__body { padding: 28px 22px 25px; }
+      .lgc-link-dialog__destination { min-height: 94px; padding: 17px; gap: 13px; border-radius: 19px; }
+      .lgc-link-dialog__destination-icon { width: 52px; height: 52px; flex-basis: 52px; }
+      .lgc-link-dialog__actions { margin-top: 26px; }
+      .lgc-link-dialog__continue, .lgc-link-dialog__cancel { min-height: 58px; }
+      .lgc-link-dialog__footnote { margin-top: 20px; }
+      .lgc-category-confirm__actions { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none !important; }
+      .lgc-link-dialog__continue, .lgc-link-dialog__cancel, .lgc-category-confirm__actions button { transition: none !important; }
+    }
 `;
 
 function ArrowUpRight() {
@@ -596,252 +840,7 @@ export default function Project() {
       aria-label="Legit Creations projects"
       className="lgc-project-page py-12 border-b border-[#545454]"
     >
-      <style>{styles}
-  /* External-link interstitial — native-sheet inspired visual refresh */
-  .lgc-link-backdrop {
-    padding: 18px;
-    background: rgba(5, 5, 7, .78);
-    backdrop-filter: blur(18px) saturate(.78);
-    -webkit-backdrop-filter: blur(18px) saturate(.78);
-  }
-  .lgc-link-dialog {
-    width: min(100%, 600px);
-    max-height: calc(100dvh - 36px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid rgba(190,190,205,.28);
-    border-radius: 34px;
-    background: linear-gradient(155deg, rgba(37,37,42,.985), rgba(25,25,30,.99) 62%, rgba(22,22,27,.995));
-    box-shadow: 0 32px 100px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.07);
-    animation: lgcDialogIn 420ms cubic-bezier(.2,.78,.2,1) both;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,.2) transparent;
-  }
-  .lgc-link-dialog::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: 13px;
-    left: 50%;
-    width: 58px;
-    height: 6px;
-    border-radius: 99px;
-    transform: translateX(-50%);
-    background: rgba(180,180,190,.42);
-    box-shadow: none;
-  }
-  .lgc-link-dialog__top {
-    align-items: center;
-    min-height: 112px;
-    padding: 42px 30px 24px;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-  }
-  .lgc-link-dialog__brand {
-    gap: 16px;
-    color: rgba(237,237,243,.78);
-    font-size: clamp(11px, 2.3vw, 16px);
-    line-height: 1.55;
-    letter-spacing: .14em;
-  }
-  .lgc-link-dialog__mark {
-    width: 48px;
-    height: 48px;
-    flex: 0 0 48px;
-    border: 0;
-    border-radius: 13px;
-    color: #e4e8f2;
-    background: rgba(255,255,255,.09);
-    font-size: 23px;
-  }
-  .lgc-link-dialog__close {
-    width: 52px;
-    height: 52px;
-    flex: 0 0 52px;
-    border: 0;
-    color: rgba(245,245,250,.76);
-    background: rgba(255,255,255,.085);
-    font-size: 25px;
-  }
-  .lgc-link-dialog__body {
-    padding: clamp(28px, 6vw, 48px);
-  }
-  .lgc-link-dialog__eyebrow {
-    margin-bottom: 20px;
-    color: #a9c9d0;
-    font-size: clamp(10px, 1.8vw, 13px);
-    letter-spacing: .16em;
-  }
-  .lgc-link-dialog h3 {
-    max-width: 520px;
-    margin-bottom: 17px;
-    font-family: var(--project-font), Arial, sans-serif;
-    font-size: clamp(29px, 6.2vw, 43px);
-    font-weight: 500;
-    line-height: 1.17;
-    letter-spacing: -.035em;
-  }
-  .lgc-link-dialog__description {
-    max-width: 510px;
-    color: rgba(245,245,249,.88);
-    font-size: clamp(15px, 3.2vw, 23px);
-    line-height: 1.62;
-  }
-  .lgc-link-dialog__destination {
-    gap: 18px;
-    margin-top: 32px;
-    padding: 22px 24px;
-    min-height: 112px;
-    border: 1px solid rgba(220,220,232,.22);
-    border-radius: 23px;
-    background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
-  }
-  .lgc-link-dialog__destination-icon {
-    width: 62px;
-    height: 62px;
-    flex: 0 0 62px;
-    border-radius: 17px;
-    color: #9dc0ff;
-    background: rgba(142,174,230,.14);
-    font-size: 28px;
-  }
-  .lgc-link-dialog__destination-copy { gap: 7px; }
-  .lgc-link-dialog__destination-label {
-    color: rgba(230,230,239,.58);
-    font-size: 11px;
-    letter-spacing: .15em;
-  }
-  .lgc-link-dialog__destination-url {
-    color: #f0f1f7;
-    font-size: clamp(14px, 2.8vw, 20px);
-    font-weight: 500;
-    line-height: 1.4;
-  }
-  .lgc-link-dialog__actions {
-    gap: 14px;
-    margin-top: 34px;
-  }
-  .lgc-link-dialog__continue, .lgc-link-dialog__cancel {
-    min-height: 68px;
-    border-radius: 999px;
-    font-size: clamp(14px, 2.6vw, 19px);
-    font-weight: 600;
-  }
-  .lgc-link-dialog__continue {
-    border: 1px solid rgba(190,215,255,.72);
-    color: #101b31;
-    background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
-    box-shadow: 0 8px 28px rgba(105,151,235,.22);
-  }
-  .lgc-link-dialog__continue:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 34px rgba(105,151,235,.32);
-  }
-  .lgc-link-dialog__cancel {
-    min-height: 64px;
-    border: 1px solid rgba(220,220,232,.28);
-    color: rgba(250,250,253,.94);
-    background: rgba(255,255,255,.015);
-  }
-  .lgc-link-dialog__cancel:hover { background: rgba(255,255,255,.075); }
-  .lgc-link-dialog__footnote {
-    margin-top: 25px;
-    color: rgba(230,230,239,.54);
-    font-size: clamp(11px, 2vw, 14px);
-    line-height: 1.55;
-  }
-
-  /* Category confirmation keeps its below-card placement, using the same sheet language. */
-  .lgc-category-confirm {
-    width: min(100%, 600px);
-    margin: 20px auto 4px;
-    border: 1px solid rgba(190,190,205,.24);
-    border-radius: 26px;
-    background: linear-gradient(155deg, #29292e, #1a1a1f 72%);
-    box-shadow: 0 20px 58px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
-  }
-  .lgc-category-confirm::before {
-    height: 5px;
-    width: 58px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    top: 13px;
-    border-radius: 99px;
-    background: rgba(180,180,190,.38);
-  }
-  .lgc-category-confirm__inner { padding: 34px clamp(20px,4.5vw,34px) 28px; }
-  .lgc-category-confirm__top { margin-bottom: 22px; }
-  .lgc-category-confirm__tag {
-    color: #a9c9d0;
-    font-size: 10px;
-    letter-spacing: .15em;
-  }
-  .lgc-category-confirm__close {
-    padding: 8px 12px;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 999px;
-    color: rgba(255,255,255,.76);
-    background: rgba(255,255,255,.055);
-  }
-  .lgc-category-confirm h3 {
-    margin-bottom: 12px;
-    font-family: var(--project-font), Arial, sans-serif;
-    font-size: clamp(25px,4.5vw,34px);
-    font-weight: 500;
-    letter-spacing: -.03em;
-  }
-  .lgc-category-confirm__description {
-    color: rgba(245,245,249,.82);
-    font-size: clamp(13px,2.4vw,16px);
-    line-height: 1.65;
-  }
-  .lgc-category-confirm__destination-label {
-    margin-top: 22px;
-    color: rgba(230,230,239,.52);
-    letter-spacing: .14em;
-  }
-  .lgc-category-confirm__url {
-    color: #dce7ff;
-    font-size: clamp(12px,2.3vw,15px);
-    font-weight: 600;
-  }
-  .lgc-category-confirm__actions { gap: 11px; margin-top: 24px; }
-  .lgc-category-confirm__actions button {
-    min-height: 54px;
-    border-radius: 999px;
-    font-size: 12px;
-  }
-  .lgc-category-confirm__go {
-    border-color: rgba(190,215,255,.72);
-    color: #101b31;
-    background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
-  }
-  .lgc-category-confirm__back {
-    border-color: rgba(220,220,232,.25);
-    background: rgba(255,255,255,.025);
-  }
-  @media (max-width: 600px) {
-    .lgc-link-backdrop { padding: 14px; }
-    .lgc-link-dialog { width: 100%; max-height: calc(100dvh - 28px); border-radius: 30px; }
-    .lgc-link-dialog__top { min-height: 96px; padding: 38px 20px 20px; gap: 10px; }
-    .lgc-link-dialog__brand { gap: 12px; font-size: 10px; letter-spacing: .12em; }
-    .lgc-link-dialog__mark { width: 42px; height: 42px; flex-basis: 42px; }
-    .lgc-link-dialog__close { width: 44px; height: 44px; flex-basis: 44px; }
-    .lgc-link-dialog__body { padding: 28px 22px 25px; }
-    .lgc-link-dialog__destination { min-height: 94px; padding: 17px; gap: 13px; border-radius: 19px; }
-    .lgc-link-dialog__destination-icon { width: 52px; height: 52px; flex-basis: 52px; }
-    .lgc-link-dialog__actions { margin-top: 26px; }
-    .lgc-link-dialog__continue, .lgc-link-dialog__cancel { min-height: 58px; }
-    .lgc-link-dialog__footnote { margin-top: 20px; }
-    .lgc-category-confirm__actions { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none !important; }
-    .lgc-link-dialog__continue, .lgc-link-dialog__cancel, .lgc-category-confirm__actions button { transition: none !important; }
-  }
-
-</style>
+      <style>{styles}</style>
 
       <div className="lgc-project-banner">
         <img
