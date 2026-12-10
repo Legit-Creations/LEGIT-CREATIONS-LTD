@@ -320,142 +320,352 @@ const styles = `
   .lgc-category-card:hover .lgc-category-card__arrow,
   .lgc-category-card:focus-visible .lgc-category-card__arrow { transform: translate(2px,2px); }
 
-  /* External-link interstitials */
+  /* External-link interstitial — Google Material 3 dark sheet */
   .lgc-link-backdrop {
-    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
-    padding: 22px; background: rgba(5,5,6,.76); backdrop-filter: blur(13px);
-    -webkit-backdrop-filter: blur(13px); animation: lgcBackdropIn 220ms ease both;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(8, 9, 12, 0.72);
+    backdrop-filter: blur(14px) saturate(0.85);
+    -webkit-backdrop-filter: blur(14px) saturate(0.85);
+    animation: lgcBackdropIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
   }
+
   .lgc-link-dialog {
-    position: relative; width: min(100%, 460px); overflow: hidden;
-    border: 1px solid rgba(255,255,255,.15); border-radius: 22px;
-    background: linear-gradient(145deg, #292725 0%, #1b1a19 58%, #171615 100%);
-    color: #fcfcfc; box-shadow: 0 28px 90px rgba(0,0,0,.62), 0 0 0 1px rgba(196,154,112,.08);
-    animation: lgcDialogIn 360ms cubic-bezier(.18,.82,.22,1) both;
+    position: relative;
+    width: min(100%, 380px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 28px;
+    background: #1e1f23;
+    color: #e3e5ea;
+    box-shadow:
+      0 24px 64px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    animation: lgcDialogIn 300ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
   }
+
   .lgc-link-dialog::before {
-    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
-    background: linear-gradient(90deg, transparent, #c99a5b 22%, #f0d09a 50%, #c99a5b 78%, transparent);
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.24);
+    pointer-events: none;
   }
+
   .lgc-link-dialog__top {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 23px 25px 18px; border-bottom: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
+
   .lgc-link-dialog__brand {
-    display: flex; align-items: center; gap: 10px; color: #d8b27d;
-    font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
+
   .lgc-link-dialog__mark {
-    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
-    border: 1px solid rgba(216,178,125,.3); background: rgba(216,178,125,.1);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    color: #c4c7cf;
+    background: #2a2c32;
   }
+
+  .lgc-link-dialog__brand-text {
+    color: #c4c7cf;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
   .lgc-link-dialog__close {
-    display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%; color: rgba(255,255,255,.72); background: rgba(255,255,255,.045);
-    cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 0;
+    border-radius: 50%;
+    color: #c4c7cf;
+    background: #2a2c32;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
   }
-  .lgc-link-dialog__close:hover { color: #fff; background: rgba(255,255,255,.12); transform: rotate(90deg); }
-  .lgc-link-dialog__body { padding: 25px 26px 26px; }
+
+  .lgc-link-dialog__close:hover {
+    color: #ffffff;
+    background: #353840;
+  }
+
+  .lgc-link-dialog__body {
+    padding: 22px 22px 24px;
+  }
+
   .lgc-link-dialog__eyebrow {
-    margin: 0 0 10px; color: #c9a779; font-size: 9px; font-weight: 700;
-    letter-spacing: .16em; text-transform: uppercase;
+    margin: 0 0 8px;
+    color: #93b3c4;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
+
   .lgc-link-dialog h3 {
-    margin: 0 0 10px; font-family: var(--project-heading); font-size: clamp(25px,5vw,32px);
-    font-weight: 400; line-height: 1.12; letter-spacing: -.025em; color: #fff;
+    margin: 0 0 10px;
+    font-family: var(--project-font), sans-serif;
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: #f3f4f7;
   }
+
   .lgc-link-dialog__description {
-    margin: 0; max-width: 370px; color: rgba(255,255,255,.72);
-    font-size: 13px; line-height: 1.65;
+    margin: 0;
+    color: #b8bcc6;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.56;
   }
+
   .lgc-link-dialog__destination {
-    display: flex; align-items: center; gap: 12px; margin-top: 21px; padding: 13px 14px;
-    border: 1px solid rgba(216,178,125,.2); border-radius: 12px;
-    background: linear-gradient(110deg, rgba(216,178,125,.11), rgba(255,255,255,.035));
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    padding: 13px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: #26282e;
   }
+
   .lgc-link-dialog__destination-icon {
-    display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px;
-    color: #e4bd82; background: rgba(216,178,125,.13);
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+    color: #a8c7fa;
+    background: rgba(168, 199, 250, 0.12);
   }
-  .lgc-link-dialog__destination-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+
+  .lgc-link-dialog__destination-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
   .lgc-link-dialog__destination-label {
-    color: rgba(255,255,255,.48); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: #8e939e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
   }
+
   .lgc-link-dialog__destination-url {
-    overflow-wrap: anywhere; color: #f4dfc0; font-size: 12px; font-weight: 600;
+    overflow-wrap: anywhere;
+    color: #eef0f5;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.38;
   }
-  .lgc-link-dialog__actions { display: grid; gap: 9px; margin-top: 22px; }
-  .lgc-link-dialog__continue, .lgc-link-dialog__cancel {
-    display: flex; justify-content: center; align-items: center; gap: 9px; width: 100%;
-    min-height: 47px; border-radius: 10px; font: 600 13px var(--project-font); cursor: pointer;
-    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+
+  .lgc-link-dialog__actions {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
   }
-  .lgc-link-dialog__continue {
-    border: 1px solid #e5bd7e; color: #20170d;
-    background: linear-gradient(105deg, #d3a45f, #f0ce94 52%, #d7aa68);
-    box-shadow: 0 7px 22px rgba(190,139,67,.2);
-  }
-  .lgc-link-dialog__continue:hover { transform: translateY(-2px); box-shadow: 0 11px 27px rgba(190,139,67,.3); }
+
+  .lgc-link-dialog__continue,
   .lgc-link-dialog__cancel {
-    border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.88); background: rgba(255,255,255,.035);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-family: var(--project-font), sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
   }
-  .lgc-link-dialog__cancel:hover { background: rgba(255,255,255,.09); }
+
+  .lgc-link-dialog__continue {
+    border: 0;
+    color: #062e6f;
+    background: #a8c7fa;
+    box-shadow: 0 2px 10px rgba(168, 199, 250, 0.18);
+  }
+
+  .lgc-link-dialog__continue:hover {
+    background: #b8d2fb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(168, 199, 250, 0.28);
+  }
+
+  .lgc-link-dialog__continue:active {
+    transform: translateY(0);
+  }
+
+  .lgc-link-dialog__cancel {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e3e5ea;
+    background: transparent;
+  }
+
+  .lgc-link-dialog__cancel:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
   .lgc-link-dialog__footnote {
-    margin: 15px 0 0; color: rgba(255,255,255,.38); font-size: 10px; line-height: 1.5; text-align: center;
+    margin: 16px 0 0;
+    color: #8e939e;
+    font-size: 11px;
+    line-height: 1.48;
+    text-align: center;
   }
+
+  /* Category confirmation — matches M3 dark sheet tokens */
   .lgc-category-confirm {
-    width: min(100% - 12px, 540px); margin: 18px auto 4px; position: relative;
-    border: 1px solid rgba(255,255,255,.15); border-radius: 18px; overflow: hidden;
-    background: linear-gradient(145deg, #292725, #1a1918 72%);
-    box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 28px rgba(196,154,112,.07);
-    animation: lgcCategoryIn 300ms cubic-bezier(.18,.82,.22,1) both;
+    position: relative;
+    width: min(100%, 460px);
+    margin: 18px auto 4px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 24px;
+    background: #1e1f23;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    animation: lgcCategoryIn 260ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
   }
   .lgc-category-confirm::before {
-    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
-    background: linear-gradient(90deg, transparent, #c99a5b 25%, #f0d09a 50%, #c99a5b 75%, transparent);
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.24);
   }
-  .lgc-category-confirm__inner { padding: 20px 21px 19px; }
-  .lgc-category-confirm__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .lgc-category-confirm__inner { padding: 26px 20px 20px; }
+  .lgc-category-confirm__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
   .lgc-category-confirm__tag {
-    color: #d8b27d; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+    color: #93b3c4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .lgc-category-confirm__close {
-    border: 0; padding: 5px 8px; color: rgba(255,255,255,.55); background: transparent;
-    font: 500 11px var(--project-font); cursor: pointer;
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 999px;
+    color: #c4c7cf;
+    background: #2a2c32;
+    font: 500 11px var(--project-font);
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
   }
+  .lgc-category-confirm__close:hover { color: #fff; background: #353840; }
   .lgc-category-confirm h3 {
-    margin: 9px 0 7px; color: #fff; font: 400 clamp(21px,4vw,27px)/1.16 var(--project-heading);
+    margin: 0 0 8px;
+    color: #f3f4f7;
+    font: 500 20px/1.25 var(--project-font);
+    letter-spacing: -0.02em;
   }
-  .lgc-category-confirm__description { margin: 0; color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.6; }
-   .lgc-category-confirm__destination-label {
-    display: block; margin-top: 15px; margin-bottom: 5px; color: rgba(255,255,255,.48);
-    font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  .lgc-category-confirm__description {
+    margin: 0;
+    color: #b8bcc6;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .lgc-category-confirm__destination-label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 4px;
+    color: #8e939e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
   }
   .lgc-category-confirm__url {
-    display: block; color: #f0d09a; font-size: 11px; font-weight: 600; overflow-wrap: anywhere;
+    display: block;
+    color: #eef0f5;
+    font-size: 12.5px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
   }
-  .lgc-category-confirm__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 19px; }
-   .lgc-category-confirm__actions button {
-    min-height: 46px; border-radius: 9px; padding: 10px 13px; font: 600 12px var(--project-font); cursor: pointer;
-    transition: transform 180ms ease, background 180ms ease;
+  .lgc-category-confirm__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .lgc-category-confirm__actions button {
+    height: 44px;
+    border-radius: 999px;
+    padding: 0 16px;
+    font: 600 13px var(--project-font);
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
   }
   .lgc-category-confirm__go {
-    border: 1px solid #e5bd7e; color: #20170d;
-    background: linear-gradient(105deg, #d3a45f, #f0ce94 52%, #d7aa68);
+    border: 0;
+    color: #062e6f;
+    background: #a8c7fa;
   }
+  .lgc-category-confirm__go:hover { background: #b8d2fb; transform: translateY(-1px); }
   .lgc-category-confirm__back {
-    border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e3e5ea;
+    background: transparent;
   }
-  .lgc-category-confirm__actions button:hover { transform: translateY(-1px); }
+  .lgc-category-confirm__back:hover { background: rgba(255, 255, 255, 0.06); }
+
+  @keyframes lgcBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lgcDialogIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes lgcCategoryIn { from { opacity: 0; transform: translateY(-8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
   @media (max-width: 480px) {
-    .lgc-category-confirm { width: 100%; margin-top: 14px; }
-    .lgc-category-confirm__inner { padding: 18px 17px; }
     .lgc-category-confirm__actions { grid-template-columns: 1fr; }
   }
-  @keyframes lgcBackdropIn { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes lgcDialogIn { from { opacity: 0; transform: translateY(16px) scale(.965); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes lgcCategoryIn { from { opacity: 0; transform: translateY(-9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
   @media (min-width: 600px) {
     .lgc-project-intro { padding: 28px; }
     .lgc-project-featured { padding-bottom: 40px; }
@@ -480,252 +690,12 @@ const styles = `
     .lgc-project-banner img { animation: none; opacity: 1; transform: none; }
     .projectEmc__bg, .projectEmc__badge, .projectEmc__title, .projectEmc__arrow,
     .lgc-category-card__bg, .lgc-category-card__arrow,
-    .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none; transition: none; }
+    .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm,
+    .lgc-link-dialog__continue, .lgc-link-dialog__cancel, .lgc-category-confirm__actions button {
+      animation: none !important;
+      transition: none !important;
+    }
   }
-
-    /* External-link interstitial — native-sheet inspired visual refresh */
-    .lgc-link-backdrop {
-      padding: 18px;
-      background: rgba(5, 5, 7, .78);
-      backdrop-filter: blur(18px) saturate(.78);
-      -webkit-backdrop-filter: blur(18px) saturate(.78);
-    }
-    .lgc-link-dialog {
-      width: min(100%, 600px);
-      max-height: calc(100dvh - 36px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      border: 1px solid rgba(190,190,205,.28);
-      border-radius: 34px;
-      background: linear-gradient(155deg, rgba(37,37,42,.985), rgba(25,25,30,.99) 62%, rgba(22,22,27,.995));
-      box-shadow: 0 32px 100px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.07);
-      animation: lgcDialogIn 420ms cubic-bezier(.2,.78,.2,1) both;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255,255,255,.2) transparent;
-    }
-    .lgc-link-dialog::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      top: 13px;
-      left: 50%;
-      width: 58px;
-      height: 6px;
-      border-radius: 99px;
-      transform: translateX(-50%);
-      background: rgba(180,180,190,.42);
-      box-shadow: none;
-    }
-    .lgc-link-dialog__top {
-      align-items: center;
-      min-height: 112px;
-      padding: 42px 30px 24px;
-      border-bottom: 1px solid rgba(255,255,255,.12);
-    }
-    .lgc-link-dialog__brand {
-      gap: 16px;
-      color: rgba(237,237,243,.78);
-      font-size: clamp(11px, 2.3vw, 16px);
-      line-height: 1.55;
-      letter-spacing: .14em;
-    }
-    .lgc-link-dialog__mark {
-      width: 48px;
-      height: 48px;
-      flex: 0 0 48px;
-      border: 0;
-      border-radius: 13px;
-      color: #e4e8f2;
-      background: rgba(255,255,255,.09);
-      font-size: 23px;
-    }
-    .lgc-link-dialog__close {
-      width: 52px;
-      height: 52px;
-      flex: 0 0 52px;
-      border: 0;
-      color: rgba(245,245,250,.76);
-      background: rgba(255,255,255,.085);
-      font-size: 25px;
-    }
-    .lgc-link-dialog__body {
-      padding: clamp(28px, 6vw, 48px);
-    }
-    .lgc-link-dialog__eyebrow {
-      margin-bottom: 20px;
-      color: #a9c9d0;
-      font-size: clamp(10px, 1.8vw, 13px);
-      letter-spacing: .16em;
-    }
-    .lgc-link-dialog h3 {
-      max-width: 520px;
-      margin-bottom: 17px;
-      font-family: var(--project-font), Arial, sans-serif;
-      font-size: clamp(29px, 6.2vw, 43px);
-      font-weight: 500;
-      line-height: 1.17;
-      letter-spacing: -.035em;
-    }
-    .lgc-link-dialog__description {
-      max-width: 510px;
-      color: rgba(245,245,249,.88);
-      font-size: clamp(15px, 3.2vw, 23px);
-      line-height: 1.62;
-    }
-    .lgc-link-dialog__destination {
-      gap: 18px;
-      margin-top: 32px;
-      padding: 22px 24px;
-      min-height: 112px;
-      border: 1px solid rgba(220,220,232,.22);
-      border-radius: 23px;
-      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
-    }
-    .lgc-link-dialog__destination-icon {
-      width: 62px;
-      height: 62px;
-      flex: 0 0 62px;
-      border-radius: 17px;
-      color: #9dc0ff;
-      background: rgba(142,174,230,.14);
-      font-size: 28px;
-    }
-    .lgc-link-dialog__destination-copy { gap: 7px; }
-    .lgc-link-dialog__destination-label {
-      color: rgba(230,230,239,.58);
-      font-size: 11px;
-      letter-spacing: .15em;
-    }
-    .lgc-link-dialog__destination-url {
-      color: #f0f1f7;
-      font-size: clamp(14px, 2.8vw, 20px);
-      font-weight: 500;
-      line-height: 1.4;
-    }
-    .lgc-link-dialog__actions {
-      gap: 14px;
-      margin-top: 34px;
-    }
-    .lgc-link-dialog__continue, .lgc-link-dialog__cancel {
-      min-height: 68px;
-      border-radius: 999px;
-      font-size: clamp(14px, 2.6vw, 19px);
-      font-weight: 600;
-    }
-    .lgc-link-dialog__continue {
-      border: 1px solid rgba(190,215,255,.72);
-      color: #101b31;
-      background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
-      box-shadow: 0 8px 28px rgba(105,151,235,.22);
-    }
-    .lgc-link-dialog__continue:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(105,151,235,.32);
-    }
-    .lgc-link-dialog__cancel {
-      min-height: 64px;
-      border: 1px solid rgba(220,220,232,.28);
-      color: rgba(250,250,253,.94);
-      background: rgba(255,255,255,.015);
-    }
-    .lgc-link-dialog__cancel:hover { background: rgba(255,255,255,.075); }
-    .lgc-link-dialog__footnote {
-      margin-top: 25px;
-      color: rgba(230,230,239,.54);
-      font-size: clamp(11px, 2vw, 14px);
-      line-height: 1.55;
-    }
-  
-    /* Category confirmation keeps its below-card placement, using the same sheet language. */
-    .lgc-category-confirm {
-      width: min(100%, 600px);
-      margin: 20px auto 4px;
-      border: 1px solid rgba(190,190,205,.24);
-      border-radius: 26px;
-      background: linear-gradient(155deg, #29292e, #1a1a1f 72%);
-      box-shadow: 0 20px 58px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
-    }
-    .lgc-category-confirm::before {
-      height: 5px;
-      width: 58px;
-      left: 50%;
-      right: auto;
-      transform: translateX(-50%);
-      top: 13px;
-      border-radius: 99px;
-      background: rgba(180,180,190,.38);
-    }
-    .lgc-category-confirm__inner { padding: 34px clamp(20px,4.5vw,34px) 28px; }
-    .lgc-category-confirm__top { margin-bottom: 22px; }
-    .lgc-category-confirm__tag {
-      color: #a9c9d0;
-      font-size: 10px;
-      letter-spacing: .15em;
-    }
-    .lgc-category-confirm__close {
-      padding: 8px 12px;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 999px;
-      color: rgba(255,255,255,.76);
-      background: rgba(255,255,255,.055);
-    }
-    .lgc-category-confirm h3 {
-      margin-bottom: 12px;
-      font-family: var(--project-font), Arial, sans-serif;
-      font-size: clamp(25px,4.5vw,34px);
-      font-weight: 500;
-      letter-spacing: -.03em;
-    }
-    .lgc-category-confirm__description {
-      color: rgba(245,245,249,.82);
-      font-size: clamp(13px,2.4vw,16px);
-      line-height: 1.65;
-    }
-    .lgc-category-confirm__destination-label {
-      margin-top: 22px;
-      color: rgba(230,230,239,.52);
-      letter-spacing: .14em;
-    }
-    .lgc-category-confirm__url {
-      color: #dce7ff;
-      font-size: clamp(12px,2.3vw,15px);
-      font-weight: 600;
-    }
-    .lgc-category-confirm__actions { gap: 11px; margin-top: 24px; }
-    .lgc-category-confirm__actions button {
-      min-height: 54px;
-      border-radius: 999px;
-      font-size: 12px;
-    }
-    .lgc-category-confirm__go {
-      border-color: rgba(190,215,255,.72);
-      color: #101b31;
-      background: linear-gradient(110deg, #82aefb, #a8c7ff 52%, #82aefb);
-    }
-    .lgc-category-confirm__back {
-      border-color: rgba(220,220,232,.25);
-      background: rgba(255,255,255,.025);
-    }
-    @media (max-width: 600px) {
-      .lgc-link-backdrop { padding: 14px; }
-      .lgc-link-dialog { width: 100%; max-height: calc(100dvh - 28px); border-radius: 30px; }
-      .lgc-link-dialog__top { min-height: 96px; padding: 38px 20px 20px; gap: 10px; }
-      .lgc-link-dialog__brand { gap: 12px; font-size: 10px; letter-spacing: .12em; }
-      .lgc-link-dialog__mark { width: 42px; height: 42px; flex-basis: 42px; }
-      .lgc-link-dialog__close { width: 44px; height: 44px; flex-basis: 44px; }
-      .lgc-link-dialog__body { padding: 28px 22px 25px; }
-      .lgc-link-dialog__destination { min-height: 94px; padding: 17px; gap: 13px; border-radius: 19px; }
-      .lgc-link-dialog__destination-icon { width: 52px; height: 52px; flex-basis: 52px; }
-      .lgc-link-dialog__actions { margin-top: 26px; }
-      .lgc-link-dialog__continue, .lgc-link-dialog__cancel { min-height: 58px; }
-      .lgc-link-dialog__footnote { margin-top: 20px; }
-      .lgc-category-confirm__actions { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none !important; }
-      .lgc-link-dialog__continue, .lgc-link-dialog__cancel, .lgc-category-confirm__actions button { transition: none !important; }
-    }
 `;
 
 function ArrowUpRight() {
@@ -744,6 +714,48 @@ function ArrowDiagonal() {
       strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="6" y1="6" x2="18" y2="18" />
       <polyline points="18 8 18 18 8 18" />
+    </svg>
+  );
+}
+
+function ExternalBoxIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  );
+}
+
+function ActionArrowIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="8 7 17 7 17 16" />
     </svg>
   );
 }
@@ -977,35 +989,79 @@ export default function Project() {
       </section>
 
       {activeDestination?.kind === "homepage" && (
-        <div className="lgc-link-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setActiveDestination(null);
-        }}>
-          <div className="lgc-link-dialog" role="dialog" aria-modal="true" aria-labelledby="lgc-link-dialog-title" aria-describedby="lgc-link-dialog-description">
+        <div
+          className="lgc-link-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setActiveDestination(null);
+          }}
+        >
+          <div
+            className="lgc-link-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lgc-link-dialog-title"
+            aria-describedby="lgc-link-dialog-description"
+          >
             <div className="lgc-link-dialog__top">
               <div className="lgc-link-dialog__brand">
-                <span className="lgc-link-dialog__mark" aria-hidden="true">↗</span>
-                <span>Legit Creations · External link</span>
+                <span className="lgc-link-dialog__mark">
+                  <ExternalBoxIcon />
+                </span>
+                <span className="lgc-link-dialog__brand-text">
+                  Legit Creations · External<br />Link
+                </span>
               </div>
-              <button type="button" className="lgc-link-dialog__close" onClick={() => setActiveDestination(null)} aria-label="Close dialog">✕</button>
+              <button
+                type="button"
+                className="lgc-link-dialog__close"
+                onClick={() => setActiveDestination(null)}
+                aria-label="Close dialog"
+              >
+                <CloseIcon />
+              </button>
             </div>
+
             <div className="lgc-link-dialog__body">
               <p className="lgc-link-dialog__eyebrow">{activeDestination.eyebrow}</p>
               <h3 id="lgc-link-dialog-title">{activeDestination.title}</h3>
-              <p className="lgc-link-dialog__description" id="lgc-link-dialog-description">{activeDestination.description}</p>
+              <p className="lgc-link-dialog__description" id="lgc-link-dialog-description">
+                {activeDestination.description}
+              </p>
+
               <div className="lgc-link-dialog__destination">
-                <span className="lgc-link-dialog__destination-icon" aria-hidden="true">◎</span>
+                <span className="lgc-link-dialog__destination-icon">
+                  <GlobeIcon />
+                </span>
                 <span className="lgc-link-dialog__destination-copy">
                   <span className="lgc-link-dialog__destination-label">You are going to</span>
-                  <span className="lgc-link-dialog__destination-url">65dcea70b89a9.site123.me · Main homepage</span>
+                  <span className="lgc-link-dialog__destination-url">
+                    65dcea70b89a9.site123.me ·<br />Main homepage
+                  </span>
                 </span>
               </div>
+
               <div className="lgc-link-dialog__actions">
-                <button type="button" className="lgc-link-dialog__continue" onClick={() => window.open(activeDestination.url, "_blank", "noopener,noreferrer")}>
-                  {activeDestination.action} <span aria-hidden="true">↗</span>
+                <button
+                  type="button"
+                  className="lgc-link-dialog__continue"
+                  onClick={() => window.open(activeDestination.url, "_blank", "noopener,noreferrer")}
+                >
+                  <span>{activeDestination.action}</span>
+                  <ActionArrowIcon />
                 </button>
-                <button type="button" className="lgc-link-dialog__cancel" onClick={() => setActiveDestination(null)}>Go Back to Project</button>
+                <button
+                  type="button"
+                  className="lgc-link-dialog__cancel"
+                  onClick={() => setActiveDestination(null)}
+                >
+                  Go Back to Project
+                </button>
               </div>
-              <p className="lgc-link-dialog__footnote">You’ll open the EMC website in a new tab. This project page will remain open.</p>
+
+              <p className="lgc-link-dialog__footnote">
+                You’ll open the EMC website in a new tab. This project<br />page will remain open.
+              </p>
             </div>
           </div>
         </div>
