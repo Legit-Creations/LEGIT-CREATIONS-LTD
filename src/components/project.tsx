@@ -404,7 +404,7 @@ const styles = `
     margin: 15px 0 0; color: rgba(255,255,255,.38); font-size: 10px; line-height: 1.5; text-align: center;
   }
   .lgc-category-confirm {
-    width: min(100% - 12px, 470px); margin: 18px auto 4px; position: relative;
+    width: min(100% - 12px, 540px); margin: 18px auto 4px; position: relative;
     border: 1px solid rgba(255,255,255,.15); border-radius: 18px; overflow: hidden;
     background: linear-gradient(145deg, #292725, #1a1918 72%);
     box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 28px rgba(196,154,112,.07);
@@ -427,12 +427,16 @@ const styles = `
     margin: 9px 0 7px; color: #fff; font: 400 clamp(21px,4vw,27px)/1.16 var(--project-heading);
   }
   .lgc-category-confirm__description { margin: 0; color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.6; }
-  .lgc-category-confirm__url {
-    display: block; margin-top: 11px; color: #e4c18f; font-size: 10px; overflow-wrap: anywhere;
+   .lgc-category-confirm__destination-label {
+    display: block; margin-top: 15px; margin-bottom: 5px; color: rgba(255,255,255,.48);
+    font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
   }
-  .lgc-category-confirm__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 17px; }
-  .lgc-category-confirm__actions button {
-    min-height: 42px; border-radius: 9px; font: 600 11px var(--project-font); cursor: pointer;
+  .lgc-category-confirm__url {
+    display: block; color: #f0d09a; font-size: 11px; font-weight: 600; overflow-wrap: anywhere;
+  }
+  .lgc-category-confirm__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 19px; }
+   .lgc-category-confirm__actions button {
+    min-height: 46px; border-radius: 9px; padding: 10px 13px; font: 600 12px var(--project-font); cursor: pointer;
     transition: transform 180ms ease, background 180ms ease;
   }
   .lgc-category-confirm__go {
@@ -443,6 +447,11 @@ const styles = `
     border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(255,255,255,.04);
   }
   .lgc-category-confirm__actions button:hover { transform: translateY(-1px); }
+  @media (max-width: 480px) {
+    .lgc-category-confirm { width: 100%; margin-top: 14px; }
+    .lgc-category-confirm__inner { padding: 18px 17px; }
+    .lgc-category-confirm__actions { grid-template-columns: 1fr; }
+  }
   @keyframes lgcBackdropIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes lgcDialogIn { from { opacity: 0; transform: translateY(16px) scale(.965); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes lgcCategoryIn { from { opacity: 0; transform: translateY(-9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -693,6 +702,7 @@ export default function Project() {
               </div>
               <h3 id="lgc-category-confirm-title">{activeDestination.title}</h3>
               <p className="lgc-category-confirm__description">{activeDestination.description}</p>
+              <span className="lgc-category-confirm__destination-label">You are going to</span>
               <span className="lgc-category-confirm__url">{activeDestination.url.replace("https://", "")}</span>
               <div className="lgc-category-confirm__actions">
                 <button type="button" className="lgc-category-confirm__go" onClick={() => window.open(activeDestination.url, "_blank", "noopener,noreferrer")}>
