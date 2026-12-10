@@ -412,7 +412,7 @@ export default function Project() {
           rel="noopener noreferrer"
         >
           <img
-            src="/IMG_8169.jpeg"
+            src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg"
             alt="Boutique shelves displaying curated handbags, wallets, and footwear"
             className="projectEmc__bg"
             loading="lazy"
@@ -421,7 +421,7 @@ export default function Project() {
           <div className="projectEmc__overlay" />
           <div className="projectEmc__center">
             <div className="projectEmc__badge">
-              <img src="/IMG_8170.png" alt="Eagles' Market Consults logo" loading="lazy" decoding="async" />
+              <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png" alt="Eagles' Market Consults logo" loading="lazy" decoding="async" />
             </div>
             <h3 className="projectEmc__title">Eagles’ Market Consults</h3>
           </div>
