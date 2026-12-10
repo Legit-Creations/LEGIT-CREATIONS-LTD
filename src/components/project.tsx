@@ -245,11 +245,11 @@ const styles = `
   .lgc-category-section {
     width: 100%;
     background: #050505;
-    padding: clamp(12px, 2.7vw, 24px);
+    padding: clamp(8px, 2.2vw, 20px);
   }
   .lgc-category-flex {
     display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;
-    gap: clamp(10px, 2vw, 18px); width: 100%;
+    gap: clamp(6px, 1.6vw, 14px); width: 100%;
   }
   .lgc-category-card {
     position: relative; display: flex; align-items: flex-end; gap: 2px; flex: 1 1 0;
