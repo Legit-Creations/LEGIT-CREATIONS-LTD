@@ -66,7 +66,7 @@ export function normalizeSiteUrl(
 }
 
 export const BRAND: BrandConfig = {
-  name: "Legit Creations",
+  name: "Legit Creations Ltd",
   legalName: "LEGIT CREATIONS LTD",
   shortName: "LGC",
   tagline: "Performance is the Product",
@@ -205,7 +205,7 @@ export function generatePageMetadata(
 }
 
 export const METADATA_TEMPLATES = {
-  titleTemplate: "%s | Legit Creations",
+  titleTemplate: "%s | Legit Creations Ltd",
   defaultTitle: `${BRAND.name} | ${BRAND.tagline}`,
   defaultDescription: BRAND.descriptions.short,
 };
