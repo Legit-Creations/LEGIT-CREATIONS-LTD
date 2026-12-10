@@ -172,6 +172,60 @@ const styles = `
   .projectEmc:hover .projectEmc__arrow,
   .projectEmc:focus-visible .projectEmc__arrow { transform: translate(3px,-3px); }
 
+  .lgc-project-story {
+    width: 100%;
+    padding: clamp(30px, 6vw, 64px) clamp(22px, 6vw, 76px);
+    background: #141313;
+    border-top: 1px solid rgba(252,252,252,.12);
+  }
+  .lgc-project-story__inner {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .lgc-project-story__eyebrow {
+    display: inline-block;
+    margin: 0 0 14px;
+    color: #c49a70;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .lgc-project-story h3 {
+    max-width: 760px;
+    margin: 0 0 22px;
+    color: var(--project-white);
+    font-family: var(--project-heading);
+    font-size: clamp(25px, 4.2vw, 42px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -.025em;
+  }
+  .lgc-project-story__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    max-width: 900px;
+  }
+  .lgc-project-story__body p {
+    margin: 0;
+    color: rgba(252,252,252,.78);
+    font-size: clamp(13px, 1.45vw, 15px);
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+  }
+  .lgc-project-story__body strong {
+    color: var(--project-white);
+    font-weight: 600;
+  }
+  @media (min-width: 760px) {
+    .lgc-project-story__body { gap: 20px; }
+  }
+
   .lgc-category-section {
     width: 100%; background: #050505;
     padding: clamp(8px,2vw,16px) clamp(10px,2.5vw,24px);
@@ -359,6 +413,21 @@ export default function Project() {
             <ArrowUpRight />
           </div>
         </a>
+      </section>
+
+      <section className="lgc-project-story" aria-labelledby="lgc-project-story-title" data-project-reveal>
+        <div className="lgc-project-story__inner">
+          <p className="lgc-project-story__eyebrow">Project overview · Eagles’ Market Consults</p>
+          <h3 id="lgc-project-story-title">Transforming Multi-Sector Commerce in West Africa</h3>
+          <div className="lgc-project-story__body">
+            <p>
+              Eagles’ Market Consults, led by legal practitioner and business consultant <strong>B. C. Okoro Esq.</strong>, needed a modern digital presence to bring customer communication together across three core business divisions: retail inventory spanning automobiles, luxury fashion and health products; real estate and property management; and corporate advisory.
+            </p>
+            <p>
+              <strong>Legit Creations Ltd.</strong> designed and deployed a custom, performance-first web experience guided by our principle, <strong>“Performance is the Product.”</strong> Replacing the friction of traditional shopping-cart journeys with a lightweight, edge-cached architecture designed for metered mobile networks, the platform makes browsing faster and simpler through structured catalogues and direct vendor enquiry channels—helping shorten transaction cycles and strengthen brand credibility.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="lgc-category-section" aria-label="Interior Categories" data-project-reveal>
