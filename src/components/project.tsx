@@ -38,7 +38,12 @@ const styles = `
     transform: translateY(0);
   }
 
-  .lgc-project-banner { position: relative; width: 100%; overflow: hidden; }
+  .lgc-project-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
   .lgc-project-banner img {
     width: 100%;
     height: auto;
@@ -53,9 +58,15 @@ const styles = `
     to { opacity: 1; transform: scale(1); }
   }
 
-  .lgc-project-intro { width: 100%; padding: 24px; }
+  .lgc-project-intro {
+    width: 100%;
+    padding: clamp(18px, 3vw, 32px) clamp(20px, 5vw, 64px);
+    margin-bottom: clamp(24px, 4vw, 44px);
+  }
   .lgc-project-intro p {
     width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
     font-size: clamp(11px, 2.3vw, 20px);
     font-weight: 400;
     line-height: 1.42;
@@ -66,7 +77,8 @@ const styles = `
 
   .lgc-project-featured {
     width: 100%;
-    padding: 0 16px 32px;
+    padding: 0 clamp(16px, 3vw, 32px) clamp(32px, 5vw, 56px);
+    margin-bottom: clamp(12px, 2vw, 24px);
     text-align: center;
   }
 
@@ -103,7 +115,10 @@ const styles = `
     color: var(--project-white); overflow-wrap: break-word;
   }
 
-  .lgc-project-showcase { width: 100%; }
+  .lgc-project-showcase {
+    width: 100%;
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
   .projectEmc {
     position: relative; display: block; width: 100%; aspect-ratio: 800 / 354;
     min-height: 195px; overflow: hidden; text-decoration: none;
@@ -174,7 +189,8 @@ const styles = `
 
   .lgc-project-story {
     width: 100%;
-    padding: clamp(30px, 6vw, 64px) clamp(22px, 6vw, 76px);
+    padding: clamp(32px, 5vw, 60px) clamp(22px, 6vw, 76px);
+    margin-bottom: clamp(24px, 4vw, 48px);
     background: #141313;
     border-top: 1px solid rgba(252,252,252,.12);
   }
@@ -228,7 +244,7 @@ const styles = `
 
   .lgc-category-section {
     width: 100%; background: #050505;
-    padding: clamp(8px,2vw,16px) clamp(10px,2.5vw,24px);
+    padding: clamp(12px, 2.5vw, 24px) clamp(12px, 3vw, 28px);
   }
   .lgc-category-flex {
     display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;
@@ -353,7 +369,7 @@ export default function Project() {
       ref={rootRef}
       id="projects"
       aria-label="Legit Creations projects"
-      className="lgc-project-page border-b border-[#545454]"
+      className="lgc-project-page py-12 border-b border-[#545454]"
     >
       <style>{styles}</style>
 
