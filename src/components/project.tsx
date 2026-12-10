@@ -116,8 +116,41 @@ const styles = `
   }
 
   .lgc-project-showcase {
+    position: relative;
     width: 100%;
     margin-bottom: 0;
+  }
+  .lgc-project-showcase::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    width: min(88%, 1080px);
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(196,154,112,.28) 18%,
+      rgba(252,252,252,.34) 50%,
+      rgba(196,154,112,.28) 82%,
+      transparent 100%
+    );
+    box-shadow: 0 0 10px rgba(196,154,112,.12);
+    pointer-events: none;
+  }
+  .lgc-project-showcase::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    z-index: 3;
+    width: clamp(34px, 8vw, 76px);
+    height: 5px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(196,154,112,.24), transparent 72%);
+    pointer-events: none;
   }
   .projectEmc {
     position: relative; display: block; width: 100%; aspect-ratio: 800 / 354;
