@@ -16,10 +16,17 @@ const services = [
     eyebrow: "Design & Development",
     title: "Digital Product Engineering",
     description:
-      "You bring the idea  whilst we introduce the requirements, and they become thoughtfully designed and developed digital products — websites that work, web apps people actually use, and systems that make your everyday work simpler.",
-    tags: ["Product Strategy", "UI/UX Design", "Web Development", "Digital Products", "Landing Pages"],
+      "You bring the idea whilst we introduce the requirements, and they become thoughtfully designed and developed digital products — websites that work, web apps people actually use, and systems that make your everyday work simpler.",
+    tags: [
+      { label: "Product Strategy", active: false },
+      { label: "UI/UX Design", active: true },
+      { label: "Web Development", active: false },
+      { label: "Digital Products", active: false },
+      { label: "Landing Pages", active: false },
+    ],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/digital-garden.png",
     imageAlt: "Woman holding a laptop against a red graphic background",
+    ctaLabel: "Explore service",
     href: "/services/digital-product-engineering",
   },
   {
@@ -27,10 +34,17 @@ const services = [
     eyebrow: "Digital Commerce",
     title: "Commerce Solutions",
     description:
-      "Talk about Commerce platforms built as all-in-one SaaS, open-source, or headless and custom builds — with storefront, checkout and secure payments through Paystack, Flutterwave and Stripe, plus inventory, fulfilment, marketing and customer support in one system. get a solution from Us (LGC)",
-    tags: ["E-commerce", "Digital Storefronts", "Product Catalogues", "Online Shopping", "Commerce Platforms"],
+      "Talk about Commerce platforms built as all-in-one SaaS, open-source, or headless and custom builds — with storefront, checkout and secure payments through Paystack, Flutterwave and Stripe, plus inventory, fulfilment, marketing and customer support in one system. Get a solution from Us (LGC).",
+    tags: [
+      { label: "E-commerce", active: true },
+      { label: "Digital Storefronts", active: false },
+      { label: "Product Catalogues", active: false },
+      { label: "Online Shopping", active: false },
+      { label: "Commerce Platforms", active: false },
+    ],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/commerce-garden.jpeg",
     imageAlt: "Digital commerce storefront and online shopping experience",
+    ctaLabel: "Explore service",
     href: "/services/commerce-solutions",
   },
   {
@@ -38,10 +52,17 @@ const services = [
     eyebrow: "Systems & Integration",
     title: "Intelligent Systems & Automation",
     description:
-      "Our first class developer team boasts master hands-on skills in creating Intelligent systems combining AI, machine learning and automation to handle repetitive work, analyse data and streamline operations — workflow automation across CRM, ERP, finance, HR and support, AI agents for routing, drafting and decision support, and intelligent document processing for invoices, forms and records.",
-    tags: ["AI Integration", "Workflow Automation", "Systems Setup", "Intelligent Apps", "Business Integration"],
+      "Our first class developer team boasts master hands-on skills in creating intelligent systems combining AI, machine learning and automation to handle repetitive work, analyse data and streamline operations — workflow automation across CRM, ERP, finance, HR and support, AI agents for routing, drafting and decision support, and intelligent document processing for invoices, forms and records.",
+    tags: [
+      { label: "AI Integration", active: true },
+      { label: "Workflow Automation", active: false },
+      { label: "Systems Setup", active: false },
+      { label: "Intelligent Apps", active: false },
+      { label: "Business Integration", active: false },
+    ],
     image: "https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/auto-garden.jpeg",
     imageAlt: "Connected digital systems and intelligent automation",
+    ctaLabel: "Explore service",
     href: "/services/intelligent-systems-automation",
   },
 ] as const;
@@ -69,8 +90,19 @@ function TeamMark() {
 
 function ArrowUpRight() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
-      <path d="M5.5 14.5 14 6m0 0H6.5M14 6v7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+    >
+      <path
+        d="M5.5 14.5 14 6m0 0H6.5M14 6v7.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -78,7 +110,12 @@ function ArrowUpRight() {
 function CloseIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path
+        d="m6 6 12 12M18 6 6 18"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -94,13 +131,14 @@ const reveal: Variants = {
 
 function ServiceDivider() {
   return (
-    <div aria-hidden="true" className="flex items-center justify-center gap-2 py-1">
-      <span className="h-[7px] w-[7px] rounded-full bg-[#B428243B]" />
-      <span className="h-[7px] w-[38px] rounded-full bg-[#9F3E36]" />
-      <span className="h-[7px] w-[7px] rounded-full bg-[#B428243B]" />
+    <div aria-hidden="true" className="flex items-center justify-center gap-2 py-2">
+      <span className="h-[6px] w-[6px] rounded-full bg-[#B42824]/25" />
+      <span className="h-[6px] w-[42px] rounded-full bg-gradient-to-r from-[#D6342E] to-[#9F3E36]" />
+      <span className="h-[6px] w-[6px] rounded-full bg-[#B42824]/25" />
     </div>
   );
 }
+
 export default function Services() {
   const [expandedImage, setExpandedImage] = useState<Service | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -163,9 +201,16 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-whitesmoke px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#545454]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF5F0] via-[#F7F2EC] to-[#F3EDE6] px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#D8CEC3]"
     >
-      <div className="mx-auto max-w-[1180px]">
+      {/* Subtle architectural background grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#290F05/[0.03]_1px,transparent_1px),linear-gradient(to_bottom,#290F05/[0.03]_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_85%_65%_at_50%_20%,#000_65%,transparent_100%)]"
+      />
+
+      <div className="relative mx-auto max-w-[1180px]">
+        {/* Section Intro Header */}
         <motion.div
           {...motionProps}
           className="grid gap-8 pb-12 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-14 md:pb-16"
@@ -173,25 +218,27 @@ export default function Services() {
           <div>
             <div className="mb-6 flex items-center gap-4">
               <TeamMark />
-              <p className="m-0 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6048] sm:text-[11px]">
-                <span className="h-px w-6 bg-[#B98255]" />
-                Services
+              <p className="m-0 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A76536] sm:text-[11px]">
+                <span className="text-[#C89B7B]">//</span>
+                <span>Services</span>
+                <span className="text-[9px] text-[#D6342E]">✦</span>
+                <span className="h-px w-8 bg-[#D8C5B6]" />
               </p>
             </div>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-[var(--font-questrial)] text-[clamp(2.7rem,6.3vw,5.5rem)] leading-[0.98] tracking-[-0.055em] text-[#290F05]"
+              className="max-w-[560px] font-serif text-[clamp(2.7rem,6vw,5.15rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#231510]"
             >
               Built for the{" "}
-              <span className="text-[#B42824]">work that moves you forward.</span>
+              <span className="text-[#C82822]">work that moves you forward.</span>
             </h2>
           </div>
 
           <div className="max-w-[500px] md:justify-self-end md:pb-1">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A765F]">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A765F]">
               Thoughtful execution. Meaningful outcomes.
             </p>
-            <div className="space-y-3 text-[14px] leading-[1.5] tracking-[0.01em] text-black sm:text-[15px]">
+            <div className="space-y-3 text-[14px] leading-[1.6] tracking-[0.005em] text-[#2C221E] sm:text-[15px]">
               <p>You have an idea. We turn it into something real.</p>
               <p>
                 We listen to what your business needs. We design it clearly. We
@@ -204,7 +251,7 @@ export default function Services() {
               </p>
               <p>
                 Read through our service list below to see what{" "}
-                <strong className="rounded-sm bg-[#E4D5C7] px-1.5 py-0.5 font-semibold text-[#290F05]">
+                <strong className="rounded-md border border-[#DECFC1] bg-[#EFE4D9] px-1.5 py-0.5 font-semibold text-[#290F05]">
                   LGC can offer you today.
                 </strong>
               </p>
@@ -214,94 +261,173 @@ export default function Services() {
 
         <div
           aria-hidden="true"
-          className="mb-16 border-t border-[#545454] sm:mb-20 lg:mb-24"
+          className="mb-16 border-t border-[#DFD5CA] sm:mb-20 lg:mb-24"
         />
 
+        {/* Services List */}
         <div className="space-y-16 sm:space-y-20 lg:space-y-24">
           {services.map((service, index) => (
             <Fragment key={service.number}>
-            <motion.article
-              {...motionProps}
-              transition={
-                prefersReducedMotion
-                  ? undefined
-                  : { duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }
-              }
-              className="grid gap-7 md:grid-cols-[minmax(0,1fr)_minmax(300px,0.9fr)] md:items-center md:gap-12 lg:gap-20"
-            >
-              <div className={index % 2 === 1 ? "md:order-2" : ""}>
-                <div className="mb-5 flex items-center gap-3">
-                  <span className="font-[var(--font-questrial)] text-xs tabular-nums text-[#A76536]">{service.number}</span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#947B6D]">{service.eyebrow}</span>
+              <motion.article
+                {...motionProps}
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : { duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }
+                }
+                className="grid gap-8 md:grid-cols-[minmax(0,1.02fr)_minmax(300px,0.98fr)] md:items-center md:gap-12 lg:gap-16"
+              >
+                {/* Text & Controls Column */}
+                <div className={index % 2 === 1 ? "md:order-2" : ""}>
+                  {/* Editorial Eyebrow with // and ✦ */}
+                  <div className="mb-4 flex items-center gap-2.5">
+                    <span className="font-mono text-[11px] font-semibold tabular-nums tracking-wider text-[#B66A3C]">
+                      {service.number}
+                    </span>
+                    <span aria-hidden="true" className="text-[11px] font-medium text-[#CBB5A4]">
+                      //
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A745D]">
+                      {service.eyebrow}
+                    </span>
+                    <span aria-hidden="true" className="ml-0.5 flex items-center gap-1.5">
+                      <span className="text-[10px] leading-none text-[#C87D55]">✦</span>
+                      <span className="h-px w-8 bg-[#DECFC2]" />
+                    </span>
+                  </div>
+
+                  {/* High-contrast Editorial Serif Title */}
+                  <h3 className="max-w-[540px] font-serif text-[clamp(2.1rem,4.1vw,3.45rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#221612]">
+                    {service.title}
+                  </h3>
+
+                  {/* Body Copy */}
+                  <p className="mt-5 max-w-[510px] text-[14px] leading-[1.65] text-[#2B221E] sm:text-[15px]">
+                    {service.description}
+                  </p>
+
+                  {/* Compact Pill Tags with Corner Indicator Dots */}
+                  <ul
+                    aria-label={`${service.title} capabilities`}
+                    className="mt-6 flex max-w-[520px] flex-wrap gap-1.5"
+                  >
+                    {service.tags.map((tag) => (
+                      <li
+                        key={tag.label}
+                        className={`relative inline-flex items-center rounded-full border px-2.5 py-1 text-[9.5px] font-medium leading-none tracking-[0.015em] transition-all duration-200 sm:text-[10px] ${
+                          tag.active
+                            ? "border-[#E3B7AD] bg-[#F7E5DF] text-[#7D2B22] shadow-[0_1px_2px_rgba(180,40,36,0.06)]"
+                            : "border-[#E3DAD0] bg-[#F3ECE4]/90 text-[#5C493E] hover:border-[#D5C6B8] hover:bg-[#ECE2D7]"
+                        }`}
+                      >
+                        <span>{tag.label}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -right-0.5 -top-0.5 h-1.5 w-1.5 rounded-full ring-2 ring-[#F8F3ED] ${
+                            tag.active ? "bg-[#D6342E]" : "bg-[#D5C4B4]"
+                          }`}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Pill CTA Button with Warm Glow */}
+                  <Link
+                    href={service.href}
+                    className="group mt-7 inline-flex min-h-10 items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#DC352E] to-[#C2251F] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_10px_22px_-6px_rgba(214,52,46,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-6px_rgba(214,52,46,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[10.5px]"
+                    aria-label={`Explore ${service.title}`}
+                  >
+                    <span>{service.ctaLabel}</span>
+                    <ArrowUpRight />
+                  </Link>
                 </div>
 
-                <h3 className="max-w-[560px] font-[var(--font-questrial)] text-[clamp(2rem,4vw,3.55rem)] leading-[1.04] tracking-[-0.045em] text-[#290F05]">
-                  {service.title}
-                </h3>
-
-                <p className="mt-5 max-w-[510px] text-[14px] leading-[1.5] text-black sm:text-[15px]">
-                  {service.description}
-                </p>
-
-                <ul aria-label={`${service.title} capabilities`} className="mt-6 flex max-w-[560px] flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="inline-flex min-h-8 items-center rounded-full bg-[#E9E3DC] px-3 py-1.5 text-[10px] font-medium leading-none tracking-[0.01em] text-[#634B3F] transition-colors duration-200 hover:bg-[#DED3C8] sm:text-[11px]"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={service.href}
-                  className="group mt-7 inline-flex min-h-11 items-center justify-center gap-3 bg-[#D6342E] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.09em] text-white shadow-[0_1px_0_rgba(41,15,5,0.04)] transition-all duration-200 hover:bg-white hover:text-[#B42824] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] motion-reduce:transition-none sm:text-[11px]"
-                  aria-label={`Explore ${service.title}`}
+                {/* Architectural Showcase Frame */}
+                <motion.div
+                  className={
+                    "group relative aspect-[1.18/1] min-h-[250px] overflow-hidden rounded-[1.5rem] border border-[#E6DDD3] bg-[#FBF8F4] p-2.5 shadow-[0_18px_40px_-18px_rgba(41,15,5,0.12)] " +
+                    (index % 2 === 1 ? "md:order-1" : "")
+                  }
+                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
                 >
-                  <span>Explore service</span>
-                  <ArrowUpRight />
-                </Link>
-              </div>
-
-              <motion.div
-                className={
-                  "relative aspect-[1.28/1] min-h-[220px] overflow-hidden rounded-[1.35rem] bg-[#E8E1D9] " +
-                  (index % 2 === 1 ? "md:order-1" : "")
-                }
-                whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setExpandedImage(service)}
-                  aria-label={`Expand image: ${service.imageAlt}`}
-                  className="group relative block h-full min-h-[220px] w-full cursor-zoom-in overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-[-5px] focus-visible:outline-[#D98A41]"
-                >
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    sizes="(max-width: 767px) 100vw, (max-width: 1180px) 45vw, 500px"
-                    preload={index === 0}
-                    className={`${index === 0 ? "object-contain bg-white" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none`}
+                  {/* Subtle Technical Grid Inside Image Card */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#290F05/[0.04]_1px,transparent_1px),linear-gradient(to_bottom,#290F05/[0.04]_1px,transparent_1px)] bg-[size:28px_28px]"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#1D100B]/60 to-transparent px-4 pb-4 pt-12 text-[10px] font-semibold uppercase tracking-[0.14em] text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
-                    <span>View image</span>
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 backdrop-blur-sm">
-                      <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4" aria-hidden="true">
-                        <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7l-4-4m10 10 4 4M13 7l4-4M7 13l-4 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </span>
-                </button>
-              </motion.div>
-            </motion.article>
+
+                  {/* Decorative Corner Dot Matrix */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-16 left-5 z-10 grid grid-cols-3 gap-1.5 opacity-35"
+                  >
+                    {Array.from({ length: 12 }).map((_, dotIndex) => (
+                      <span
+                        key={dotIndex}
+                        className="h-1 w-1 rounded-full bg-[#B49A86]"
+                      />
+                    ))}
+                  </div>
+
+                  {/* Decorative Floating UI Status Pill */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-2 rounded-full border border-[#E5DBD0] bg-white/85 px-3 py-1.5 shadow-sm backdrop-blur-md sm:flex"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#D6342E]" />
+                    <span className="h-1.5 w-10 rounded-full bg-[#E6DDD3]" />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setExpandedImage(service)}
+                    aria-label={`Expand image: ${service.imageAlt}`}
+                    className="relative block h-full min-h-[230px] w-full cursor-zoom-in overflow-hidden rounded-[1.1rem] text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#D98A41]"
+                  >
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1180px) 45vw, 520px"
+                      priority={index === 0}
+                      className={`${
+                        index === 0 ? "object-contain bg-white/70" : "object-cover"
+                      } transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none`}
+                    />
+
+                    {/* Bottom Frosted Overlay Controls */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#1E130E]/55 via-[#1E130E]/15 to-transparent px-4 pb-3.5 pt-12">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#3B2E28]/55 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-all duration-300 group-hover:bg-[#290F05]/80">
+                        <span>View image</span>
+                      </span>
+
+                      <span className="grid h-8 w-8 place-items-center rounded-full border border-white/35 bg-white/25 text-white shadow-sm backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7l-4-4m10 10 4 4M13 7l4-4M7 13l-4 4"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </div>
+                  </button>
+                </motion.div>
+              </motion.article>
+
               {index < services.length - 1 ? <ServiceDivider /> : null}
             </Fragment>
           ))}
         </div>
 
+        {/* Bottom Contact Callout */}
         <motion.div
           {...motionProps}
           className="mt-20 max-w-[560px] sm:mt-24"
@@ -314,7 +440,7 @@ export default function Services() {
             </span>
           </p>
 
-          <h3 className="max-w-[520px] font-[var(--font-questrial)] text-[clamp(2.35rem,5.4vw,3.35rem)] leading-[1.02] tracking-[-0.055em] text-[#290F05]">
+          <h3 className="max-w-[520px] font-serif text-[clamp(2.35rem,5.2vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#231510]">
             Have something in mind? Let’s make it work.
           </h3>
 
@@ -324,9 +450,9 @@ export default function Services() {
             </p>
             <Link
               href="/contact"
-              className="group inline-flex w-fit items-center gap-2 border-b border-[#290F05] pb-1 text-[#290F05] transition-colors duration-300 hover:border-[#A76536] hover:text-[#A76536] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+              className="group inline-flex w-fit items-center gap-2 border-b border-[#290F05] pb-1 text-[#290F05] transition-colors duration-300 hover:border-[#C82822] hover:text-[#C82822] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
             >
-              <span className="font-[var(--font-questrial)] text-[1.65rem] leading-tight tracking-[-0.035em] sm:text-[1.8rem]">
+              <span className="font-serif text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.8rem]">
                 Get a quote
               </span>
               <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
@@ -337,6 +463,7 @@ export default function Services() {
         </motion.div>
       </div>
 
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {expandedImage && (
           <motion.div
@@ -355,29 +482,33 @@ export default function Services() {
               role="dialog"
               aria-modal="true"
               aria-label={`Expanded image: ${expandedImage.title}`}
-              className="relative flex max-h-[92svh] w-full max-w-[1180px] flex-col overflow-hidden rounded-2xl bg-[#F1EEE9] shadow-2xl"
+              className="relative flex max-h-[92svh] w-full max-w-[1180px] flex-col overflow-hidden rounded-2xl bg-[#F7F2EC] shadow-2xl"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.99 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6">
+              <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E4DBD0] px-4 py-3 sm:px-6">
                 <div className="min-w-0">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">{expandedImage.eyebrow}</p>
-                  <p className="mt-1 truncate font-[var(--font-questrial)] text-base text-[#290F05] sm:text-lg">{expandedImage.title}</p>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">
+                    {expandedImage.eyebrow}
+                  </p>
+                  <p className="mt-1 truncate font-serif text-base font-bold text-[#290F05] sm:text-lg">
+                    {expandedImage.title}
+                  </p>
                 </div>
                 <button
                   ref={closeButtonRef}
                   type="button"
                   onClick={() => setExpandedImage(null)}
                   aria-label="Close expanded image"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E8E1D9] text-[#290F05] transition-colors hover:bg-[#D9CFC4] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#D98A41]"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EAE1D7] text-[#290F05] transition-colors hover:bg-[#DDD1C4] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#D98A41]"
                 >
                   <CloseIcon />
                 </button>
               </div>
 
-              <div className="relative min-h-0 flex-1 bg-[#E5DED5]">
+              <div className="relative min-h-0 flex-1 bg-[#EFE8DF]">
                 <Image
                   src={expandedImage.image}
                   alt={expandedImage.imageAlt}
@@ -388,7 +519,7 @@ export default function Services() {
                 />
               </div>
 
-              <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 text-[10px] text-[#765D50] sm:px-6">
+              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#E4DBD0] px-4 py-3 text-[10px] text-[#765D50] sm:px-6">
                 <span className="uppercase tracking-[0.12em]">Legit Creations Ltd.</span>
                 <span>Press Esc or tap outside to close</span>
               </div>
