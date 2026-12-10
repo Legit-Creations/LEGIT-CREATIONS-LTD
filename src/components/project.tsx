@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const revealTargets = "[data-project-reveal]";
 
@@ -320,6 +320,133 @@ const styles = `
   .lgc-category-card:hover .lgc-category-card__arrow,
   .lgc-category-card:focus-visible .lgc-category-card__arrow { transform: translate(2px,2px); }
 
+  /* External-link interstitials */
+  .lgc-link-backdrop {
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+    padding: 22px; background: rgba(5,5,6,.76); backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px); animation: lgcBackdropIn 220ms ease both;
+  }
+  .lgc-link-dialog {
+    position: relative; width: min(100%, 460px); overflow: hidden;
+    border: 1px solid rgba(255,255,255,.15); border-radius: 22px;
+    background: linear-gradient(145deg, #292725 0%, #1b1a19 58%, #171615 100%);
+    color: #fcfcfc; box-shadow: 0 28px 90px rgba(0,0,0,.62), 0 0 0 1px rgba(196,154,112,.08);
+    animation: lgcDialogIn 360ms cubic-bezier(.18,.82,.22,1) both;
+  }
+  .lgc-link-dialog::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    background: linear-gradient(90deg, transparent, #c99a5b 22%, #f0d09a 50%, #c99a5b 78%, transparent);
+  }
+  .lgc-link-dialog__top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 23px 25px 18px; border-bottom: 1px solid rgba(255,255,255,.09);
+  }
+  .lgc-link-dialog__brand {
+    display: flex; align-items: center; gap: 10px; color: #d8b27d;
+    font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .lgc-link-dialog__mark {
+    display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+    border: 1px solid rgba(216,178,125,.3); background: rgba(216,178,125,.1);
+  }
+  .lgc-link-dialog__close {
+    display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%; color: rgba(255,255,255,.72); background: rgba(255,255,255,.045);
+    cursor: pointer; transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+  .lgc-link-dialog__close:hover { color: #fff; background: rgba(255,255,255,.12); transform: rotate(90deg); }
+  .lgc-link-dialog__body { padding: 25px 26px 26px; }
+  .lgc-link-dialog__eyebrow {
+    margin: 0 0 10px; color: #c9a779; font-size: 9px; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .lgc-link-dialog h3 {
+    margin: 0 0 10px; font-family: var(--project-heading); font-size: clamp(25px,5vw,32px);
+    font-weight: 400; line-height: 1.12; letter-spacing: -.025em; color: #fff;
+  }
+  .lgc-link-dialog__description {
+    margin: 0; max-width: 370px; color: rgba(255,255,255,.72);
+    font-size: 13px; line-height: 1.65;
+  }
+  .lgc-link-dialog__destination {
+    display: flex; align-items: center; gap: 12px; margin-top: 21px; padding: 13px 14px;
+    border: 1px solid rgba(216,178,125,.2); border-radius: 12px;
+    background: linear-gradient(110deg, rgba(216,178,125,.11), rgba(255,255,255,.035));
+  }
+  .lgc-link-dialog__destination-icon {
+    display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 10px;
+    color: #e4bd82; background: rgba(216,178,125,.13);
+  }
+  .lgc-link-dialog__destination-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .lgc-link-dialog__destination-label {
+    color: rgba(255,255,255,.48); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .lgc-link-dialog__destination-url {
+    overflow-wrap: anywhere; color: #f4dfc0; font-size: 12px; font-weight: 600;
+  }
+  .lgc-link-dialog__actions { display: grid; gap: 9px; margin-top: 22px; }
+  .lgc-link-dialog__continue, .lgc-link-dialog__cancel {
+    display: flex; justify-content: center; align-items: center; gap: 9px; width: 100%;
+    min-height: 47px; border-radius: 10px; font: 600 13px var(--project-font); cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+  .lgc-link-dialog__continue {
+    border: 1px solid #e5bd7e; color: #20170d;
+    background: linear-gradient(105deg, #d3a45f, #f0ce94 52%, #d7aa68);
+    box-shadow: 0 7px 22px rgba(190,139,67,.2);
+  }
+  .lgc-link-dialog__continue:hover { transform: translateY(-2px); box-shadow: 0 11px 27px rgba(190,139,67,.3); }
+  .lgc-link-dialog__cancel {
+    border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.88); background: rgba(255,255,255,.035);
+  }
+  .lgc-link-dialog__cancel:hover { background: rgba(255,255,255,.09); }
+  .lgc-link-dialog__footnote {
+    margin: 15px 0 0; color: rgba(255,255,255,.38); font-size: 10px; line-height: 1.5; text-align: center;
+  }
+  .lgc-category-confirm {
+    width: min(100% - 12px, 470px); margin: 18px auto 4px; position: relative;
+    border: 1px solid rgba(255,255,255,.15); border-radius: 18px; overflow: hidden;
+    background: linear-gradient(145deg, #292725, #1a1918 72%);
+    box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 28px rgba(196,154,112,.07);
+    animation: lgcCategoryIn 300ms cubic-bezier(.18,.82,.22,1) both;
+  }
+  .lgc-category-confirm::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+    background: linear-gradient(90deg, transparent, #c99a5b 25%, #f0d09a 50%, #c99a5b 75%, transparent);
+  }
+  .lgc-category-confirm__inner { padding: 20px 21px 19px; }
+  .lgc-category-confirm__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .lgc-category-confirm__tag {
+    color: #d8b27d; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  }
+  .lgc-category-confirm__close {
+    border: 0; padding: 5px 8px; color: rgba(255,255,255,.55); background: transparent;
+    font: 500 11px var(--project-font); cursor: pointer;
+  }
+  .lgc-category-confirm h3 {
+    margin: 9px 0 7px; color: #fff; font: 400 clamp(21px,4vw,27px)/1.16 var(--project-heading);
+  }
+  .lgc-category-confirm__description { margin: 0; color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.6; }
+  .lgc-category-confirm__url {
+    display: block; margin-top: 11px; color: #e4c18f; font-size: 10px; overflow-wrap: anywhere;
+  }
+  .lgc-category-confirm__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 17px; }
+  .lgc-category-confirm__actions button {
+    min-height: 42px; border-radius: 9px; font: 600 11px var(--project-font); cursor: pointer;
+    transition: transform 180ms ease, background 180ms ease;
+  }
+  .lgc-category-confirm__go {
+    border: 1px solid #e5bd7e; color: #20170d;
+    background: linear-gradient(105deg, #d3a45f, #f0ce94 52%, #d7aa68);
+  }
+  .lgc-category-confirm__back {
+    border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(255,255,255,.04);
+  }
+  .lgc-category-confirm__actions button:hover { transform: translateY(-1px); }
+  @keyframes lgcBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes lgcDialogIn { from { opacity: 0; transform: translateY(16px) scale(.965); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes lgcCategoryIn { from { opacity: 0; transform: translateY(-9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
   @media (min-width: 600px) {
     .lgc-project-intro { padding: 28px; }
     .lgc-project-featured { padding-bottom: 40px; }
@@ -343,7 +470,8 @@ const styles = `
     .lgc-project-page [data-project-reveal] { opacity: 1; transform: none; transition: none; }
     .lgc-project-banner img { animation: none; opacity: 1; transform: none; }
     .projectEmc__bg, .projectEmc__badge, .projectEmc__title, .projectEmc__arrow,
-    .lgc-category-card__bg, .lgc-category-card__arrow { transition: none; }
+    .lgc-category-card__bg, .lgc-category-card__arrow,
+    .lgc-link-dialog, .lgc-link-backdrop, .lgc-category-confirm { animation: none; transition: none; }
   }
 `;
 
@@ -367,8 +495,62 @@ function ArrowDiagonal() {
   );
 }
 
+type ExternalDestination = {
+  title: string;
+  eyebrow: string;
+  description: string;
+  url: string;
+  action: string;
+  kind: "homepage" | "category";
+};
+
+const destinations: Record<string, ExternalDestination> = {
+  homepage: {
+    title: "Opening Eagles’ Market Consults",
+    eyebrow: "Destination · Main platform",
+    description: "You’re leaving the Legit Creations project showcase to visit the live Eagles’ Market Consults homepage. You can return to this portfolio at any time.",
+    url: "https://65dcea70b89a9.site123.me/",
+    action: "Continue to Homepage",
+    kind: "homepage",
+  },
+  automobiles: {
+    title: "Opening EMC: Automobiles",
+    eyebrow: "Destination · Category page",
+    description: "You’re heading to the Automobiles division on Eagles’ Market Consults to explore its vehicle listings and catalogue.",
+    url: "https://65dcea70b89a9.site123.me/retai/autos",
+    action: "Continue to Automobiles",
+    kind: "category",
+  },
+  home: {
+    title: "Opening EMC: Home Products",
+    eyebrow: "Destination · Category page",
+    description: "You’re heading to the Home Products division on Eagles’ Market Consults to explore its home, furniture and lifestyle catalogue.",
+    url: "https://65dcea70b89a9.site123.me/retai/home-products",
+    action: "Continue to Home Products",
+    kind: "category",
+  },
+  realestate: {
+    title: "Opening EMC: Real Estates",
+    eyebrow: "Destination · Category page",
+    description: "You’re heading to the Real Estates division on Eagles’ Market Consults to view property listings and real-estate services.",
+    url: "https://65dcea70b89a9.site123.me/our-services/real-estate-portfolio",
+    action: "Continue to Real Estates",
+    kind: "category",
+  },
+};
+
 export default function Project() {
   const rootRef = useRef<HTMLElement>(null);
+  const [activeDestination, setActiveDestination] = useState<ExternalDestination | null>(null);
+
+  useEffect(() => {
+    if (!activeDestination || activeDestination.kind !== "homepage") return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveDestination(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [activeDestination]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -438,11 +620,10 @@ export default function Project() {
 
       <section className="lgc-project-showcase" aria-label="Featured Projects" data-project-reveal>
         <a
-          href="https://65dcea70b89a9.site123.me/"
+          href={destinations.homepage.url}
           className="projectEmc"
-          aria-label="Eagles' Market Consults — Merchandise"
-          target="_blank"
-          rel="noopener noreferrer"
+          aria-label="Open Eagles' Market Consults homepage"
+          onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.homepage); }}
         >
           <img
             src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg"
@@ -467,8 +648,8 @@ export default function Project() {
 
       <section className="lgc-category-section" aria-label="Interior Categories" data-project-reveal>
         <div className="lgc-category-flex">
-          <a href="https://65dcea70b89a9.site123.me/retai/autos" className="lgc-category-card"
-            aria-label="Automobiles" target="_blank" rel="noopener noreferrer">
+          <a href={destinations.automobiles.url} className="lgc-category-card"
+            aria-label="Automobiles" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.automobiles); }}>
             <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8187.jpeg"
               alt="Explore the automobiles catalog at Eagles Market Consults, including sedans and SUVs."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
@@ -479,8 +660,8 @@ export default function Project() {
             </div>
           </a>
 
-          <a href="https://65dcea70b89a9.site123.me/retai/home-products" className="lgc-category-card"
-            aria-label="Home Products" target="_blank" rel="noopener noreferrer">
+          <a href={destinations.home.url} className="lgc-category-card"
+            aria-label="Home Products" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.home); }}>
             <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8186.jpeg"
               alt="Discover furniture, decor, appliances, and accessories at Eagles Market Consults."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
@@ -491,8 +672,8 @@ export default function Project() {
             </div>
           </a>
 
-          <a href="https://65dcea70b89a9.site123.me/our-services/real-estate-portfolio" className="lgc-category-card"
-            aria-label="Real Estates" target="_blank" rel="noopener noreferrer">
+          <a href={destinations.realestate.url} className="lgc-category-card"
+            aria-label="Real Estates" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.realestate); }}>
             <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8188.jpeg"
               alt="Explore property listings from Eagles Market Consults."
               className="lgc-category-card__bg" loading="lazy" decoding="async" />
@@ -503,6 +684,27 @@ export default function Project() {
             </div>
           </a>
         </div>
+        {activeDestination?.kind === "category" && (
+          <div className="lgc-category-confirm" role="dialog" aria-modal="false" aria-labelledby="lgc-category-confirm-title">
+            <div className="lgc-category-confirm__inner">
+              <div className="lgc-category-confirm__top">
+                <span className="lgc-category-confirm__tag">{activeDestination.eyebrow}</span>
+                <button type="button" className="lgc-category-confirm__close" onClick={() => setActiveDestination(null)} aria-label="Close destination confirmation">Close ✕</button>
+              </div>
+              <h3 id="lgc-category-confirm-title">{activeDestination.title}</h3>
+              <p className="lgc-category-confirm__description">{activeDestination.description}</p>
+              <span className="lgc-category-confirm__url">{activeDestination.url.replace("https://", "")}</span>
+              <div className="lgc-category-confirm__actions">
+                <button type="button" className="lgc-category-confirm__go" onClick={() => window.open(activeDestination.url, "_blank", "noopener,noreferrer")}>
+                  {activeDestination.action} ↗
+                </button>
+                <button type="button" className="lgc-category-confirm__back" onClick={() => setActiveDestination(null)}>
+                  Stay on Portfolio
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="lgc-project-story" aria-labelledby="lgc-project-story-title" data-project-reveal>
@@ -519,6 +721,41 @@ export default function Project() {
           </div>
         </div>
       </section>
+
+      {activeDestination?.kind === "homepage" && (
+        <div className="lgc-link-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setActiveDestination(null);
+        }}>
+          <div className="lgc-link-dialog" role="dialog" aria-modal="true" aria-labelledby="lgc-link-dialog-title" aria-describedby="lgc-link-dialog-description">
+            <div className="lgc-link-dialog__top">
+              <div className="lgc-link-dialog__brand">
+                <span className="lgc-link-dialog__mark" aria-hidden="true">↗</span>
+                <span>Legit Creations · External link</span>
+              </div>
+              <button type="button" className="lgc-link-dialog__close" onClick={() => setActiveDestination(null)} aria-label="Close dialog">✕</button>
+            </div>
+            <div className="lgc-link-dialog__body">
+              <p className="lgc-link-dialog__eyebrow">{activeDestination.eyebrow}</p>
+              <h3 id="lgc-link-dialog-title">{activeDestination.title}</h3>
+              <p className="lgc-link-dialog__description" id="lgc-link-dialog-description">{activeDestination.description}</p>
+              <div className="lgc-link-dialog__destination">
+                <span className="lgc-link-dialog__destination-icon" aria-hidden="true">◎</span>
+                <span className="lgc-link-dialog__destination-copy">
+                  <span className="lgc-link-dialog__destination-label">You are going to</span>
+                  <span className="lgc-link-dialog__destination-url">eaglesmarketconsults.com · Main homepage</span>
+                </span>
+              </div>
+              <div className="lgc-link-dialog__actions">
+                <button type="button" className="lgc-link-dialog__continue" onClick={() => window.open(activeDestination.url, "_blank", "noopener,noreferrer")}>
+                  {activeDestination.action} <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" className="lgc-link-dialog__cancel" onClick={() => setActiveDestination(null)}>Go Back to Project</button>
+              </div>
+              <p className="lgc-link-dialog__footnote">You’ll open the EMC website in a new tab. This project page will remain open.</p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
