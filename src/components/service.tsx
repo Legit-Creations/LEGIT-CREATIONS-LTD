@@ -104,23 +104,49 @@ function ServiceDivider() {
 export default function Services() {
   const [expandedImage, setExpandedImage] = useState<Service | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!expandedImage) return;
 
     const previousOverflow = document.body.style.overflow;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setExpandedImage(null);
+      if (event.key === "Escape") {
+        setExpandedImage(null);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus();
     };
   }, [expandedImage]);
 
@@ -195,7 +221,6 @@ export default function Services() {
           {services.map((service, index) => (
             <Fragment key={service.number}>
             <motion.article
-              key={service.number}
               {...motionProps}
               transition={
                 prefersReducedMotion
@@ -258,7 +283,7 @@ export default function Services() {
                     alt={service.imageAlt}
                     fill
                     sizes="(max-width: 767px) 100vw, (max-width: 1180px) 45vw, 500px"
-                    priority={index === 0}
+                    preload={index === 0}
                     className={`${index === 0 ? "object-contain bg-white" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none`}
                   />
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#1D100B]/60 to-transparent px-4 pb-4 pt-12 text-[10px] font-semibold uppercase tracking-[0.14em] text-white opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
@@ -326,6 +351,7 @@ export default function Services() {
             role="presentation"
           >
             <motion.div
+              ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-label={`Expanded image: ${expandedImage.title}`}
@@ -359,7 +385,6 @@ export default function Services() {
                   height={1400}
                   sizes="(max-width: 1180px) 100vw, 1180px"
                   className="h-full max-h-[calc(92svh-100px)] w-full object-contain"
-                  priority
                 />
               </div>
 
