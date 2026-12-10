@@ -117,7 +117,7 @@ const styles = `
 
   .lgc-project-showcase {
     width: 100%;
-    margin-bottom: clamp(24px, 4vw, 48px);
+    margin-bottom: 0;
   }
   .projectEmc {
     position: relative; display: block; width: 100%; aspect-ratio: 800 / 354;
@@ -244,7 +244,7 @@ const styles = `
 
   .lgc-category-section {
     width: 100%; background: #050505;
-    padding: clamp(12px, 2.5vw, 24px) clamp(12px, 3vw, 28px);
+    padding: 0 clamp(12px, 3vw, 28px) clamp(12px, 2.5vw, 24px);
   }
   .lgc-category-flex {
     display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;
