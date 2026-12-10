@@ -431,21 +431,6 @@ export default function Project() {
         </a>
       </section>
 
-      <section className="lgc-project-story" aria-labelledby="lgc-project-story-title" data-project-reveal>
-        <div className="lgc-project-story__inner">
-          <p className="lgc-project-story__eyebrow">Project overview · Eagles’ Market Consults</p>
-          <h3 id="lgc-project-story-title">Transforming Multi-Sector Commerce in West Africa</h3>
-          <div className="lgc-project-story__body">
-            <p>
-              Eagles’ Market Consults, led by legal practitioner and business consultant <strong>B. C. Okoro Esq.</strong>, needed a modern digital presence to bring customer communication together across three core business divisions: retail inventory spanning automobiles, luxury fashion and health products; real estate and property management; and corporate advisory.
-            </p>
-            <p>
-              <strong>Legit Creations Ltd.</strong> designed and deployed a custom, performance-first web experience guided by our principle, <strong>“Performance is the Product.”</strong> Replacing the friction of traditional shopping-cart journeys with a lightweight, edge-cached architecture designed for metered mobile networks, the platform makes browsing faster and simpler through structured catalogues and direct vendor enquiry channels—helping shorten transaction cycles and strengthen brand credibility.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="lgc-category-section" aria-label="Interior Categories" data-project-reveal>
         <div className="lgc-category-flex">
           <a href="https://65dcea70b89a9.site123.me/retai/autos" className="lgc-category-card"
@@ -483,6 +468,21 @@ export default function Project() {
               <ArrowDiagonal />
             </div>
           </a>
+        </div>
+      </section>
+
+      <section className="lgc-project-story" aria-labelledby="lgc-project-story-title" data-project-reveal>
+        <div className="lgc-project-story__inner">
+          <p className="lgc-project-story__eyebrow">Project overview · Eagles’ Market Consults</p>
+          <h3 id="lgc-project-story-title">Transforming Multi-Sector Commerce in West Africa</h3>
+          <div className="lgc-project-story__body">
+            <p>
+              Eagles’ Market Consults, led by legal practitioner and business consultant <strong>B. C. Okoro Esq.</strong>, needed a modern digital presence to bring customer communication together across three core business divisions: retail inventory spanning automobiles, luxury fashion and health products; real estate and property management; and corporate advisory.
+            </p>
+            <p>
+              <strong>Legit Creations Ltd.</strong> designed and deployed a custom, performance-first web experience guided by our principle, <strong>“Performance is the Product.”</strong> Replacing the friction of traditional shopping-cart journeys with a lightweight, edge-cached architecture designed for metered mobile networks, the platform makes browsing faster and simpler through structured catalogues and direct vendor enquiry channels—helping shorten transaction cycles and strengthen brand credibility.
+            </p>
+          </div>
         </div>
       </section>
     </section>
