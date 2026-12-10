@@ -544,7 +544,7 @@ export default function Project() {
   const [activeDestination, setActiveDestination] = useState<ExternalDestination | null>(null);
 
   useEffect(() => {
-    if (!activeDestination || activeDestination.kind !== "homepage") return;
+    if (!activeDestination) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setActiveDestination(null);
     };
@@ -742,7 +742,7 @@ export default function Project() {
                 <span className="lgc-link-dialog__destination-icon" aria-hidden="true">◎</span>
                 <span className="lgc-link-dialog__destination-copy">
                   <span className="lgc-link-dialog__destination-label">You are going to</span>
-                  <span className="lgc-link-dialog__destination-url">eaglesmarketconsults.com · Main homepage</span>
+                  <span className="lgc-link-dialog__destination-url">65dcea70b89a9.site123.me · Main homepage</span>
                 </span>
               </div>
               <div className="lgc-link-dialog__actions">
