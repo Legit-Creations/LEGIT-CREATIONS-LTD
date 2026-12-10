@@ -243,12 +243,13 @@ const styles = `
   }
 
   .lgc-category-section {
-    width: 100%; background: #050505;
-    padding: 0 clamp(12px, 3vw, 28px) clamp(12px, 2.5vw, 24px);
+    width: 100%;
+    background: #050505;
+    padding: clamp(16px, 2.2vw, 24px) clamp(20px, 2.7vw, 30px) clamp(16px, 2vw, 22px);
   }
   .lgc-category-flex {
     display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;
-    gap: clamp(8px,2vw,18px); width: 100%;
+    gap: clamp(14px, 2.2vw, 24px); width: 100%;
   }
   .lgc-category-card {
     position: relative; display: flex; align-items: flex-end; flex: 1 1 0;
