@@ -252,7 +252,7 @@ const styles = `
     gap: 0; width: 100%;
   }
   .lgc-category-card {
-    position: relative; display: flex; align-items: flex-end; flex: 1 1 0;
+    position: relative; display: flex; align-items: flex-end; gap: 2px; flex: 1 1 0;
     min-width: 0; aspect-ratio: 16 / 9; min-height: 68px; overflow: hidden;
     text-decoration: none; color: var(--project-white); background: #1f1a16;
   }
