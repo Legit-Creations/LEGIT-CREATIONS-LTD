@@ -806,15 +806,51 @@ const destinations: Record<string, ExternalDestination> = {
 
 export default function Project() {
   const rootRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const dialogCloseRef = useRef<HTMLButtonElement>(null);
   const [activeDestination, setActiveDestination] = useState<ExternalDestination | null>(null);
 
   useEffect(() => {
-    if (!activeDestination) return;
+    if (activeDestination?.kind !== "homepage") return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    document.body.style.overflow = "hidden";
+    dialogCloseRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveDestination(null);
+      if (event.key === "Escape") {
+        setActiveDestination(null);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusable?.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
   }, [activeDestination]);
 
   useEffect(() => {
@@ -997,6 +1033,7 @@ export default function Project() {
           }}
         >
           <div
+            ref={dialogRef}
             className="lgc-link-dialog"
             role="dialog"
             aria-modal="true"
@@ -1013,6 +1050,7 @@ export default function Project() {
                 </span>
               </div>
               <button
+                ref={dialogCloseRef}
                 type="button"
                 className="lgc-link-dialog__close"
                 onClick={() => setActiveDestination(null)}
