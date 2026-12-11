@@ -73,7 +73,7 @@ src/
 │   │   └── contact/
 │   ├── services/
 │   │   └── [slug]/
-│     ├── contact/
+│   ├── contact/
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
