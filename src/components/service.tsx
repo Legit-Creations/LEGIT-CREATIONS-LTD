@@ -201,7 +201,7 @@ export default function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF5F0] via-[#F7F2EC] to-[#F3EDE6] px-5 py-20 text-[#290F05] sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-0 border-b border-[#D8CEC3]"
+      className="relative overflow-hidden bg-[#F8F5EF] px-5 py-20 text-[#290F05] sm:px-8 sm:py-20 lg:px-12 lg:py-28 border-0 border-b border-[#D8CEC3]"
     >
       {/* Subtle architectural background grid */}
       <div
