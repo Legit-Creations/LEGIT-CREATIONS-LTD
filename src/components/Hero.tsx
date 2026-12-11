@@ -7,7 +7,7 @@ const Hero = () => {
     <section
       id="hero"
       aria-label="Legit Creations introduction"
-      className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+10px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+18px)] border-0 border-b border-[#545454]"
+      className="relative isolate min-h-[100svh] w-full overflow-hidden bg-[#F1EEE9] pt-[calc(var(--lgc-header-height,113px)+10px)] text-[#290F05] sm:pt-[calc(var(--lgc-header-height,113px)+18px)] border-0 border-b border-[#E7DED4]"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full bg-[#D98A41]/[0.055] blur-[90px]" />
@@ -35,7 +35,7 @@ const Hero = () => {
 
           <h1 className="sr-only">Legit Creations — digital product engineering, commerce solutions and intelligent systems</h1>
 
-<p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(0.875rem,1.1vw,1rem)] leading-[1.5] text-[#634B3F] sm:leading-[1.55]">
+<p className="mb-0 max-w-[570px] font-[var(--font-inter)] text-[clamp(0.875rem,1.1vw,1rem)] leading-[1.5] text-black sm:leading-[1.55]">
   LEGIT CREATIONS LTD. is a West African technology startup in the Information &amp; Communication sector, focused on computer/software programming, consultancy, and related activities.
   <br />
   We build custom software, online shops, and smart systems that help solo founders, registered businesses, and growing companies serve their customers better and work more efficiently online.
