@@ -72,7 +72,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: [
       "lucide-react",
       "framer-motion",
-      "lodash",
     ],
   },
 
