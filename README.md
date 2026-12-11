@@ -1,121 +1,111 @@
-# Legit Creations LTD
+# Legit Creations Ltd.
 
-Official website and digital presence for Legit Creations LTD — a technology and digital commerce company helping businesses in Nigeria and West Africa build high-performance digital infrastructure, custom software, and scalable e-commerce experiences.
+Official website for **LEGIT CREATIONS LTD**, a West African technology company focused on digital product engineering, commerce solutions, and intelligent systems.
 
-## Overview
+**Website:** https://legitcreations.com.ng  
+**Tagline:** Performance is the Product  
+**Primary conversion path:** https://legitcreations.com.ng/contact
 
-Legit Creations LTD helps businesses turn ideas into reliable, growth-focused digital products. The company specializes in:
+---
 
-- Custom software development
-- Business website and web app development
-- Digital transformation strategy
-- Headless e-commerce solutions
-- B2B SaaS and platform development
-- Performance optimization and product architecture
+## About the company
 
-The repository contains the official Next.js marketing website and a foundation for the company’s online presence, branding, lead generation, and business inquiry workflow.
+Legit Creations Ltd. helps businesses translate ideas and operational requirements into useful digital products and dependable technology systems. The company works across product development, digital commerce, and business process integration.
 
-## Brand Positioning
+The website communicates three core service areas:
 
-- Company: Legit Creations LTD
-- Tagline: Performance is the Product
-- Focus: Nigerian and West African businesses
-- Primary CTA: Send an inquiry
-- Core service themes:
-  - Custom software & app development
-  - Project development & digital infrastructure
-  - B2B SaaS product development
+1. **Digital Product Engineering** — designing and developing websites, applications, and custom digital products around business requirements.
+2. **Commerce Solutions** — building digital commerce experiences, storefronts, catalogues, and supporting customer journeys.
+3. **Intelligent Systems & Automation** — integrating AI capabilities, automating workflows, and connecting business systems and processes.
 
-## Strategic Direction Captured from the Project Assessment
+The company operates from Nigeria and serves businesses across West Africa.
 
-The website strategy and assessment indicate that the site should:
+## Website experience
 
-1. Communicate value clearly and quickly
-2. Emphasize business outcomes over technical jargon
-3. Build trust through local expertise, compliance, and founder credibility
-4. Convert visitors through a strong inquiry form
-5. Present service offerings as clear business solutions
-6. Support future SEO growth with content, guides, and resource pages
+The homepage is a complete, section-based company website. Its main content areas are:
 
-This README reflects that business-first direction and the current technical implementation in the repository.
+- **Hero** — introduces the company and its performance-led positioning.
+- **Services** — presents the three core service pillars and links to their detailed pages.
+- **Projects** — showcases selected client work and project context, including the Eagles' Market Consults case study.
+- **Industries We Serve** — explains how LGC's capabilities apply across retail and e-commerce, financial services, logistics and supply chain, healthcare and wellness, real estate and property, and professional services.
+- **Contact** — provides the enquiry form and the primary route for requesting a quote.
 
-## Tech Stack
+### Service routes
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS
-- Resend for email delivery
-- Framer Motion for motion effects
-- Lucide React for icons
+The services hub is available at `/services`. Each service also has a dedicated detail route:
 
-## Project Structure
+- `/services/digital-product-engineering`
+- `/services/commerce-solutions`
+- `/services/intelligent-systems-automation`
+
+The dedicated service pages are generated from the shared service data in `src/data/services.ts`, helping keep service names, summaries, and inquiry options consistent.
+
+### Contact workflow
+
+The contact page submits enquiries to the `/api/contact` route. The server validates the submitted fields, applies request-origin and body-size checks, and sends valid enquiries through Resend.
+
+A configured `RESEND_API_KEY` is required for email delivery. If the email service is not configured or delivery fails, the API returns an error response rather than reporting a successful delivery.
+
+## Technology
+
+| Area | Technology |
+|---|---|
+| Web framework | Next.js 16 |
+| UI | React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Motion | Framer Motion |
+| Icons | Lucide React |
+| Email delivery | Resend |
+| Hosting and deployment | Vercel |
+| Analytics | Vercel Analytics and Speed Insights |
+
+The project uses the Next.js App Router. Server-rendered and statically generated routes are used where appropriate, with client-side code reserved for interactive experiences.
+
+## Repository layout
+
+The main application code lives in `src/`:
 
 ```text
-.
-├── src/
-│   ├── app/
-│   │   ├── api/
-│   │   │   └── contact/
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx
-│   ├── components/
-│   │   └── ClientProtector.tsx
-│   └── config/
-│       └── branding.ts
-├── public/
-├── HOMEPAGE_STRATEGY.md
-├── metadata.json
-├── package.json
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-├── eslint.config.mjs
-├── postcss.config.mjs
-├── LICENSE
-├── README.md
-└── LGC - Website assessment summary.pdf
+src/
+├── app/
+│   ├── api/
+│   │   └── contact/
+│   ├── services/
+│   │   └── [slug]/
+│     ├── contact/
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+├── config/
+│   └── branding.ts
+├── data/
+│   └── services.ts
+└── lib/
+    └── contact-validation.ts
+
+public/                 Static assets
+tests/                  Automated tests
+next.config.ts          Next.js and security-header configuration
+package.json            Dependencies and project scripts
 ```
 
-## Current Repository Status
+This is a high-level map of the main application areas, not an exhaustive listing of every file.
 
-This project is an active website foundation and not yet a fully completed production marketing site. The codebase already includes:
+### Important implementation modules
 
-- Global site metadata and SEO configuration
-- Branding and company identity data
-- Tailwind design theme and global styling
-- Contact API integration through Resend
-- Client-side protection utilities
-- Homepage shell and structure foundation
+- `src/config/branding.ts` — central company identity, site URL, logo paths, social profiles, regulatory identifiers, and organization structured data.
+- `src/data/services.ts` — shared service definitions and inquiry options used by the services experience and contact workflow.
+- `src/lib/contact-validation.ts` — contact payload validation and HTML escaping helpers.
+- `src/app/api/contact/route.ts` — server-side contact submission and Resend integration.
+- `next.config.ts` — Next.js configuration, image handling, and response security headers.
 
-The homepage is intentionally scaffolded and still requires final messaging, visual sections, and conversion-focused page design to be fully completed.
+## Local development
 
-## Key Configuration
+### Requirements
 
-### Branding
-The brand configuration is centralized in `src/config/branding.ts` and includes:
-
-- company name and legal identity
-- tagline and service descriptions
-- founders and corporate identity
-- address and regulatory information
-- keywords and SEO metadata
-- Organization JSON-LD schema generation
-
-### Contact API
-The inquiry workflow is implemented in:
-
-- `src/app/api/contact/route.ts`
-
-It validates required fields and sends structured email messages through Resend.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- pnpm
+- Node.js compatible with the project's Next.js version (Node.js 20.9 or later).
+- pnpm. The repository declares its package manager version in `package.json`.
 
 ### Install dependencies
 
@@ -123,107 +113,101 @@ It validates required fields and sends structured email messages through Resend.
 pnpm install
 ```
 
-### Run development server
+### Run the development server
 
 ```bash
 pnpm dev
 ```
 
-Open http://localhost:3000 to view the site.
+Open http://localhost:3000.
 
-### Build for production
+### Available scripts
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Start the local development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Run the production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm typecheck` | Run the TypeScript compiler without emitting files |
+| `pnpm test` | Run the Node.js test suite |
+
+Run the checks before proposing or merging changes:
 
 ```bash
+pnpm test
+pnpm lint
+pnpm typecheck
 pnpm build
 ```
 
-### Start production server
+## Environment variables
 
-```bash
-pnpm start
-```
-
-### Lint project
-
-```bash
-pnpm lint
-```
-
-## Environment Variables
-
-Create a `.env.local` file in the project root with the following values as needed:
+Create a local `.env.local` file in the project root. Do not commit secrets.
 
 ```env
-RESEND_API_KEY=your_resend_api_key
 NEXT_PUBLIC_SITE_URL=https://legitcreations.com.ng
+RESEND_API_KEY=your_resend_api_key
 ```
 
-Notes:
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical site origin used when generating absolute site and metadata URLs. |
+| `RESEND_API_KEY` | Required for contact email delivery | Authenticates the server-side Resend email client. |
 
-- `RESEND_API_KEY` is required for the contact form email integration.
-- `NEXT_PUBLIC_SITE_URL` should reflect the live production domain when deployed.
+The contact route uses the configured company email address as its recipient. Keep API credentials in the deployment environment or local environment file; never expose them in client-side code.
 
-## Recommended Next Development Priorities
+## Brand and company information
 
-To complete the website efficiently and intelligently, the next work should focus on:
+- **Legal name:** LEGIT CREATIONS LTD
+- **Brand name:** Legit Creations
+- **Tagline:** Performance is the Product
+- **RC number:** 9721319
+- **SMEDAN SUID:** SUID-1525-5384-6931-3100
+- **Website:** https://legitcreations.com.ng
+- **Email:** legitcre@legitcreations.com.ng
+- **Telegram:** https://t.me/legitcreationsltd
+- **X:** https://x.com/legitcreations_
+- **YouTube:** https://youtube.com/@legitcreationsltd
+- **TikTok:** https://www.tiktok.com/@legitcreationsltd
 
-1. Homepage hero and service section layout
-2. Conversion-focused copy aligned with the strategy
-3. Pricing and trust-building sections
-4. Contact form UI and success states
-5. Privacy policy and terms pages
-6. Footer and navigation polish
-7. Final SEO optimization and accessibility review
-8. Production testing and deployment validation
+Company identity and public-facing brand configuration are maintained centrally in `src/config/branding.ts`. Update that source when approved company details or brand assets change.
 
-## Company Information
+## Security and operational notes
 
-- Legal Name: LEGIT CREATIONS LTD
-- Brand Name: Legit Creations
-- Founder: Marvis Justice Ayewumi
-- RC Number: 9721319
-- SMEDAN SUID: SUID-1525-5384-6931-3100
-- Tax ID: 2621057130396
-- Email: legitcre@legitcreations.com.ng
-- Telegram: https://t.me/legitcreationsltd
-- Office Location: Kiagbodo, Delta State, Nigeria
+- The contact API validates input on the server; client-side validation alone is not trusted.
+- Contact request bodies are limited to 12 KB while the request stream is read.
+- The API checks a supplied request `Origin` against the request host.
+- User-provided content is escaped before it is inserted into the HTML email.
+- The project configures a Content Security Policy and additional browser security headers in `next.config.ts`.
+- Only required public assets and approved external image hosts should be added to the relevant image and Content Security Policy allowlists.
+- Never commit API keys, access tokens, private credentials, or production environment files.
 
-## Legal and Compliance Notes
+## Testing and quality
 
-This project includes structured data, standard SEO metadata, and brand identity definitions intended to support legitimacy, discoverability, and professional positioning.
+Automated tests are located in `tests/`. They cover core contact validation and branding behavior. The project also provides separate lint, type-check, and production-build scripts.
 
-## Roadmap
+A successful deployment build is useful evidence that the application compiles, but it does not replace running the complete test, lint, and type-check commands.
 
-### Near-term priorities
+## Deployment
 
-- Finish homepage and all core sections
-- Finalize conversion copy
-- Connect inquiry form to live email delivery
-- Add privacy/terms pages
-- Optimize mobile and accessibility experience
+The website is deployed through Vercel and connected to the GitHub repository.
 
-### Medium-term priorities
+Production domain: https://legitcreations.com.ng
 
-- Add blog/resource pages
-- Create case studies and proof of work
-- Improve lead capture and analytics
-- Launch staging and production deployment
+Use a preview branch to review changes before merging them into the production branch. Confirm the preview deployment and run the project's checks before promoting changes to production.
+
+## Contributing and change workflow
+
+1. Start from the current production branch.
+2. Create a focused feature or fix branch.
+3. Keep changes scoped to the issue being addressed.
+4. Run tests, lint, type checks, and a production build where the environment allows.
+5. Review the Vercel preview on desktop and mobile.
+6. Merge to the production branch only after review and approval.
+
+Avoid introducing unnecessary dependencies, duplicating shared company or service data, or adding client-side JavaScript where a server-rendered implementation is sufficient.
 
 ## License
 
-This project is distributed under the MIT license. See the LICENSE file for details.
-
-## Contact
-
-For business inquiries, email:
-
-- legitcre@legitcreations.com.ng
-
-For updates and quick access:
-
-- Telegram: https://t.me/legitcreationsltd
-
-## Summary
-
-Legit Creations LTD is building a modern, performance-first digital brand and web platform for business growth. This repository is the base for that vision: a clean Next.js foundation, strong brand identity, business-focused strategy, and lead generation infrastructure ready for final execution.
-
+This repository includes an MIT license. See `LICENSE` for the applicable terms.
