@@ -1,92 +1,1234 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>External Link Interstitial — Design Logic & Demo</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              gold: '#C59B4B',
-              goldHover: '#B0883D',
-              darkBg: '#0B0B0C',
-              cardDark: '#131314',
-              accentText: '#D4A34F',
-            }
-          }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Industries We Serve | Legit Creations Ltd.</title>
+  <meta name="description" content="Discover how Legit Creations Ltd. applies digital product engineering, commerce solutions and intelligent systems across different industries." />
+  <meta name="theme-color" content="#FDFBF7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       01. DESIGN SYSTEM
+    ========================================= */
+
+    :root {
+      --canvas: #FDFBF7;
+      --surface: #F1EEE9;
+      --surface-light: #F8F5EF;
+
+      --brown: #2A1006;
+      --brown-soft: #514139;
+      --muted: #766A61;
+
+      --gold: #946C00;
+      --orange: #D98A41;
+
+      --line: #E7DED4;
+      --line-dark: #D8CABC;
+
+      --font-display: 'Alata', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-editorial: 'Playfair Display', Georgia, serif;
+
+      --page-width: 1600px;
+      --page-gutter: clamp(20px, 4vw, 64px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 40px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--brown);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: rgba(148, 108, 0, .18);
+      color: var(--brown);
+    }
+
+    /* =========================================
+       02. SHARED UTILITIES
+    ========================================= */
+
+    .page-shell {
+      width: min(100%, var(--page-width));
+      margin-inline: auto;
+      padding-inline: var(--page-gutter);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: .14em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .editorial-italic {
+      font-family: var(--font-editorial);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .text-accent {
+      color: var(--orange);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+
+    .industry-grid {
+      display: grid;
+
+      grid-template-columns: 1.55fr .82fr .61fr .61fr;
+
+      grid-template-rows:
+        minmax(420px, auto)
+        minmax(385px, auto)
+        minmax(345px, auto);
+
+     
+     
+    }
+
+    .panel {
+      min-width: 0;
+      min-height: 0;
+
+      position: relative;
+      overflow: hidden;
+
+     
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Desktop keeps the exact bento grid layout via display: contents */
+    .industry-track {
+      display: contents;
+    }
+
+    .track-controls {
+      display: none;
+    }
+
+    /* =========================================
+       05. INTRODUCTION
+    ========================================= */
+
+    .intro-panel {
+      grid-column: 1;
+      grid-row: 1;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      padding: clamp(28px, 4.2vw, 65px);
+
+      background:
+        radial-gradient(
+          ellipse at 8% 10%,
+          rgba(217, 138, 65, .055),
+          transparent 50%
+        ),
+        var(--canvas);
+    }
+
+    .intro-top {
+      max-width: 600px;
+    }
+
+    .intro-title {
+      margin: 34px 0 22px;
+      color: black;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 76px);
+      font-weight: 400;
+
+      letter-spacing: -.06em;
+      line-height: 1.04;
+    }
+
+    .second-line {
+      display: block;
+    }
+
+    .intro-description {
+      max-width: 500px;
+      margin: 0;
+
+      color: var(--brown-soft);
+
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.78;
+    }
+
+    .intro-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+
+      margin-top: 46px;
+    }
+
+    .text-link {
+      width: fit-content;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+
+      padding-bottom: 10px;
+
+      border-bottom: 1px solid var(--brown);
+
+      color: var(--brown);
+      font-size: 14px;
+      font-weight: 500;
+
+      transition:
+        gap .3s ease,
+        color .3s ease,
+        border-color .3s ease;
+    }
+
+    .text-link:hover {
+      gap: 38px;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .link-arrow {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .page-index {
+      color: #9C7652;
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: .05em;
+    }
+
+    /* =========================================
+       06. INDUSTRY CARDS
+    ========================================= */
+
+    .industry-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      padding: clamp(24px, 2.7vw, 44px);
+
+      background: var(--canvas);
+
+      transition: background .35s ease;
+    }
+
+    .industry-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .industry-number {
+      display: block;
+
+      margin-bottom: clamp(20px, 2.4vw, 34px);
+
+      color: #9C7652;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: .05em;
+    }
+
+    .industry-title {
+      margin: 0 0 14px;
+
+      font-family: var(--font-display);
+      font-size: clamp(21px, 1.85vw, 28px);
+      font-weight: 400;
+      color: black;
+      letter-spacing: -.035em;
+      line-height: 1.24;
+    }
+
+    .industry-description {
+      max-width: 360px;
+      margin: 0;
+
+      color: var(--brown-soft);
+      font-size: clamp(14px, 1vw, 15.5px);
+      line-height: 1.75;
+    }
+
+    /* =========================================
+       07. VISIBLE INDUSTRY CAPABILITIES
+    ========================================= */
+
+    .industry-capabilities {
+      margin-top: 26px;
+      padding-top: 16px;
+
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .capability-label {
+      display: block;
+      margin-bottom: 12px;
+
+      color: var(--gold);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .capability-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 7px;
+    }
+
+    .capability-tag {
+      display: inline-flex;
+      align-items: center;
+
+      padding: 7px 11px;
+
+      border: 1px solid var(--line-dark);
+      border-radius: 3px;
+      background: rgba(253, 251, 247, .65);
+
+      color: var(--brown-soft);
+
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    /* Desktop Grid Placement */
+    .featured-panel {
+      grid-column: 2;
+      grid-row: 1;
+      background: var(--surface-light);
+    }
+
+    .industry-two {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .industry-three {
+      grid-column: 3;
+      grid-row: 2;
+      background: var(--surface-light);
+    }
+
+    .industry-four {
+      grid-column: 4;
+      grid-row: 2;
+    }
+
+    .industry-five {
+      grid-column: 1;
+      grid-row: 3;
+      background: var(--surface-light);
+    }
+
+    .industry-six {
+      grid-column: 2;
+      grid-row: 3;
+    }
+
+    /* =========================================
+       08. IMAGE PANELS
+    ========================================= */
+
+    .image-panel {
+      padding: 0;
+      background: var(--surface);
+    }
+
+    .image-panel img {
+      position: absolute;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .image-panel:hover img {
+      transform: scale(1.035);
+    }
+
+    .image-panel::after {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      pointer-events: none;
+
+      background: linear-gradient(
+        180deg,
+        rgba(42, 16, 6, .02),
+        transparent 40%,
+        rgba(42, 16, 6, .10)
+      );
+    }
+
+    .image-label {
+      position: absolute;
+      z-index: 2;
+
+      right: 20px;
+      bottom: 20px;
+
+      padding: 10px 14px;
+
+      background: rgba(253, 251, 247, .92);
+      color: var(--brown);
+
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-image {
+      grid-column: 3 / 5;
+      grid-row: 1;
+    }
+
+    .support-image {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    /* =========================================
+       09. CORE CAPABILITIES
+    ========================================= */
+
+    .capabilities-panel {
+      grid-column: 3 / 5;
+      grid-row: 3;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      padding: clamp(28px, 3.5vw, 50px);
+
+      background: var(--surface);
+    }
+
+    .capabilities-title {
+      max-width: 430px;
+color: black;
+      margin: 18px 0 14px;
+
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 41px);
+      font-weight: 400;
+
+      letter-spacing: -.045em;
+      line-height: 1.2;
+    }
+
+    .capabilities-description {
+      max-width: 470px;
+      margin: 0;
+
+      color: var(--brown-soft);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .capability-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+
+      margin: 28px 0 28px;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    .capability-list li {
+      padding-top: 14px;
+
+      border-top: 1px solid var(--line-dark);
+
+      color: var(--brown);
+
+      font-family: var(--font-display);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .capability-list span {
+      display: block;
+      margin-bottom: 8px;
+
+      color: var(--gold);
+
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* =========================================
+       10. CLOSING CTA
+    ========================================= */
+
+    .closing-section {
+      padding-block: clamp(68px, 9vw, 118px);
+
+      background: var(--surface-light);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .closing-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+
+      align-items: end;
+      gap: 32px;
+    }
+
+    .closing-title {
+      max-width: 720px;
+      margin: 20px 0 16px;
+color: black;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 65px);
+      font-weight: 400;
+
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    .closing-description {
+      max-width: 560px;
+      margin: 0;
+
+      color: var(--brown-soft);
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+
+    /* =========================================
+       12. SCROLL REVEAL
+    ========================================= */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(15px);
+
+      transition:
+        opacity .7s ease,
+        transform .7s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: .08s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: .16s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: .24s;
+    }
+
+    /* =========================================
+       13. TABLET & MOBILE HORIZONTAL TRACK
+    ========================================= */
+
+    @media (max-width: 1050px) {
+
+      .industry-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto auto;
+      }
+
+      .intro-panel {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      /* Navigation bar for the horizontal scroll strip */
+      .track-controls {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+
+        background: var(--brown-soft);
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .track-status {
+        color: var(--canvas);
+        font-family: var(--font-display);
+        font-size: 12.5px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .track-status strong {
+        color: var(--canvas);
+        font-weight: 400;
+      }
+
+      .track-buttons {
+        display: inline-flex;
+        gap: 8px;
+      }
+
+      .track-btn {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid var(--line-dark);
+        background: var(--canvas);
+        color: var(--brown);
+        font-size: 16px;
+
+        transition: background .25s ease, color .25s ease, border-color .25s ease;
+      }
+
+      .track-btn:hover {
+        background: var(--brown);
+        border-color: var(--brown);
+        color: var(--canvas);
+      }
+
+      /* Horizontal overflow-x scroll container */
+      .industry-track {
+        grid-column: 1 / -1;
+        grid-row: 3;
+
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-dark) var(--surface-light);
+      }
+
+      .industry-track::-webkit-scrollbar {
+        height: 5px;
+      }
+
+      .industry-track::-webkit-scrollbar-track {
+        background: var(--surface-light);
+      }
+
+      .industry-track::-webkit-scrollbar-thumb {
+        background: var(--line-dark);
+      }
+
+      .industry-track .industry-panel {
+        flex: 0 0 46%;
+        min-width: 320px;
+        scroll-snap-align: start;
+        border-bottom: none;
+      }
+
+      .industry-track .industry-panel:last-child {
+        border-right: none;
+      }
+
+      .hero-image {
+        grid-column: 1;
+        grid-row: 4;
+        min-height: 280px;
+      }
+
+      .support-image {
+        grid-column: 2;
+        grid-row: 4;
+        min-height: 280px;
+      }
+
+      .capabilities-panel {
+        grid-column: 1 / -1;
+        grid-row: 5;
       }
     }
-  </script>
-  <!-- Google Fonts: Inter & Playfair Display -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  
-  <style>
-    body {
-      font-family: 'Inter', sans-serif;
+
+    /* =========================================
+       14. MOBILE
+    ========================================= */
+
+    @media (max-width: 680px) {
+
+      :root {
+        --page-gutter: 18px;
+      }
+
+      .industry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-panel {
+        min-height: auto;
+        padding: 32px 24px;
+      }
+
+      .intro-title {
+        margin-top: 26px;
+        font-size: clamp(38px, 10.5vw, 56px);
+      }
+
+      .intro-description {
+        font-size: 15px;
+      }
+
+      .intro-bottom {
+        margin-top: 38px;
+      }
+
+      .track-controls {
+        padding: 12px 20px;
+      }
+
+      /* 82vw card width creates a natural peek of the next card */
+      .industry-track .industry-panel {
+        flex: 0 0 82vw;
+        min-width: 270px;
+        padding: 28px 22px;
+      }
+
+      .industry-number {
+        margin-bottom: 18px;
+        font-size: 14px;
+      }
+
+      .industry-title {
+        font-size: 22px;
+      }
+
+      .industry-description {
+        max-width: 100%;
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+
+      .industry-capabilities {
+        margin-top: 22px;
+        padding-top: 15px;
+      }
+
+      .capability-tag {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .hero-image,
+      .support-image {
+        grid-column: 1;
+        grid-row: auto;
+        min-height: 240px;
+      }
+
+      .capabilities-panel {
+        grid-column: 1;
+        grid-row: auto;
+        min-height: auto;
+        padding: 32px 24px;
+      }
+
+      .capability-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .closing-inner {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .closing-title {
+        font-size: 38px;
+      }
+
+      
+     
     }
-    h1, h2 {
-      font-family: 'Playfair Display', serif;
+
+    @media (max-width: 380px) {
+      .industry-track .industry-panel {
+        flex: 0 0 86vw;
+        padding: 24px 18px;
+      }
     }
-    /* Smooth transition for bottom sheet and modal */
-    .modal-transition {
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-    }
-    .blur-transition {
-      transition: backdrop-filter 0.3s ease, opacity 0.25s ease;
+
+    /* =========================================
+       16. ACCESSIBILITY
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
-<body class="bg-brand-darkBg text-gray-100 min-h-screen py-12 px-4 selection:bg-brand-gold/30 selection:text-brand-gold">
 
-  <!-- HEADER -->
-  <header class="max-w-5xl mx-auto text-center mb-10">
-    <h1 class="text-3xl md:text-4xl tracking-wider uppercase font-semibold text-white mb-2">
-      External Link Interstitial — Design Logic
-    </h1>
-    <p class="text-gray-400 text-sm md:text-base font-light italic tracking-wide">
-      Contextual transition from LGC Project to Eagles' Market Consults (EMC)
-    </p>
-  </header>
+<body>
 
-  <!-- MAIN INTERACTIVE CONTAINER -->
-  <main class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-    
-    <!-- LEFT: THE PHONE VIEWPORT (INTERACTIVE SIMULATOR) -->
-    <section class="lg:col-span-5 flex flex-col items-center">
-      <div class="text-center mb-3">
-        <span class="text-xs uppercase tracking-widest text-brand-gold bg-brand-gold/10 border border-brand-gold/20 px-3 py-1 rounded-full font-medium">
-          Interactive Live Simulator
-        </span>
-        <p class="text-xs text-gray-400 mt-1">Tap the banner or bottom cards to test</p>
-      </div>
+  <main id="top">
+    <section
+      class="page-shell"
+      aria-label="Industries served by Legit Creations"
+    >
 
-      <!-- Smartphone Container -->
-      <div class="relative w-full max-w-[375px] h-[780px] rounded-[48px] border-8 border-[#1E1E20] bg-[#050506] shadow-2xl overflow-hidden flex flex-col">
-        <!-- Status Bar -->
-        <div class="absolute top-0 left-0 right-0 h-10 px-6 flex justify-between items-center z-40 text-white text-xs font-medium bg-gradient-to-b from-[#050506]/80 to-transparent">
-          <span>2:48</span>
-          <div class="flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.79-1.79C9.07 19.67 10.49 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
-            <span class="text-[10px]">LTE</span>
-            <span class="border border-white/60 px-0.5 rounded text-[8px]">12%</span>
+      <div class="industry-grid">
+
+        <!-- INTRODUCTION -->
+        <article class="panel intro-panel reveal">
+          <div class="intro-top">
+            <span class="eyebrow">
+              Industries we serve
+            </span>
+
+            <h1 class="intro-title">
+              Technology for
+              <span class="second-line">
+                <span class="editorial-italic">real business</span>
+                <span class="text-accent">needs.</span>
+              </span>
+            </h1>
+
+            <p class="intro-description">
+              Every industry has different operational demands,
+              customer expectations and opportunities for growth.
+              We apply digital engineering, commerce solutions and
+              intelligent systems to help businesses address those needs.
+            </p>
+          </div>
+
+          <div class="intro-bottom">
+            <a href="#industry-coverage" class="text-link">
+              <span>Explore our industries</span>
+              <span class="link-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <span class="page-index">01 / 06</span>
+          </div>
+        </article>
+
+        <!-- MOBILE / TABLET HORIZONTAL CONTROLS -->
+        <div class="track-controls" aria-label="Industry slider controls">
+          <span class="track-status">
+            Sectors &mdash; <strong id="activeIndustryIndex">01</strong> / 06
+          </span>
+
+          <div class="track-buttons">
+            <button type="button" class="track-btn" id="prevIndustry" aria-label="Previous industry">&larr;</button>
+            <button type="button" class="track-btn" id="nextIndustry" aria-label="Next industry">&rarr;</button>
           </div>
         </div>
 
-        <!-- Scrollable Project Content -->
-        <div class="flex-1 overflow-y-auto pt-10 pb-16 hide-scrollbar relative">
-          <!-- Top LGC Project Banner -->
-          <div class="px-4 pt-4">
-            <div class="relative bg-[#111] p-4 rounded-xl border border-white/5 mb-4">
-              <!-- Tape detail -->
-              <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-16 h-4 bg-[#E2D5B5]/60 rotate-1 shadow-sm"></div>
-              <div class="aspect-video w-full rounded overflow-hidden relative">
-                <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&q=80&w=600" alt="LGC Project" class="w-full h-full object-cover brightness-75">
-                <div class="absolute inset-0 bg-black/
+        <!-- HORIZONTAL SCROLL TRACK ON MOBILE/TABLET, BENTO GRID ON DESKTOP -->
+        <div class="industry-track" id="industry-coverage" role="region" aria-label="Industries list">
+
+          <!-- INDUSTRY 01 -->
+          <article class="panel industry-panel featured-panel reveal reveal-delay-1">
+            <div class="industry-top">
+              <span class="industry-number">01</span>
+              <h2 class="industry-title">Retail &amp; E-commerce</h2>
+              <p class="industry-description">
+                Helping retailers and commerce businesses establish
+                stronger digital storefronts, manage product catalogues
+                and improve online customer experiences.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Online storefronts</span>
+                  <span class="capability-tag">Product catalogues</span>
+                  <span class="capability-tag">Commerce integration</span>
+                  <span class="capability-tag">Customer experience</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- INDUSTRY 02 -->
+          <article class="panel industry-panel industry-two reveal">
+            <div class="industry-top">
+              <span class="industry-number">02</span>
+              <h2 class="industry-title">Financial Services</h2>
+              <p class="industry-description">
+                Supporting financial businesses with digital experiences,
+                connected systems and more efficient operational processes.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Business websites</span>
+                  <span class="capability-tag">Workflow integration</span>
+                  <span class="capability-tag">Digital interfaces</span>
+                  <span class="capability-tag">Process automation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- INDUSTRY 03 -->
+          <article class="panel industry-panel industry-three reveal reveal-delay-1">
+            <div class="industry-top">
+              <span class="industry-number">03</span>
+              <h2 class="industry-title">Logistics &amp; Supply Chain</h2>
+              <p class="industry-description">
+                Helping logistics and distribution businesses improve
+                how information, operations and services connect.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Operational systems</span>
+                  <span class="capability-tag">Process automation</span>
+                  <span class="capability-tag">System integration</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- INDUSTRY 04 -->
+          <article class="panel industry-panel industry-four reveal reveal-delay-2">
+            <div class="industry-top">
+              <span class="industry-number">04</span>
+              <h2 class="industry-title">Healthcare &amp; Wellness</h2>
+              <p class="industry-description">
+                Developing digital experiences that make healthcare
+                services and business operations more accessible
+                and organized.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Service platforms</span>
+                  <span class="capability-tag">Digital experiences</span>
+                  <span class="capability-tag">Workflow systems</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- INDUSTRY 05 -->
+          <article class="panel industry-panel industry-five reveal">
+            <div class="industry-top">
+              <span class="industry-number">05</span>
+              <h2 class="industry-title">Real Estate &amp; Property</h2>
+              <p class="industry-description">
+                Helping property businesses present listings, attract
+                enquiries and manage their digital customer journey.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Property websites</span>
+                  <span class="capability-tag">Listing catalogues</span>
+                  <span class="capability-tag">Lead generation</span>
+                  <span class="capability-tag">Enquiry integration</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- INDUSTRY 06 -->
+          <article class="panel industry-panel industry-six reveal reveal-delay-1">
+            <div class="industry-top">
+              <span class="industry-number">06</span>
+              <h2 class="industry-title">Professional Services</h2>
+              <p class="industry-description">
+                Enabling consultancies, agencies and service-based
+                businesses to strengthen their digital presence
+                and streamline client operations.
+              </p>
+
+              <div class="industry-capabilities">
+                <span class="capability-label">Relevant capabilities</span>
+                <div class="capability-tags">
+                  <span class="capability-tag">Business websites</span>
+                  <span class="capability-tag">Client portals</span>
+                  <span class="capability-tag">Workflow automation</span>
+                  <span class="capability-tag">Digital platforms</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- TOP RIGHT IMAGE -->
+        <figure class="panel image-panel hero-image reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85"
+            alt="Contemporary retail product display"
+            fetchpriority="high"
+            onerror="this.src='https://placehold.co/1200x800/F1EEE9/514139?text=Commerce+%26+Digital+Experiences'"
+          />
+          <figcaption class="image-label">
+            Commerce / Digital experiences
+          </figcaption>
+        </figure>
+
+        <!-- BOTTOM LEFT IMAGE -->
+        <figure class="panel image-panel support-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+            alt="Contemporary architectural interior with natural materials"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/1200x800/F1EEE9/514139?text=Business+%26+Built+Environments'"
+          />
+          <figcaption class="image-label">
+            Business / Built environments
+          </figcaption>
+        </figure>
+
+        <!-- CORE CAPABILITIES -->
+        <section
+          id="capabilities"
+          class="panel capabilities-panel reveal reveal-delay-2"
+        >
+          <div>
+            <span class="eyebrow">What we bring together</span>
+            <h2 class="capabilities-title">
+              From business challenges to
+              <span class="editorial-italic">digital impact.</span>
+            </h2>
+            <p class="capabilities-description">
+              We approach each industry through practical technology
+              capabilities, connecting the right expertise to the
+              needs and objectives of every business.
+            </p>
+          </div>
+
+          <ul class="capability-list">
+            <li>
+              <span>01 /</span>
+              Digital Product Engineering
+            </li>
+            <li>
+              <span>02 /</span>
+              Commerce Solutions
+            </li>
+            <li>
+              <span>03 /</span>
+              Intelligent Systems &amp; Automation
+            </li>
+          </ul>
+
+          <a href="/contact" class="text-link">
+            <span>Discuss your project</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </section>
+
+      </div>
+
+    </section>
+
+    <!-- CLOSING CTA -->
+    <section class="closing-section">
+      <div class="page-shell closing-inner">
+        <div class="reveal">
+          <span class="eyebrow">Let's work together</span>
+          <h2 class="closing-title">
+            Your business deserves
+            <span class="editorial-italic">better technology.</span>
+          </h2>
+          <p class="closing-description">
+            Whether you're modernizing an existing business or
+            developing something new, let's explore how the right
+            digital solutions can support your next step.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTWEIGHT INTERACTIONS -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* Horizontal track controls & active counter */
+      const track = document.getElementById("industry-coverage");
+      const prevBtn = document.getElementById("prevIndustry");
+      const nextBtn = document.getElementById("nextIndustry");
+      const activeIndexEl = document.getElementById("activeIndustryIndex");
+
+      if (track && prevBtn && nextBtn && activeIndexEl) {
+        const cards = Array.from(track.querySelectorAll(".industry-panel"));
+
+        const getStepWidth = () => {
+          if (!cards.length) return 320;
+          return cards[0].getBoundingClientRect().width;
+        };
+
+        prevBtn.addEventListener("click", () => {
+          track.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+        });
+
+        nextBtn.addEventListener("click", () => {
+          track.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+        });
+
+        track.addEventListener("scroll", () => {
+          const step = getStepWidth();
+          if (step > 0) {
+            const index = Math.min(
+              cards.length,
+              Math.max(1, Math.round(track.scrollLeft / step) + 1)
+            );
+            activeIndexEl.textContent = String(index).padStart(2, "0");
+          }
+        }, { passive: true });
+      }
+
+      /* Scroll reveal */
+      const revealElements = document.querySelectorAll(".reveal");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => {
+          element.classList.add("is-visible");
+        });
+        return;
+      }
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px -25px 0px"
+        }
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+    })();
+  </script>
+
+</body>
+</html>
