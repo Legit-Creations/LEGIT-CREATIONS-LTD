@@ -67,9 +67,9 @@ const styles = `
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    font-size: clamp(11px, 2.3vw, 20px);
+    font-size: var(--type-body);
     font-weight: 400;
-    line-height: 1.42;
+    line-height: 1.75;
     letter-spacing: -.01em;
     color: var(--project-white);
     overflow-wrap: break-word;
@@ -89,10 +89,10 @@ const styles = `
     max-width: 100%;
     margin: 0 0 24px;
     font-family: var(--project-heading);
-    font-size: clamp(34px, 6.2vw, 56px);
+    font-size: var(--type-display);
     font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -.025em;
+    line-height: 1.04;
+    letter-spacing: -.055em;
     color: var(--project-white);
   }
 
@@ -109,9 +109,9 @@ const styles = `
     font-weight: 400; letter-spacing: 0; color: var(--project-muted); vertical-align: baseline;
   }
   .lgc-project-subcopy {
-    width: 100%; max-width: 250px; margin: 0 auto;
-    font-family: var(--project-font); font-size: clamp(9px,1.75vw,14.5px);
-    font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    width: 100%; max-width: 440px; margin: 0 auto;
+    font-family: var(--project-font); font-size: var(--type-body);
+    font-weight: 400; line-height: 1.75; letter-spacing: 0;
     color: var(--project-white); overflow-wrap: break-word;
   }
 
@@ -247,7 +247,7 @@ const styles = `
     margin: 0 0 22px;
     color: var(--project-white);
     font-family: var(--project-heading);
-    font-size: clamp(25px, 4.2vw, 42px);
+    font-size: var(--type-section);
     font-weight: 400;
     line-height: 1.16;
     letter-spacing: -.025em;
@@ -261,7 +261,7 @@ const styles = `
   .lgc-project-story__body p {
     margin: 0;
     color: rgba(252,252,252,.78);
-    font-size: clamp(13px, 1.45vw, 15px);
+    font-size: var(--type-body);
     font-weight: 400;
     line-height: 1.85;
     letter-spacing: 0;
@@ -623,7 +623,6 @@ const styles = `
   @media (max-width: 360px) {
     .lgc-project-intro { padding: 20px; }
     .lgc-project-featured { padding-right: 10px; padding-left: 10px; }
-    .lgc-project-featured h2 { font-size: clamp(30px,8.5vw,34px); }
     .lgc-project-newest { padding-right: 32px; }
     .lgc-project-modernline { padding-left: 24px; }
     .lgc-project-modern { margin-right: 6px; }

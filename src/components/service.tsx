@@ -219,7 +219,7 @@ export default function Services() {
             <div className="mb-6 flex items-center gap-4">
               <TeamMark />
               <p className="m-0 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A76536] sm:text-[11px]">
-                <span className="text-[#C89B7B]">//</span>
+                <span className="text-[#C89B7B]">{"//"}</span>
                 <span>Services</span>
                 <span className="text-[9px] text-[#D6342E]">✦</span>
                 <span className="h-px w-8 bg-[#D8C5B6]" />
@@ -227,7 +227,7 @@ export default function Services() {
             </div>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-[var(--font-alata)] text-[clamp(2.7rem,6vw,5.15rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#231510]"
+              className="max-w-[560px] font-[var(--font-alata)] text-[length:var(--type-display)] font-normal leading-[1.04] tracking-[-0.055em] text-[#231510]"
             >
               Built for the{" "}
               <span className="text-[#C82822]">work that moves you forward.</span>
@@ -238,7 +238,7 @@ export default function Services() {
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A765F]">
               Thoughtful execution. Meaningful outcomes.
             </p>
-            <div className="space-y-3 text-[14px] leading-[1.6] tracking-[0.005em] text-[#2C221E] sm:text-[15px]">
+            <div className="space-y-3 text-[length:var(--type-body)] leading-[1.75] tracking-[0.005em] text-[#2C221E]">
               <p>You have an idea. We turn it into something real.</p>
               <p>
                 We listen to what your business needs. We design it clearly. We
@@ -285,7 +285,7 @@ export default function Services() {
                       {service.number}
                     </span>
                     <span aria-hidden="true" className="text-[11px] font-medium text-[#CBB5A4]">
-                      //
+                      {"//"}
                     </span>
                     <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9A745D]">
                       {service.eyebrow}
@@ -297,12 +297,12 @@ export default function Services() {
                   </div>
 
                   {/* High-contrast Editorial Serif Title */}
-                  <h3 className="max-w-[540px] font-[var(--font-alata)] text-[clamp(2.1rem,4.1vw,3.45rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#221612]">
+                  <h3 className="max-w-[540px] font-[var(--font-alata)] text-[clamp(2.1rem,4.1vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#221612]">
                     {service.title}
                   </h3>
 
                   {/* Body Copy */}
-                  <p className="mt-5 max-w-[510px] text-[14px] leading-[1.65] text-[#2B221E] sm:text-[15px]">
+                  <p className="mt-5 max-w-[510px] text-[length:var(--type-body)] leading-[1.75] text-[#2B221E]">
                     {service.description}
                   </p>
 
@@ -440,7 +440,7 @@ export default function Services() {
             </span>
           </p>
 
-          <h3 className="max-w-[520px] font-[var(--font-alata)] text-[clamp(2.35rem,5.2vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#231510]">
+          <h3 className="max-w-[520px] font-[var(--font-alata)] text-[length:var(--type-section)] font-normal leading-[1.08] tracking-[-0.045em] text-[#231510]">
             Have something in mind? Let’s make it work.
           </h3>
 

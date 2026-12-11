@@ -13,6 +13,13 @@
   --font-size-huge: clamp(3rem, 10vw, 8rem);
 }
 
+:root {
+  --type-display: clamp(2.5rem, 5vw, 4.75rem);
+  --type-section: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+  --type-card-title: clamp(1.3125rem, 1.1rem + 0.75vw, 1.75rem);
+  --type-body: clamp(0.9375rem, 0.91rem + 0.15vw, 1.0625rem);
+}
+
 @layer base {
   body {
     background-color: var(--color-obsidian);
