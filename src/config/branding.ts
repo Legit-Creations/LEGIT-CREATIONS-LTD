@@ -19,7 +19,6 @@ export interface RegulatoryId {
 export interface BrandConfig {
   name: string;
   legalName: string;
-  shortName: string;
   tagline: string;
   domain: string;
   logo: string;
@@ -30,7 +29,6 @@ export interface BrandConfig {
     short: string;
     long: string;
   };
-  services: string[];
   keywords: string[];
   founder: PersonIdentity;
   address: Address;
@@ -67,7 +65,6 @@ export function normalizeSiteUrl(
 export const BRAND: BrandConfig = {
   name: "Legit Creations Ltd",
   legalName: "LEGIT CREATIONS LTD",
-  shortName: "LGC",
   tagline: "Performance is the Product",
   domain: process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL,
   logo: "/logo.jpeg",
@@ -82,18 +79,6 @@ export const BRAND: BrandConfig = {
       "Legit Creations LTD helps businesses build digital infrastructure that performs. We design and develop custom software, scalable web platforms, and headless e-commerce systems that improve operational efficiency, customer experience, and business growth.",
   },
 
-  services: [
-    "Custom Software Development",
-    "Business Website Development",
-    "Headless E-Commerce Solutions",
-    "API Development",
-    "Web App Architecture",
-    "Digital Transformation Strategy",
-    "Performance Optimization",
-    "Business Automation",
-    "E-Commerce Platform Development",
-    "Corporate Digital Infrastructure",
-  ],
 
   keywords: [
     "custom software development Nigeria",
@@ -204,7 +189,6 @@ export function generatePageMetadata(
 export const METADATA_TEMPLATES = {
   titleTemplate: "%s | Legit Creations Ltd",
   defaultTitle: `${BRAND.name} | ${BRAND.tagline}`,
-  defaultDescription: BRAND.descriptions.short,
 };
 
 export const SITE_NAME = BRAND.name;
