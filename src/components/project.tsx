@@ -10,7 +10,7 @@ const styles = `
     --project-white: #fcfcfc;
     --project-muted: #a3a3a3;
     --project-font: var(--font-inter), "Inter", sans-serif;
-    --project-heading: "Alata", sans-serif;
+    --project-heading: var(--font-alata), sans-serif;
     width: 100%;
     max-width: 100%;
     overflow: hidden;

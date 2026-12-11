@@ -227,7 +227,7 @@ export default function Services() {
             </div>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-serif text-[clamp(2.7rem,6vw,5.15rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#231510]"
+              className="max-w-[560px] font-[var(--font-alata)] text-[clamp(2.7rem,6vw,5.15rem)] font-bold leading-[0.98] tracking-[-0.035em] text-[#231510]"
             >
               Built for the{" "}
               <span className="text-[#C82822]">work that moves you forward.</span>
@@ -297,7 +297,7 @@ export default function Services() {
                   </div>
 
                   {/* High-contrast Editorial Serif Title */}
-                  <h3 className="max-w-[540px] font-serif text-[clamp(2.1rem,4.1vw,3.45rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#221612]">
+                  <h3 className="max-w-[540px] font-[var(--font-alata)] text-[clamp(2.1rem,4.1vw,3.45rem)] font-bold leading-[1.04] tracking-[-0.03em] text-[#221612]">
                     {service.title}
                   </h3>
 
@@ -440,7 +440,7 @@ export default function Services() {
             </span>
           </p>
 
-          <h3 className="max-w-[520px] font-serif text-[clamp(2.35rem,5.2vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#231510]">
+          <h3 className="max-w-[520px] font-[var(--font-alata)] text-[clamp(2.35rem,5.2vw,3.35rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#231510]">
             Have something in mind? Let’s make it work.
           </h3>
 
@@ -452,7 +452,7 @@ export default function Services() {
               href="/contact"
               className="group inline-flex w-fit items-center gap-2 border-b border-[#290F05] pb-1 text-[#290F05] transition-colors duration-300 hover:border-[#C82822] hover:text-[#C82822] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
             >
-              <span className="font-serif text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.8rem]">
+              <span className="font-[var(--font-alata)] text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.8rem]">
                 Get a quote
               </span>
               <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
@@ -493,7 +493,7 @@ export default function Services() {
                   <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">
                     {expandedImage.eyebrow}
                   </p>
-                  <p className="mt-1 truncate font-serif text-base font-bold text-[#290F05] sm:text-lg">
+                  <p className="mt-1 truncate font-[var(--font-alata)] text-base font-bold text-[#290F05] sm:text-lg">
                     {expandedImage.title}
                   </p>
                 </div>
