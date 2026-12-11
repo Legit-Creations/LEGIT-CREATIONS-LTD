@@ -40,7 +40,38 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    if (!request.body) {
+      throw new Error("Missing request body");
+    }
+
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      totalBytes += value.byteLength;
+      if (totalBytes > 12_000) {
+        await reader.cancel();
+        return NextResponse.json(
+          { success: false, error: "Your message is too large." },
+          { status: 413 },
+        );
+      }
+
+      chunks.push(value);
+    }
+
+    const payload = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      payload.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    body = JSON.parse(new TextDecoder().decode(payload));
   } catch {
     return NextResponse.json(
       { success: false, error: "Please submit a valid form." },

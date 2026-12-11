@@ -19,11 +19,9 @@ export interface RegulatoryId {
 export interface BrandConfig {
   name: string;
   legalName: string;
-  shortName: string;
   tagline: string;
   domain: string;
   logo: string;
-  svg: string;
   favicon: string;
   ogImage: string;
   email: string;
@@ -31,7 +29,6 @@ export interface BrandConfig {
     short: string;
     long: string;
   };
-  services: string[];
   keywords: string[];
   founder: PersonIdentity;
   address: Address;
@@ -68,11 +65,9 @@ export function normalizeSiteUrl(
 export const BRAND: BrandConfig = {
   name: "Legit Creations Ltd",
   legalName: "LEGIT CREATIONS LTD",
-  shortName: "LGC",
   tagline: "Performance is the Product",
   domain: process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL,
   logo: "/logo.jpeg",
-  svg: "/logo.svg",
   favicon: "/favicon.ico",
   ogImage: "/logo.jpeg",
   email: "legitcre@legitcreations.com.ng",
@@ -84,18 +79,6 @@ export const BRAND: BrandConfig = {
       "Legit Creations LTD helps businesses build digital infrastructure that performs. We design and develop custom software, scalable web platforms, and headless e-commerce systems that improve operational efficiency, customer experience, and business growth.",
   },
 
-  services: [
-    "Custom Software Development",
-    "Business Website Development",
-    "Headless E-Commerce Solutions",
-    "API Development",
-    "Web App Architecture",
-    "Digital Transformation Strategy",
-    "Performance Optimization",
-    "Business Automation",
-    "E-Commerce Platform Development",
-    "Corporate Digital Infrastructure",
-  ],
 
   keywords: [
     "custom software development Nigeria",
@@ -166,7 +149,6 @@ export function generateOrganizationSchema(): OrganizationSchema {
         description: BRAND.descriptions.long,
         url: SITE_URL,
         logo: toSiteUrl(BRAND.logo),
-        svg: toSiteUrl(BRAND.svg),
         email: BRAND.email,
         taxID: BRAND.taxId,
         address: {
@@ -207,7 +189,6 @@ export function generatePageMetadata(
 export const METADATA_TEMPLATES = {
   titleTemplate: "%s | Legit Creations Ltd",
   defaultTitle: `${BRAND.name} | ${BRAND.tagline}`,
-  defaultDescription: BRAND.descriptions.short,
 };
 
 export const SITE_NAME = BRAND.name;
@@ -217,4 +198,3 @@ export const SITE_KEYWORDS = BRAND.keywords;
 export const SITE_LOGO = BRAND.logo;
 export const SITE_FAVICON = BRAND.favicon;
 export const SITE_OG_IMAGE = BRAND.ogImage;
-export const SITE_SVG = BRAND.svg;
