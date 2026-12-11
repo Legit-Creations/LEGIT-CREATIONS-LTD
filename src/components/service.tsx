@@ -227,10 +227,12 @@ export default function Services() {
             </div>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-[var(--font-alata)] text-[length:var(--type-display)] font-normal leading-[1.04] tracking-[-0.055em] text-[#231510]"
+              className="max-w-[560px] font-[var(--font-alata)] text-[length:var(--type-display)] font-bold leading-[1.04] tracking-[-0.06em] text-[#231510]"
             >
-              Built for the{" "}
-              <span className="text-[#C82822]">work that moves you forward.</span>
+              Built for the work that{" "}
+              <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic text-[#C82822]">
+                moves you forward.
+              </span>
             </h2>
           </div>
 
