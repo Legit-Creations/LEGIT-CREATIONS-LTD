@@ -16,12 +16,18 @@ export default function ServicesPage() {
             className="absolute -bottom-36 right-24 h-64 w-64 rounded-full border border-[#B98255]/15"
           />
           <div className="relative max-w-4xl">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A76536] sm:text-xs">
-              <span className="h-px w-7 bg-[#B98255]" />
+            <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
+              <span aria-hidden="true" className="h-px w-7 bg-current" />
               What we do at Legit Creations
             </p>
-            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.98] tracking-[-0.045em] text-[#290F05]">
-              Thoughtful technology. Meaningful outcomes.
+            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.4rem)] font-normal leading-[1.04] tracking-[-0.055em] text-[#17100D]">
+              Thoughtful technology.
+              <span className="block">
+                <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic">
+                  Meaningful
+                </span>{" "}
+                <span className="font-brand text-[#D98A41]">outcomes.</span>
+              </span>
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-[#634B3F] sm:text-lg sm:leading-8">
               We turn business requirements into useful digital products,
