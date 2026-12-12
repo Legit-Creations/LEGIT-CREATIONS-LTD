@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import { BRAND, SITE_URL, toSiteUrl } from "@/config/branding";
+import { BRAND, SITE_OG_IMAGE, SITE_URL, toSiteUrl } from "@/config/branding";
 import {
   SERVICES,
   SERVICE_CONTACT,
@@ -30,20 +30,34 @@ export async function generateMetadata({
   const canonicalUrl = toSiteUrl(`/services/${service.slug}`);
 
   return {
-    title: { absolute: `${service.seo.title} | ${BRAND.name}` },
+    title: { absolute: `${service.seo.title} | ${BRAND.legalName}` },
     description: service.seo.description,
+    keywords: service.seo.keywords,
     alternates: { canonical: canonicalUrl },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website",
-      title: `${service.seo.title} | ${BRAND.name}`,
+      title: `${service.seo.title} | ${BRAND.legalName}`,
       description: service.seo.description,
       url: canonicalUrl,
-      siteName: BRAND.name,
+      siteName: BRAND.legalName,
+      images: [{ url: SITE_OG_IMAGE, alt: `${service.title} — ${BRAND.legalName}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: service.seo.title,
+      title: `${service.seo.title} | ${BRAND.legalName}`,
       description: service.seo.description,
+      images: [SITE_OG_IMAGE],
     },
   };
 }
