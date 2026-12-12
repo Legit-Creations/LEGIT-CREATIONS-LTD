@@ -20,7 +20,7 @@ export default function ServicesPage() {
               <span className="h-px w-7 bg-[#B98255]" />
               What we do at Legit Creations
             </p>
-            <h1 className="max-w-4xl font-[var(--font-alata)] text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.98] tracking-[-0.045em] text-[#290F05]">
+            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.4rem)] leading-[0.98] tracking-[-0.045em] text-[#290F05]">
               Thoughtful technology. Meaningful outcomes.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-[#634B3F] sm:text-lg sm:leading-8">
@@ -49,7 +49,7 @@ export default function ServicesPage() {
               </p>
               <h2
                 id="services-list-heading"
-                className="font-[var(--font-alata)] text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl"
+                className="font-brand text-3xl leading-tight tracking-[-0.035em] sm:text-4xl lg:text-5xl"
               >
                 Explore our services.
               </h2>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-                <h3 className="mt-10 font-[var(--font-alata)] text-2xl leading-tight tracking-[-0.025em] text-[#290F05] sm:text-[1.75rem]">
+                <h3 className="mt-10 font-brand text-2xl leading-tight tracking-[-0.025em] text-[#290F05] sm:text-[1.75rem]">
                   {service.title}
                 </h3>
                 <p className="mt-4 text-sm font-medium leading-6 text-[#8A6048]">
@@ -107,7 +107,7 @@ export default function ServicesPage() {
               <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">
                 Start a conversation
               </p>
-              <h2 className="font-[var(--font-alata)] text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">
+              <h2 className="font-brand text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">
                 Have a challenge in mind?
               </h2>
               <p className="mt-3 text-sm leading-7 text-[#765D50]">
