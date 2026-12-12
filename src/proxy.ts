@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 const APEX_HOST = "legitcreations.com.ng";
 const PRIMARY_HOST = "www.legitcreations.com.ng";
