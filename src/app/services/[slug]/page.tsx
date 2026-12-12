@@ -55,6 +55,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   const pageUrl = toSiteUrl(`/services/${service.slug}`);
+  const titleWords = service.title.split(" ");
+  const finalTitleWord = titleWords.pop() ?? service.title;
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -91,12 +93,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <header className="relative overflow-hidden rounded-[1.5rem] bg-[#EAE3DB] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#B98255]/20 sm:h-96 sm:w-96" />
           <div className="relative max-w-4xl">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A76536]">
-              <span className="h-px w-7 bg-[#B98255]" />
+            <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
+              <span aria-hidden="true" className="h-px w-7 bg-current" />
               {service.number} / {service.eyebrow}
             </p>
-            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.96] tracking-[-0.055em] text-[#290F05]">
-              {service.title}
+            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.5rem)] font-normal leading-[1.04] tracking-[-0.055em] text-[#17100D]">
+              {titleWords.join(" ")}{" "}
+              <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic text-[#D98A41]">
+                {finalTitleWord}
+              </span>
             </h1>
             <p className="mt-7 max-w-3xl font-brand text-xl leading-snug text-[#8A6048] sm:text-2xl lg:text-3xl">
               {service.outcomeHeadline}
