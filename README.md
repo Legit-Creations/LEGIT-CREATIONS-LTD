@@ -165,7 +165,7 @@ The contact route uses the configured company email address as its recipient. Ke
 - **RC number:** 9721319
 - **SMEDAN SUID:** SUID-1525-5384-6931-3100
 - **Website:** https://www.legitcreations.com.ng
-- **Email:** legitcre@www.legitcreations.com.ng
+- **Email:** legitcre@legitcreations.com.ng
 - **Telegram:** https://t.me/legitcreationsltd
 - **X:** https://x.com/legitcreations_
 - **YouTube:** https://youtube.com/@legitcreationsltd
@@ -193,7 +193,9 @@ A successful deployment build is useful evidence that the application compiles, 
 
 The website is deployed through Vercel and connected to the GitHub repository.
 
-Production domain: https://legitcreations.com.ng
+Primary production domain: https://www.legitcreations.com.ng
+
+The apex domain `legitcreations.com.ng` permanently redirects to the `www` hostname.
 
 Use a preview branch to review changes before merging them into the production branch. Confirm the preview deployment and run the project's checks before promoting changes to production.
 
