@@ -32,6 +32,7 @@ export interface ServiceOffering {
   seo: {
     title: string;
     description: string;
+    keywords: string[];
   };
 }
 
@@ -128,9 +129,16 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Digital Product Engineering",
+      title: "Digital Product Engineering in Nigeria",
       description:
-        "Plan, design and develop business websites and web applications. Practical product thinking, responsive experiences and maintainable engineering.",
+        "Legit Creations designs and develops business websites, web applications and tailored digital products for organisations in Nigeria and West Africa.",
+      keywords: [
+        "digital product engineering Nigeria",
+        "web application development Nigeria",
+        "business website development",
+        "custom software development",
+        "web development West Africa",
+      ],
     },
   },
   {
@@ -214,9 +222,17 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Commerce Solutions",
+      title: "E-commerce & Commerce Solutions in Nigeria",
       description:
-        "Build or improve your online storefront. Responsive commerce experiences, clearer product discovery and carefully scoped checkout integrations.",
+        "Build or improve your online store with responsive storefronts, organised product catalogues and practical checkout integrations from Legit Creations.",
+      keywords: [
+        "ecommerce website development Nigeria",
+        "online store development",
+        "ecommerce solutions Nigeria",
+        "ecommerce platform development",
+        "online storefront design",
+        "digital commerce West Africa",
+      ],
     },
   },
   {
@@ -300,9 +316,17 @@ export const SERVICES: ServiceOffering[] = [
       },
     ],
     seo: {
-      title: "Intelligent Systems & Automation",
+      title: "Business Automation & AI Integration",
       description:
-        "Connect business tools, streamline repeatable workflows and introduce carefully scoped AI integrations.",
+        "Connect business software, automate repetitive workflows and integrate practical AI features with Legit Creations' intelligent systems services.",
+      keywords: [
+        "business process automation Nigeria",
+        "workflow automation services",
+        "AI integration for business",
+        "business systems integration",
+        "workflow automation Nigeria",
+        "intelligent business systems",
+      ],
     },
   },
 ];

@@ -9,11 +9,6 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-const styles = `
-.services{
-    --project-heading: var(--font-alata), sans-serif;
-}
-`
 const services = [
   {
     number: "01",
@@ -72,25 +67,6 @@ const services = [
 ] as const;
 
 type Service = (typeof services)[number];
-
-function TeamMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 32 32"
-      fill="none"
-      className="h-10 w-10 shrink-0"
-    >
-      <path fill="#B2B2B2" d="M8 23H6a5 5 0 0 0-5 5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2a5 5 0 0 0-5-5Zm18 0h-2a5 5 0 0 0-5 5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2a5 5 0 0 0-5-5Z" />
-      <circle cx="7" cy="21.5" r="3.5" fill="#290F05" />
-      <circle cx="25" cy="21.5" r="3.5" fill="#290F05" />
-      <path fill="#290F05" d="M17 21h-2a5 5 0 0 0-5 5v5h12v-5a5 5 0 0 0-5-5Z" />
-      <rect x="7" y="1" width="18" height="12" rx="2" fill="#B2B2B2" />
-      <circle cx="16" cy="19" r="4" fill="#B2B2B2" />
-      <path stroke="#290F05" strokeLinecap="round" strokeWidth="2" d="M12 7h.5M16 7h.5M20 7h.5" />
-    </svg>
-  );
-}
 
 function ArrowUpRight() {
   return (
@@ -207,7 +183,6 @@ export default function Services() {
       aria-labelledby="services-heading"
       className="services relative overflow-hidden bg-[#F8F5EF] px-5 py-20 text-[#290F05] sm:px-8 sm:py-20 lg:px-12 lg:py-28 border-0 border-b border-[#D8CEC3]"
     >
-      <style>{styles}</style>
       {/* Subtle architectural background grid */}
       <div
         aria-hidden="true"
@@ -221,22 +196,20 @@ export default function Services() {
           className="grid gap-8 pb-12 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-14 md:pb-16"
         >
           <div>
-            <div className="mb-6 flex items-center gap-4">
-              <TeamMark />
-              <p className="m-0 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A76536] sm:text-[11px]">
-                <span className="text-[#C89B7B]">{"//"}</span>
-                <span>Services</span>
-                <span className="text-[9px] text-[#D6342E]">✦</span>
-                <span className="h-px w-8 bg-[#D8C5B6]" />
-              </p>
-            </div>
+            <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
+              <span aria-hidden="true" className="h-px w-7 bg-current" />
+              Services
+            </p>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-[var(--font-heading)] text-[length:var(--type-display)] font-bold leading-[1.04] tracking-[-0.06em] text-[#231510]"
+              className="max-w-[620px] font-brand text-[length:var(--type-display)] font-normal leading-[1.04] tracking-[-0.06em] text-[#17100D]"
             >
-              Built for the work that{" "}
-              <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic text-[#C82822]">
-                moves you forward.
+              Built for the work
+              <span className="block">
+                <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic">
+                  that moves you
+                </span>{" "}
+                <span className="font-brand text-[#D98A41]">forward.</span>
               </span>
             </h2>
           </div>
@@ -304,7 +277,7 @@ export default function Services() {
                   </div>
 
                   {/* High-contrast Editorial Serif Title */}
-                  <h3 className="max-w-[540px] font-[var(--font-heading)] text-[clamp(2.1rem,4.1vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#221612]">
+                  <h3 className="max-w-[540px] font-brand text-[clamp(2.1rem,4.1vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.03em] text-[#221612]">
                     {service.title}
                   </h3>
 
@@ -447,7 +420,7 @@ export default function Services() {
             </span>
           </p>
 
-          <h3 className="max-w-[520px] font-[var(--font-heading)] text-[length:var(--type-section)] font-normal leading-[1.08] tracking-[-0.045em] text-[#231510]">
+          <h3 className="max-w-[520px] font-brand text-[length:var(--type-section)] font-normal leading-[1.08] tracking-[-0.045em] text-[#231510]">
             Have something in mind? Let’s make it work.
           </h3>
 
@@ -459,7 +432,7 @@ export default function Services() {
               href="/contact"
               className="group inline-flex w-fit items-center gap-2 border-b border-[#290F05] pb-1 text-[#290F05] transition-colors duration-300 hover:border-[#C82822] hover:text-[#C82822] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
             >
-              <span className="font-[var(--font-alata)] text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.8rem]">
+              <span className="font-brand text-[1.65rem] font-semibold leading-tight tracking-[-0.025em] sm:text-[1.8rem]">
                 Get a quote
               </span>
               <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none">
@@ -500,7 +473,7 @@ export default function Services() {
                   <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">
                     {expandedImage.eyebrow}
                   </p>
-                  <p className="mt-1 truncate font-[var(--font-heading)] text-base font-bold text-[#290F05] sm:text-lg">
+                  <p className="mt-1 truncate font-brand text-base font-bold text-[#290F05] sm:text-lg">
                     {expandedImage.title}
                   </p>
                 </div>

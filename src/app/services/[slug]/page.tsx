@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import { BRAND, SITE_URL, toSiteUrl } from "@/config/branding";
+import { BRAND, SITE_OG_IMAGE, SITE_URL, toSiteUrl } from "@/config/branding";
 import {
   SERVICES,
   SERVICE_CONTACT,
@@ -30,20 +30,34 @@ export async function generateMetadata({
   const canonicalUrl = toSiteUrl(`/services/${service.slug}`);
 
   return {
-    title: { absolute: `${service.seo.title} | ${BRAND.name}` },
+    title: { absolute: `${service.seo.title} | ${BRAND.legalName}` },
     description: service.seo.description,
+    keywords: service.seo.keywords,
     alternates: { canonical: canonicalUrl },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       type: "website",
-      title: `${service.seo.title} | ${BRAND.name}`,
+      title: `${service.seo.title} | ${BRAND.legalName}`,
       description: service.seo.description,
       url: canonicalUrl,
-      siteName: BRAND.name,
+      siteName: BRAND.legalName,
+      images: [{ url: SITE_OG_IMAGE, alt: `${service.title} — ${BRAND.legalName}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: service.seo.title,
+      title: `${service.seo.title} | ${BRAND.legalName}`,
       description: service.seo.description,
+      images: [SITE_OG_IMAGE],
     },
   };
 }
@@ -55,6 +69,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   const pageUrl = toSiteUrl(`/services/${service.slug}`);
+  const titleWords = service.title.split(" ");
+  const finalTitleWord = titleWords.pop() ?? service.title;
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -91,14 +107,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <header className="relative overflow-hidden rounded-[1.5rem] bg-[#EAE3DB] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#B98255]/20 sm:h-96 sm:w-96" />
           <div className="relative max-w-4xl">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A76536]">
-              <span className="h-px w-7 bg-[#B98255]" />
+            <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
+              <span aria-hidden="true" className="h-px w-7 bg-current" />
               {service.number} / {service.eyebrow}
             </p>
-            <h1 className="max-w-4xl font-[var(--font-alata)] text-[clamp(2.8rem,7vw,6.5rem)] leading-[0.96] tracking-[-0.055em] text-[#290F05]">
-              {service.title}
+            <h1 className="max-w-4xl font-brand text-[clamp(2.8rem,7vw,6.5rem)] font-normal leading-[1.04] tracking-[-0.055em] text-[#17100D]">
+              {titleWords.join(" ")}{" "}
+              <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic text-[#D98A41]">
+                {finalTitleWord}
+              </span>
             </h1>
-            <p className="mt-7 max-w-3xl font-[var(--font-alata)] text-xl leading-snug text-[#8A6048] sm:text-2xl lg:text-3xl">
+            <p className="mt-7 max-w-3xl font-brand text-xl leading-snug text-[#8A6048] sm:text-2xl lg:text-3xl">
               {service.outcomeHeadline}
             </p>
             <p className="mt-5 max-w-2xl text-[length:var(--type-body)] leading-[1.75] text-[#634B3F]">
@@ -126,7 +145,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className="grid gap-8 md:grid-cols-[0.75fr_1.25fr] md:gap-16">
             <div>
               <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">01 / The challenge</p>
-              <h2 id="challenge-heading" className="max-w-sm font-[var(--font-alata)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+              <h2 id="challenge-heading" className="max-w-sm font-brand text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
                 Where progress gets held back.
               </h2>
             </div>
@@ -146,7 +165,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <section aria-labelledby="deliverables-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
           <div className="max-w-2xl">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">02 / What we deliver</p>
-            <h2 id="deliverables-heading" className="font-[var(--font-alata)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+            <h2 id="deliverables-heading" className="font-brand text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
               Practical work, shaped around the outcome.
             </h2>
           </div>
@@ -154,7 +173,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {service.deliverables.map((item, index) => (
               <article key={item.title} className="rounded-xl border border-[#E0D6CC] bg-[#F7F4F0] p-6 sm:p-7">
                 <p className="text-[10px] font-semibold tabular-nums tracking-[0.15em] text-[#A76536]">0{index + 1}</p>
-                <h3 className="mt-5 font-[var(--font-alata)] text-xl leading-snug text-[#290F05]">{item.title}</h3>
+                <h3 className="mt-5 font-brand text-xl leading-snug text-[#290F05]">{item.title}</h3>
                 <p className="mt-3 text-[length:var(--type-body)] leading-[1.75] text-[#765D50]">{item.description}</p>
               </article>
             ))}
@@ -163,14 +182,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
         <section aria-labelledby="process-heading" className="border-b border-[#D8CBBF] py-16 sm:py-20">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">03 / Our approach</p>
-          <h2 id="process-heading" className="max-w-xl font-[var(--font-alata)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+          <h2 id="process-heading" className="max-w-xl font-brand text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
             A clear path from first conversation to handover.
           </h2>
           <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.processSteps.map((step, index) => (
               <li key={step.title} className="rounded-xl border border-[#E0D6CC] bg-[#EAE3DB] p-5 sm:p-6">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A76536]">Step 0{index + 1}</p>
-                <h3 className="mt-5 font-[var(--font-alata)] text-lg leading-snug text-[#290F05]">{step.title}</h3>
+                <h3 className="mt-5 font-brand text-lg leading-snug text-[#290F05]">{step.title}</h3>
                 <p className="mt-3 text-[length:var(--type-body)] leading-[1.65] text-[#765D50]">{step.description}</p>
               </li>
             ))}
@@ -194,7 +213,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <section aria-labelledby="faq-heading" className="py-16 sm:py-20">
           <div className="max-w-2xl">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">04 / Helpful details</p>
-            <h2 id="faq-heading" className="font-[var(--font-alata)] text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
+            <h2 id="faq-heading" className="font-brand text-3xl leading-tight tracking-[-0.04em] sm:text-4xl">
               Common questions.
             </h2>
           </div>
@@ -223,7 +242,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
             <h2
               id="service-cta-heading"
-              className="max-w-4xl font-[var(--font-alata)] text-[clamp(2.65rem,7.2vw,5.6rem)] leading-[0.99] tracking-[-0.06em] text-[#290F05]"
+              className="max-w-4xl font-brand text-[clamp(2.65rem,7.2vw,5.6rem)] leading-[0.99] tracking-[-0.06em] text-[#290F05]"
             >
               Have something in mind? Let’s make it work.
             </h2>
