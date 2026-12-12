@@ -21,14 +21,14 @@ test("rejects non-HTTP protocols and uses the configured fallback", () => {
 });
 
 test("uses the canonical origin for absolute asset URLs", () => {
-  assert.equal(toSiteUrl("/logo.jpeg"), "https://legitcreations.com.ng/logo.jpeg");
-  assert.equal(toSiteUrl("assets/brand.svg"), "https://legitcreations.com.ng/assets/brand.svg");
+  assert.equal(toSiteUrl("/logo.jpeg"), "https://www.legitcreations.com.ng/logo.jpeg");
+  assert.equal(toSiteUrl("assets/brand.svg"), "https://www.legitcreations.com.ng/assets/brand.svg");
 });
 
 test("generates schema identifiers and assets from the normalized origin", () => {
   const [organization] = generateOrganizationSchema()["@graph"];
 
-  assert.equal(organization["@id"], "https://legitcreations.com.ng/#organization");
-  assert.equal(organization.logo, "https://legitcreations.com.ng/logo.jpeg");
-  assert.equal(organization.svg, "https://legitcreations.com.ng/logo.svg");
+  assert.equal(organization["@id"], "https://www.legitcreations.com.ng/#organization");
+  assert.equal(organization.logo, "https://www.legitcreations.com.ng/logo.jpeg");
+  assert.equal(organization.svg, "https://www.legitcreations.com.ng/logo.svg");
 });

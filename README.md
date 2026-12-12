@@ -2,9 +2,9 @@
 
 Official website for **LEGIT CREATIONS LTD**, a West African technology company focused on digital product engineering, commerce solutions, and intelligent systems.
 
-**Website:** https://legitcreations.com.ng  
+**Website:** https://www.legitcreations.com.ng  
 **Tagline:** Performance is the Product  
-**Primary conversion path:** https://legitcreations.com.ng/contact
+**Primary conversion path:** https://www.legitcreations.com.ng/contact
 
 ---
 
@@ -146,7 +146,7 @@ pnpm build
 Create a local `.env.local` file in the project root. Do not commit secrets.
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://legitcreations.com.ng
+NEXT_PUBLIC_SITE_URL=https://www.legitcreations.com.ng
 RESEND_API_KEY=your_resend_api_key
 ```
 
@@ -164,8 +164,8 @@ The contact route uses the configured company email address as its recipient. Ke
 - **Tagline:** Performance is the Product
 - **RC number:** 9721319
 - **SMEDAN SUID:** SUID-1525-5384-6931-3100
-- **Website:** https://legitcreations.com.ng
-- **Email:** legitcre@legitcreations.com.ng
+- **Website:** https://www.legitcreations.com.ng
+- **Email:** legitcre@www.legitcreations.com.ng
 - **Telegram:** https://t.me/legitcreationsltd
 - **X:** https://x.com/legitcreations_
 - **YouTube:** https://youtube.com/@legitcreationsltd

@@ -42,7 +42,7 @@ export interface OrganizationSchema {
   "@graph": Array<Record<string, unknown>>;
 }
 
-const DEFAULT_SITE_URL = "https://legitcreations.com.ng";
+const DEFAULT_SITE_URL = "https://www.legitcreations.com.ng";
 
 export function normalizeSiteUrl(
   value: string,
@@ -63,7 +63,7 @@ export function normalizeSiteUrl(
 }
 
 export const BRAND: BrandConfig = {
-  name: "Legit Creations Ltd",
+  name: "LEGIT CREATIONS",
   legalName: "LEGIT CREATIONS LTD",
   tagline: "Performance is the Product",
   domain: process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL,
