@@ -68,25 +68,6 @@ const services = [
 
 type Service = (typeof services)[number];
 
-function TeamMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 32 32"
-      fill="none"
-      className="h-10 w-10 shrink-0"
-    >
-      <path fill="#B2B2B2" d="M8 23H6a5 5 0 0 0-5 5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2a5 5 0 0 0-5-5Zm18 0h-2a5 5 0 0 0-5 5v2a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-2a5 5 0 0 0-5-5Z" />
-      <circle cx="7" cy="21.5" r="3.5" fill="#290F05" />
-      <circle cx="25" cy="21.5" r="3.5" fill="#290F05" />
-      <path fill="#290F05" d="M17 21h-2a5 5 0 0 0-5 5v5h12v-5a5 5 0 0 0-5-5Z" />
-      <rect x="7" y="1" width="18" height="12" rx="2" fill="#B2B2B2" />
-      <circle cx="16" cy="19" r="4" fill="#B2B2B2" />
-      <path stroke="#290F05" strokeLinecap="round" strokeWidth="2" d="M12 7h.5M16 7h.5M20 7h.5" />
-    </svg>
-  );
-}
-
 function ArrowUpRight() {
   return (
     <svg
@@ -215,22 +196,20 @@ export default function Services() {
           className="grid gap-8 pb-12 md:grid-cols-[0.9fr_1.1fr] md:items-end md:gap-14 md:pb-16"
         >
           <div>
-            <div className="mb-6 flex items-center gap-4">
-              <TeamMark />
-              <p className="m-0 flex items-center gap-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A76536] sm:text-[11px]">
-                <span className="text-[#C89B7B]">{"//"}</span>
-                <span>Services</span>
-                <span className="text-[9px] text-[#D6342E]">✦</span>
-                <span className="h-px w-8 bg-[#D8C5B6]" />
-              </p>
-            </div>
+            <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
+              <span aria-hidden="true" className="h-px w-7 bg-current" />
+              Services
+            </p>
             <h2
               id="services-heading"
-              className="max-w-[560px] font-brand text-[length:var(--type-display)] font-bold leading-[1.04] tracking-[-0.06em] text-[#231510]"
+              className="max-w-[620px] font-brand text-[length:var(--type-display)] font-normal leading-[1.04] tracking-[-0.06em] text-[#17100D]"
             >
-              Built for the work that{" "}
-              <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic text-[#C82822]">
-                moves you forward.
+              Built for the work
+              <span className="block">
+                <span className="font-[Georgia,Times_New_Roman,serif] font-medium italic">
+                  that moves you
+                </span>{" "}
+                <span className="font-brand text-[#D98A41]">forward.</span>
               </span>
             </h2>
           </div>
