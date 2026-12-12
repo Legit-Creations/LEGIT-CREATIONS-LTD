@@ -144,7 +144,7 @@ export async function POST(request: Request) {
             <p><strong>Message</strong></p>
             <p style="white-space:pre-wrap">${safeMessage}</p>
           </div>
-          <p style="font-size:11px;color:#887b72;padding:0 24px">Submitted through legitcreations.com.ng</p>
+          <p style="font-size:11px;color:#887b72;padding:0 24px">Submitted through www.legitcreations.com.ng</p>
         </div>
       `,
     });
