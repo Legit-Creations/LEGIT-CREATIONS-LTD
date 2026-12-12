@@ -6,22 +6,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: new URL("/", SITE_URL).toString(),
-      changeFrequency: "weekly",
+      changeFrequency: "daily",
       priority: 1,
     },
     {
       url: new URL("/services", SITE_URL).toString(),
-      changeFrequency: "monthly",
+      changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: new URL("/contact", SITE_URL).toString(),
-      changeFrequency: "monthly",
+      changeFrequency: "daily",
       priority: 0.6,
     },
     ...SERVICES.map(({ slug }) => ({
       url: new URL(`/services/${slug}`, SITE_URL).toString(),
-      changeFrequency: "monthly" as const,
+      changeFrequency: "daily" as const,
       priority: 0.7,
     })),
   ];
