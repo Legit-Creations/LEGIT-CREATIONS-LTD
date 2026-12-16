@@ -1,47 +1,26 @@
 'use client';
 
-import React, { useState, FormEvent } from 'react';
+import type { FormEvent } from 'react';
 
-export default function Footer() {
-  const [consultationStatus, setConsultationStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
-  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
-
-  const handleConsultationSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setConsultationStatus('submitting');
-    const formData = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(formData.entries());
-
-    try {
-      await fetch('/api/consultation', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      setConsultationStatus('submitted');
-      e.currentTarget.reset();
-    } catch {
-      setConsultationStatus('idle');
-    }
+export default function FooterPage() {
+  const handleConsultationSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    window.location.assign('/contact');
   };
 
-  const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setNewsletterStatus('submitting');
-    const formData = new FormData(e.currentTarget);
-    const payload = Object.fromEntries(formData.entries());
+  const handleNewsletterSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get('email') ?? '').trim();
+    if (!email) return;
 
-    try {
-      await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      setNewsletterStatus('submitted');
-      e.currentTarget.reset();
-    } catch {
-      setNewsletterStatus('idle');
-    }
+    const subject = encodeURIComponent('LGC product and tech updates');
+    const body = encodeURIComponent(
+      'Please add this email address to the Legit Creations product and technology updates list:\\n\\n' + email,
+    );
+
+    window.location.href =
+      'mailto:operations@legitcreations.com.ng?subject=' + subject + '&body=' + body;
   };
 
   return (
@@ -752,46 +731,77 @@ export default function Footer() {
             </p>
             <form onSubmit={handleConsultationSubmit}>
               <div className="field">
-                <label htmlFor="client-name">Your Name</label>
+                <label htmlFor="full-name">Full Name</label>
                 <input
-                  id="client-name"
+                  id="full-name"
                   name="name"
                   type="text"
-                  placeholder="Adaobi Okafor"
+                  autoComplete="name"
+                  maxLength={100}
+                  placeholder="Your name"
                   required
                 />
               </div>
               <div className="field">
-                <label htmlFor="client-email">Work Email</label>
+                <label htmlFor="email">Email</label>
                 <input
-                  id="client-email"
+                  id="email"
                   name="email"
                   type="email"
-                  placeholder="adaobi@company.com"
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="client@example.com"
                   required
                 />
               </div>
               <div className="field">
-                <label htmlFor="project-details">Project Scope &amp; Goals</label>
+                <label htmlFor="organization">Your Company (Optional)</label>
+                <input
+                  id="organization"
+                  name="organization"
+                  type="text"
+                  autoComplete="organization"
+                  maxLength={120}
+                  placeholder="Company or organization"
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="inquiry">Reason for contacting</label>
+                <select id="inquiry" name="inquiry" required defaultValue="">
+                  <option value="" disabled>Select an option</option>
+                  <option value="general-inquiry">General Inquiry</option>
+                  <option value="digital-product-engineering">Digital Product Engineering</option>
+                  <option value="commerce-solutions">Commerce Solutions</option>
+                  <option value="intelligent-systems-automation">Intelligent Systems &amp; Automation</option>
+                  <option value="business-partnership">Business / Partnership</option>
+                  <option value="investment-growth">Investment / Growth</option>
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="message">Message</label>
                 <textarea
-                  id="project-details"
-                  name="details"
-                  placeholder="Briefly describe your product, system, or timeline..."
+                  id="message"
+                  name="message"
+                  minLength={10}
+                  maxLength={2000}
+                  rows={3}
+                  placeholder="Tell us about your software, commerce, or system goals..."
                   required
                 />
               </div>
-              <button
-                className="submit-btn"
-                type="submit"
-                disabled={consultationStatus === 'submitting'}
-              >
-                {consultationStatus === 'submitting' ? 'Sending...' : 'Request Consultation'}
+              <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Leave this field empty</label>
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <button className="submit-btn" type="submit">
+                Continue to Contact
               </button>
-              {consultationStatus === 'submitted' && (
-                <p className="form-status" role="status">
-                  Thank you — we’ve received your project details and will reach out shortly.
-                </p>
-              )}
             </form>
           </div>
         </div>
@@ -871,15 +881,11 @@ export default function Footer() {
                   placeholder="email"
                   required
                 />
-                <button type="submit" disabled={newsletterStatus === 'submitting'}>
-                  {newsletterStatus === 'submitting' ? '...' : 'Subscribe'}
-                </button>
+                <button type="submit">Subscribe</button>
               </form>
-              {newsletterStatus === 'submitted' && (
-                <p className="newsletter-status" role="status">
-                  Subscribed! Check your inbox for updates.
-                </p>
-              )}
+              <p className="newsletter-note">
+                Opens an email to request product and technology updates.
+              </p>
 
               <div className="footer-contact-lines">
                 <a className="footer-phone" href="tel:+2348152337246">
