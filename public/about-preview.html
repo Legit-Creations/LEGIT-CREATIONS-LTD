@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfbf7">
+  <meta name="description" content="Get to know Legit Creations Ltd., a Nigerian technology company focused on digital product engineering, commerce solutions and intelligent systems.">
+  <title>About Legit Creations Ltd. — Built with intent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ivory:#fdfbf7;--paper:#f4efe7;--ink:#171514;--muted:#77716b;--brown:#2a1006;--brown2:#471f0e;--bronze:#d98a41;--line:rgba(42,16,6,.16);--serif:"Alata",sans-serif;--sans:"Inter",sans-serif;--header:88px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    ::selection{background:rgba(217,138,65,.3);color:var(--ink)}
+    .preview-flag{position:fixed;z-index:1000;right:18px;bottom:18px;padding:10px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#24130d;color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 28px #0002}
+    .preview-flag span{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:#e9a35c;vertical-align:1px}
+    .site-header{position:sticky;top:0;z-index:100;background:rgba(253,251,247,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(42,16,6,.14)}
+    .header-main{height:64px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between}
+    .wordmark{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;color:var(--brown)}
+    .wordmark small{display:block;margin-top:3px;font-size:8px;letter-spacing:.25em;font-weight:500;color:#89796c}
+    .header-actions{display:flex;align-items:center;gap:26px}
+    .header-actions nav{display:flex;gap:24px}
+    .header-actions nav a{font-size:11px;color:#4c4540;transition:color .2s}
+    .header-actions nav a:hover{color:var(--bronze)}
+    .quote-link,.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 18px;background:var(--brown);color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;transition:transform .25s,background .25s}
+    .quote-link:hover,.button:hover{background:#603019;transform:translateY(-2px)}
+    .menu-toggle{display:none;border:0;background:none;color:var(--brown);font-size:22px}
+    .eyebrow{display:flex;align-items:center;gap:10px;font-size:9px;line-height:1.4;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8d6a4c}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--bronze)}
+    .display{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:.99}
+    .hero{position:relative;min-height:690px;padding:100px clamp(22px,8vw,120px) 78px;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.95fr);align-items:center;gap:4vw;overflow:hidden;background:radial-gradient(ellipse at 80% 43%,rgba(217,138,65,.11),transparent 37%),var(--ivory)}
+    .hero:after{content:"LGC / 01";position:absolute;left:clamp(22px,8vw,120px);bottom:30px;color:#b0a69b;font-size:9px;letter-spacing:.2em}
+    .hero-copy{position:relative;z-index:2;max-width:670px}
+    .hero h1{margin:26px 0 25px;font-size:clamp(58px,7.4vw,108px);max-width:760px}
+    .hero h1 em{font-style:normal;color:var(--bronze)}
+    .hero-intro{max-width:470px;margin:0;color:#625b54;font-size:14px;line-height:1.9}
+    .hero-links{display:flex;align-items:center;gap:26px;margin-top:34px}
+    .text-link{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700}
+    .text-link b{font-size:17px;color:var(--bronze);transition:transform .2s}
+    .text-link:hover b{transform:translateX(4px)}
+    .hero-art{position:relative;min-height:490px;display:grid;place-items:center;isolation:isolate}
+    .art-halo{position:absolute;width:min(42vw,480px);aspect-ratio:1;border:1px solid rgba(130,87,49,.2);border-radius:50%;box-shadow:0 0 0 42px rgba(217,138,65,.035),0 0 0 84px rgba(217,138,65,.025)}
+    .art-halo:before,.art-halo:after{content:"";position:absolute;inset:12%;border:1px solid rgba(130,87,49,.18);border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg)}
+    .art-halo:after{inset:23%;transform:rotateX(68deg) rotateZ(32deg)}
+    .orb-core{position:relative;width:220px;height:270px;transform:rotate(-28deg);filter:drop-shadow(28px 35px 24px rgba(57,29,13,.18))}
+    .orb-core:before{content:"";position:absolute;inset:0;border-radius:48% 52% 42% 58% / 42% 42% 58% 58%;background:linear-gradient(135deg,#f8e7d0 0%,#d9a16b 24%,#713c20 53%,#25130e 78%,#c88b50 100%);box-shadow:inset 16px 12px 25px #fff8,inset -20px -18px 35px #170b0b80}
+    .orb-core:after{content:"";position:absolute;left:15%;top:14%;width:70%;height:72%;border:1px solid rgba(255,255,255,.45);border-radius:50%;transform:rotate(35deg);box-shadow:0 0 30px #f6d6b45c}
+    .orbit{position:absolute;width:390px;height:145px;border:1px solid rgba(123,77,39,.48);border-radius:50%;transform:rotate(-32deg)}
+    .orbit.two{width:460px;height:190px;transform:rotate(42deg);border-color:rgba(217,138,65,.35)}
+    .orbit-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bronze);box-shadow:0 0 0 7px rgba(217,138,65,.12);top:19%;right:20%}
+    .art-label{position:absolute;right:2%;bottom:10%;font-size:9px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:#9a8b7d}
+    .art-label strong{display:block;color:var(--brown);font-size:11px}
+    .identity{padding:125px clamp(22px,10vw,150px);display:grid;grid-template-columns:.85fr 1.15fr;gap:10vw;background:#f4efe7}
+    .identity h2{margin:24px 0 0;font-size:clamp(42px,5vw,68px);max-width:500px}
+    .identity-copy{padding-top:32px}
+    .identity-copy p{max-width:650px;color:#625b54;font-size:14px;line-height:2}
+    .identity-copy p.lead{font-size:18px;line-height:1.75;color:#2c2520}
+    .identity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+    .identity-stats strong{display:block;font-size:11px;color:var(--brown);line-height:1.5}
+    .identity-stats span{display:block;margin-top:6px;font-size:9px;line-height:1.6;color:#8b8178}
+    .manifesto{position:relative;padding:130px clamp(22px,10vw,150px) 120px;overflow:hidden;background:var(--ink);color:var(--ivory)}
+    .manifesto:before{content:"";position:absolute;width:620px;height:620px;right:-100px;top:-260px;border:1px solid #d98a4133;border-radius:50%;box-shadow:0 0 0 55px #d98a4108,0 0 0 110px #d98a4106}
+    .manifesto-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+    .manifesto .eyebrow{color:#c49a73}
+    .manifesto-mark{font-size:9px;letter-spacing:.2em;color:#867c72}
+    .manifesto h2{position:relative;z-index:1;margin:75px 0 80px;max-width:1000px;font-size:clamp(58px,9.3vw,132px)}
+    .manifesto h2 span{color:var(--bronze)}
+    .principles{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #ffffff2a;padding-top:25px}
+    .principle small{font-size:9px;letter-spacing:.18em;color:#c58c57}
+    .principle h3{margin:20px 0 10px;font-family:var(--serif);font-size:24px;font-weight:400}
+    .principle p{max-width:290px;margin:0;color:#a9a19a;font-size:11px;line-height:1.9}
+    .capabilities{padding:130px clamp(22px,8vw,120px) 140px;background:var(--ivory)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:55px}
+    .section-head h2{max-width:650px;margin:20px 0 0;font-size:clamp(44px,6vw,78px)}
+    .section-head>p{max-width:270px;margin:0 0 6px;color:#766d64;font-size:12px;line-height:1.8}
+    .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .cap-card{position:relative;min-height:480px;padding:28px 26px 30px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#eee6dc;border:1px solid #e5dbce;transition:transform .35s,box-shadow .35s}
+    .cap-card:nth-child(2){background:#e8e2da}
+    .cap-card:nth-child(3){background:#e6ddd2}
+    .cap-card:hover{transform:translateY(-7px);box-shadow:0 24px 45px #2a100614}
+    .cap-number{font-size:9px;letter-spacing:.2em;color:#8b7969}
+    .cap-visual{position:relative;height:190px;display:grid;place-items:center}
+    .cap-visual .shape{position:relative;width:130px;height:130px;border-radius:32px;background:linear-gradient(145deg,#f7e5d0,#bd8150 50%,#3d2116);transform:rotate(-18deg);box-shadow:18px 25px 35px #43251030,inset 8px 8px 18px #fff9}
+    .cap-card:nth-child(2) .shape{width:150px;height:112px;border-radius:18px;transform:rotate(10deg);background:linear-gradient(145deg,#fff0d9,#c18a5c 45%,#452315)}
+    .cap-card:nth-child(3) .shape{width:125px;height:125px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffe8c9,#d28e4e 36%,#4a2514 78%);box-shadow:inset -15px -18px 25px #1d0d0d55,0 20px 30px #43251025}
+    .cap-visual:before,.cap-visual:after{content:"";position:absolute;width:210px;height:75px;border:1px solid #946b4d66;border-radius:50%;transform:rotate(-24deg)}
+    .cap-visual:after{width:180px;height:120px;transform:rotate(48deg);border-color:#c28a5c70}
+    .cap-card h3{max-width:280px;margin:0 0 12px;font-family:var(--serif);font-size:29px;font-weight:400;line-height:1.12}
+    .cap-card p{max-width:300px;margin:0;color:#71665c;font-size:11px;line-height:1.8}
+    .cap-foot{display:flex;align-items:center;justify-content:space-between;margin-top:25px;padding-top:16px;border-top:1px solid #2a100622;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#7e6855}
+    .cap-foot b{font-size:18px;color:var(--brown)}
+    .approach{padding:125px clamp(22px,10vw,150px);background:#f1ece4}
+    .approach-intro{display:grid;grid-template-columns:1fr .7fr;gap:9vw;align-items:end;margin-bottom:70px}
+    .approach h2{max-width:680px;margin:20px 0 0;font-size:clamp(48px,6vw,80px)}
+    .approach-intro p{max-width:360px;margin:0 0 6px;color:#716960;font-size:12px;line-height:1.9}
+    .steps{border-top:1px solid var(--line)}
+    .step{display:grid;grid-template-columns:90px 1fr 1fr;align-items:center;gap:25px;padding:30px 0;border-bottom:1px solid var(--line)}
+    .step-no{font-family:var(--serif);font-size:30px;color:#b47b4b}
+    .step h3{margin:0;font-family:var(--serif);font-size:30px;font-weight:400}
+    .step p{max-width:390px;margin:0;color:#746c63;font-size:11px;line-height:1.8}
+    .direction{position:relative;min-height:590px;padding:130px clamp(22px,10vw,150px);display:grid;grid-template-columns:1fr .8fr;gap:7vw;align-items:center;overflow:hidden;background:var(--brown);color:var(--ivory)}
+    .direction:after{content:"";position:absolute;right:-8%;top:10%;width:570px;height:570px;border:1px solid #d98a4150;border-radius:50%;box-shadow:0 0 0 50px #d98a410d,0 0 0 100px #d98a4108}
+    .direction-copy{position:relative;z-index:2}
+    .direction h2{max-width:720px;margin:25px 0;font-size:clamp(52px,7vw,94px)}
+    .direction h2 span{color:var(--bronze)}
+    .direction p{max-width:480px;color:#c8b9aa;font-size:13px;line-height:1.9}
+    .direction-art{position:relative;z-index:1;min-height:350px;display:grid;place-items:center}
+    .direction-art .cube{width:210px;height:210px;background:linear-gradient(135deg,#f2c18c,#b66b36 45%,#37190e 80%);transform:rotate(32deg) skew(-8deg,-8deg);box-shadow:30px 35px 65px #0d0504a6,inset 12px 12px 24px #fff7}
+    .direction-art .ring{position:absolute;width:390px;height:140px;border:1px solid #d98a4180;border-radius:50%;transform:rotate(-35deg)}
+    .direction-art .ring.r2{transform:rotate(40deg);width:350px;height:170px;border-color:#f4d4b44d}
+    .cta{padding:110px clamp(22px,10vw,150px);display:flex;align-items:end;justify-content:space-between;gap:40px;background:var(--ivory)}
+    .cta h2{max-width:780px;margin:20px 0 0;font-size:clamp(48px,7vw,90px)}
+    .cta h2 span{color:var(--bronze)}
+    .cta-actions{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:180px}
+    .footer{padding:28px clamp(22px,5vw,76px);display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.08em;color:#857a70}
+    .footer strong{color:var(--brown)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+    @media(max-width:900px){.hero{grid-template-columns:1fr  .8fr;padding-top:90px}.hero-art{min-height:380px}.orb-core{transform:scale(.8) rotate(-28deg)}.orbit{width:300px}.orbit.two{width:340px}.identity{gap:6vw}.cap-card{min-height:440px;padding:22px 18px}.cap-card h3{font-size:25px}.direction{grid-template-columns:1fr .7fr}.direction-art .cube{width:150px;height:150px}.direction-art .ring{width:280px}.direction-art .ring.r2{width:260px}}
+    @media(max-width:680px){:root{--header:68px}.header-main{height:62px;padding:0 18px}.header-actions nav{display:none}.quote-link{padding:11px 13px;font-size:10px}.menu-toggle{display:block}.mobile-nav{display:none;padding:10px 18px 18px;background:var(--ivory);border-top:1px solid var(--line)}.mobile-nav.open{display:grid;gap:14px}.mobile-nav a{font-size:12px;padding:5px 0}.hero{min-height:auto;padding:78px 22px 62px;grid-template-columns:1fr;gap:10px}.hero h1{font-size:clamp(57px,15vw,86px);margin:22px 0}.hero-intro{font-size:13px}.hero-art{min-height:330px;margin-top:10px}.art-halo{width:270px}.orb-core{transform:scale(.72) rotate(-28deg)}.orbit{width:280px;height:110px}.orbit.two{width:310px;height:135px}.art-label{right:0;bottom:0}.hero:after{bottom:18px}.identity{padding:82px 22px;grid-template-columns:1fr;gap:22px}.identity h2{font-size:52px}.identity-copy{padding-top:0}.identity-copy p.lead{font-size:16px}.identity-stats{grid-template-columns:1fr 1fr;gap:20px}.manifesto{padding:82px 22px}.manifesto-top{align-items:start}.manifesto h2{font-size:clamp(58px,15vw,92px);margin:65px 0}.principles{grid-template-columns:1fr;gap:30px}.principle h3{margin:12px 0 7px}.capabilities{padding:82px 18px}.section-head{display:block;margin-bottom:35px}.section-head h2{font-size:54px}.section-head>p{margin-top:18px}.cap-grid{grid-template-columns:1fr;gap:12px}.cap-card{min-height:410px;padding:25px}.cap-visual{height:155px}.approach{padding:82px 22px}.approach-intro{grid-template-columns:1fr;gap:20px;margin-bottom:40px}.approach h2{font-size:55px}.step{grid-template-columns:48px 1fr;gap:12px;padding:24px 0}.step h3{font-size:25px}.step p{grid-column:2;max-width:100%}.direction{padding:85px 22px;grid-template-columns:1fr;gap:0}.direction h2{font-size:61px}.direction-art{min-height:270px}.direction-art .cube{width:150px;height:150px}.direction-art .ring{width:290px}.cta{padding:82px 22px;display:block}.cta h2{font-size:58px}.cta-actions{margin-top:30px}.footer{flex-direction:column;padding:25px 22px;line-height:1.7}.preview-flag{right:10px;bottom:10px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="preview-flag"><span></span>Design preview · not the live About page</div>
+  <header class="site-header">
+    <div class="header-main">
+      <a class="wordmark" href="https://www.legitcreations.com.ng/">LEGIT CREATIONS<small>LIMITED · TECHNOLOGY</small></a>
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <a href="#identity">Company</a><a href="#philosophy">Philosophy</a><a href="#capabilities">Capabilities</a><a href="#approach">Approach</a>
+        </nav>
+        <a class="quote-link" href="https://www.legitcreations.com.ng/contact">Start a conversation <span>↗</span></a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#identity">Company</a><a href="#philosophy">Philosophy</a><a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#direction">Our direction</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow reveal">About Legit Creations</div>
+        <h1 class="display reveal delay-1">Technology should move <em>business</em> forward.</h1>
+        <p class="hero-intro reveal delay-2">We turn ideas, operational needs and opportunities into useful digital products and dependable technology systems.</p>
+        <div class="hero-links reveal delay-3">
+          <a class="button" href="#identity">Discover LGC <span>↘</span></a>
+          <a class="text-link" href="#capabilities">What we build <b>→</b></a>
+        </div>
+      </div>
+      <div class="hero-art reveal delay-2" aria-label="Abstract bronze sculptural artwork representing connected technology">
+        <div class="art-halo"></div><div class="orbit"></div><div class="orbit two"></div><div class="orb-core"></div><span class="orbit-dot"></span>
+        <div class="art-label"><strong>Intent / Intelligence / Impact</strong>Digital thinking, made tangible</div>
+      </div>
+    </section>
+
+    <section class="identity" id="identity">
+      <div>
+        <div class="eyebrow reveal">01 — The company</div>
+        <h2 class="display reveal delay-1">We are Legit Creations.</h2>
+      </div>
+      <div class="identity-copy">
+        <p class="lead reveal">A technology company working at the intersection of digital products, commerce and intelligent business systems.</p>
+        <p class="reveal delay-1">Legit Creations Ltd. helps businesses translate ideas and operational requirements into useful digital experiences. Our work brings together product engineering, digital commerce and practical systems integration — with a focus on clarity, usefulness and dependable execution.</p>
+        <p class="reveal delay-2">Operating from Nigeria, we bring a West African perspective to the way businesses adopt and use technology. We believe good technology should solve a real problem, fit the way people work and create room for progress.</p>
+        <div class="identity-stats reveal delay-3">
+          <div><strong>Nigeria</strong><span>Our operating base</span></div>
+          <div><strong>West Africa</strong><span>Our regional perspective</span></div>
+          <div><strong>Technology</strong><span>Our field of work</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="philosophy">
+      <div class="manifesto-top"><div class="eyebrow">02 — What guides us</div><div class="manifesto-mark">THE LGC PRINCIPLE</div></div>
+      <h2 class="display reveal">Efficiency is<br>the <span>product.</span></h2>
+      <div class="principles">
+        <article class="principle reveal"><small>01 / THINK CLEARLY</small><h3>Start with the real problem.</h3><p>We take time to understand the need, the people involved and the outcome that actually matters.</p></article>
+        <article class="principle reveal delay-1"><small>02 / BUILD INTELLIGENTLY</small><h3>Make every decision count.</h3><p>We shape digital products and systems around practical requirements, not technology for its own sake.</p></article>
+        <article class="principle reveal delay-2"><small>03 / IMPROVE CONTINUOUSLY</small><h3>Progress is an ongoing practice.</h3><p>We value performance, usability and reliability — and the discipline to keep making them better.</p></article>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities">
+      <div class="section-head">
+        <div><div class="eyebrow reveal">03 — What we bring together</div><h2 class="display reveal delay-1">Three capabilities.<br>One direction.</h2></div>
+        <p class="reveal delay-2">Our work connects the digital experiences businesses need with the systems that help them operate and grow.</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div class="cap-number">CAPABILITY / 01</div><div class="cap-visual"><div class="shape"></div></div>
+          <div><h3>Digital Product Engineering</h3><p>Websites, applications and custom digital products shaped around clear business and user needs.</p><div class="cap-foot"><span>Design · Develop · Deliver</span><b>↗</b></div></div>
+        </article>
+        <article class="cap-card reveal delay-1">
+          <div class="cap-number">CAPABILITY / 02</div><div class="cap-visual"><div class="shape"></div></div>
+          <div><h3>Commerce Solutions</h3><p>Digital storefronts and commerce experiences that make it easier for businesses to present, sell and serve.</p><div class="cap-foot"><span>Present · Convert · Serve</span><b>↗</b></div></div>
+        </article>
+        <article class="cap-card reveal delay-2">
+          <div class="cap-number">CAPABILITY / 03</div><div class="cap-visual"><div class="shape"></div></div>
+          <div><h3>Intelligent Systems &amp; Automation</h3><p>Connected tools, thoughtful AI integration and workflow automation for more effective operations.</p><div class="cap-foot"><span>Connect · Automate · Improve</span><b>↗</b></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="approach" id="approach">
+      <div class="approach-intro">
+        <div><div class="eyebrow reveal">04 — How we work</div><h2 class="display reveal delay-1">Good work follows a clear process.</h2></div>
+        <p class="reveal delay-2">The right solution begins with understanding. We move from context to decisions, from decisions to delivery, and from delivery to improvement.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal"><div class="step-no">01</div><h3 class="display">Understand</h3><p>Get close to the challenge, the users, the operating context and the intended outcome.</p></article>
+        <article class="step reveal"><div class="step-no">02</div><h3 class="display">Strategise</h3><p>Define a practical direction, align priorities and identify what should be built first.</p></article>
+        <article class="step reveal"><div class="step-no">03</div><h3 class="display">Engineer</h3><p>Design and develop the product or system with care for usability, quality and performance.</p></article>
+        <article class="step reveal"><div class="step-no">04</div><h3 class="display">Optimise</h3><p>Review what is working, address friction and make room for continuous improvement.</p></article>
+      </div>
+    </section>
+
+    <section class="direction" id="direction">
+      <div class="direction-copy">
+        <div class="eyebrow" style="color:#d7a574">05 — Our direction</div>
+        <h2 class="display reveal">Building from <span>here.</span> Thinking beyond.</h2>
+        <p class="reveal delay-1">We are building technology capability from Nigeria, with a commitment to useful digital solutions for businesses across West Africa and an openness to opportunities beyond the region.</p>
+      </div>
+      <div class="direction-art reveal delay-2" aria-hidden="true"><div class="ring"></div><div class="ring r2"></div><div class="cube"></div></div>
+    </section>
+
+    <section class="cta">
+      <div><div class="eyebrow reveal">Let's move forward</div><h2 class="display reveal delay-1">Let's build what moves your business <span>forward.</span></h2></div>
+      <div class="cta-actions reveal delay-2"><a class="button" href="https://www.legitcreations.com.ng/contact">Start a conversation <span>↗</span></a><a class="text-link" href="https://www.legitcreations.com.ng/services">Explore our services <b>→</b></a></div>
+    </section>
+  </main>
+  <footer class="footer"><strong>LEGIT CREATIONS LTD.</strong><span>Technology · Product Engineering · Intelligent Systems</span><span>© <span id="year"></span> Legit Creations Ltd.</span></footer>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    const menuButton = document.querySelector(".menu-toggle");
+    const mobileNav = document.querySelector(".mobile-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      mobileNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
