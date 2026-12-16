@@ -5,7 +5,6 @@ import { newsletterDb } from "@/lib/newsletter-db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.legitcreations.com.ng";
 const GENERIC_RESPONSE = { success: true, message: "If the address is authorised, a secure sign-in link will arrive shortly." };
 const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 
@@ -38,7 +37,7 @@ export async function POST(request: Request) {
     const token = randomBytes(32).toString("base64url");
     await sql.unsafe("INSERT INTO public.newsletter_admin_login_tokens (email, token_hash, expires_at) VALUES ($1, $2, now() + interval '15 minutes')", [adminEmail, digest(token)]);
 
-    const loginUrl = new URL("/api/newsletter/admin/verify", SITE_URL);
+    const loginUrl = new URL("/api/newsletter/admin/verify", new URL(request.url).origin);
     loginUrl.searchParams.set("token", token);
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
