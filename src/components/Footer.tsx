@@ -53,36 +53,19 @@ export default function Footer() {
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  async function handleInquiry(event: FormEvent<HTMLFormElement>) {
+  function handleInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submissionState === "submitting") return;
+    const formData = new FormData(event.currentTarget);
+    const params = new URLSearchParams();
 
-    const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form).entries());
-
-    setSubmissionState("submitting");
-    setErrorMessage("");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result = (await response.json()) as { success?: boolean; error?: string };
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || "We could not send your message. Please try again.");
+    for (const [key, value] of formData.entries()) {
+      if (typeof value === "string" && value.trim()) {
+        params.set(key === "message" ? "message" : key, value.trim());
       }
-
-      form.reset();
-      setSubmissionState("success");
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : "Something went wrong. Please try again.",
-      );
-      setSubmissionState("error");
     }
+
+    // Carry the completed enquiry into the full Contact page for final review and sending.
+    window.location.assign(`/contact?${params.toString()}`);
   }
 
   function handleNewsletter(event: FormEvent<HTMLFormElement>) {
@@ -123,7 +106,7 @@ export default function Footer() {
 
           <div className="flex flex-col justify-center bg-white px-7 py-9 sm:px-10 lg:px-[66px]">
             <p className="mb-8 max-w-[34ch] text-[0.96rem] leading-[1.7] text-[#5E5148]">
-              What you’re building, and we’ll guide you to the best options
+              Share what you’re building, and we’ll guide you to the best options.
             </p>
 
             {submissionState === "success" ? (
