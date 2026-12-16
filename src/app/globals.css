@@ -93,3 +93,26 @@ body::-webkit-scrollbar,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Subtle scroll presence: sections settle into view and soften as they pass.
+   Uses native view timelines where supported; ordinary scrolling remains the fallback. */
+@keyframes lgc-scroll-presence {
+  0% { opacity: 0.76; transform: translate3d(0, 10px, 0); }
+  16% { opacity: 1; transform: translate3d(0, 0, 0); }
+  84% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0.76; transform: translate3d(0, -10px, 0); }
+}
+@supports (animation-timeline: view()) {
+  main[data-scroll-presence="true"] > :not(header) {
+    animation: lgc-scroll-presence linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main[data-scroll-presence="true"] > :not(header) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
