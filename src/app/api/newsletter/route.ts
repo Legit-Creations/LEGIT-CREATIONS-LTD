@@ -87,10 +87,6 @@ export async function POST(request: Request) {
       ...(lastName ? { lastName } : {}),
       unsubscribed: false,
       segments: [{ id: NEWSLETTER_SEGMENT_ID }],
-      properties: {
-        signup_source: "LGC website newsletter",
-        consent_recorded_at: new Date().toISOString(),
-      },
     });
 
     if (error) {
