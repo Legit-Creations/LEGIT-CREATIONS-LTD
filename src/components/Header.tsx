@@ -235,6 +235,38 @@ export default function Header() {
     };
   }, []);
 
+  // Keep the active navigation item in view as the page scrolls.
+  // This only adjusts the horizontal ribbon; it never changes page scroll.
+  useEffect(() => {
+    if (!activeLink) return;
+
+    const navList = navListRef.current;
+    if (!navList) return;
+
+    const activeItem = Array.from(
+      navList.querySelectorAll<HTMLAnchorElement>('a[href]'),
+    ).find((item) => item.getAttribute('href') === activeLink);
+
+    if (!activeItem) return;
+
+    const listRect = navList.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+    const centeredLeft =
+      navList.scrollLeft +
+      itemRect.left -
+      listRect.left -
+      (navList.clientWidth - itemRect.width) / 2;
+    const maxScrollLeft = navList.scrollWidth - navList.clientWidth;
+    const nextScrollLeft = Math.max(0, Math.min(centeredLeft, maxScrollLeft));
+
+    if (Math.abs(nextScrollLeft - navList.scrollLeft) < 2) return;
+
+    navList.scrollTo({
+      left: nextScrollLeft,
+      behavior: shouldReduceMotion ? 'auto' : 'smooth',
+    });
+  }, [activeLink, shouldReduceMotion]);
+
   useEffect(() => {
     const navList = navListRef.current;
     if (!navList) return;
