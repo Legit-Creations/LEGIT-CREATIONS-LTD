@@ -30,9 +30,10 @@ export async function GET(request: Request) {
       RETURNING id
     `;
 
+    const siteUrl = new URL(request.url).origin;
     if (!subscriber) {
       return new Response(
-        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Link unavailable</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>This link is invalid or expired</h1><p>Please return to the LGC website and subscribe again to request a fresh confirmation email.</p><a href=\"https://www.legitcreations.com.ng\">Return to LGC</a></body></html>",
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Link unavailable</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>This link is invalid or expired</h1><p>Please return to the LGC website and subscribe again to request a fresh confirmation email.</p><a href=\"" + siteUrl + "\">Return to LGC</a></body></html>",
         { status: 400, headers: { "Content-Type": "text/html; charset=utf-8" } },
       );
     }
