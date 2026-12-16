@@ -50,8 +50,6 @@ export default function FooterPage() {
   return (
     <div className="lc-footer-page">
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500;600;700&display=swap');
-
         .lc-footer-page {
           --canvas: #FDFBF7;
           --surface: #FFFFFF;
@@ -65,8 +63,8 @@ export default function FooterPage() {
           --brown-deep: #1B0C07;
           --bronze: #D98A41;
           --bronze-light: #E8B47D;
-          --font-display: 'Alata', sans-serif;
-          --font-body: 'Inter', sans-serif;
+          --font-display: var(--font-alata), sans-serif;
+          --font-body: var(--font-inter), sans-serif;
           --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
           color-scheme: light;
