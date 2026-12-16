@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 export default function NewsletterAdminLoginPage() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -40,7 +41,7 @@ export default function NewsletterAdminLoginPage() {
         </form>
         {status === "sent" && <p role="status" className="mt-5 text-sm leading-6 text-[#49634A]">If the address is authorised, a sign-in link will arrive shortly. Check your inbox.</p>}
         {status === "error" && <p role="alert" className="mt-5 text-sm text-red-700">We could not send the sign-in link. Please try again.</p>}
-        <a href="/" className="mt-8 inline-block text-xs text-[#887C72] underline underline-offset-4">Return to LGC website</a>
+        <Link href="/" className="mt-8 inline-block text-xs text-[#887C72] underline underline-offset-4">Return to LGC website</Link>
       </section>
     </main>
   );
