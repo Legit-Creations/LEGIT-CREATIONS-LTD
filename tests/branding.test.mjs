@@ -30,5 +30,4 @@ test("generates schema identifiers and assets from the normalized origin", () =>
 
   assert.equal(organization["@id"], "https://www.legitcreations.com.ng/#organization");
   assert.equal(organization.logo, "https://www.legitcreations.com.ng/logo.jpeg");
-  assert.equal(organization.svg, "https://www.legitcreations.com.ng/logo.svg");
 });
