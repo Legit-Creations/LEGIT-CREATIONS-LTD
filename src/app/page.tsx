@@ -3,8 +3,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/service";
 import Project from "@/components/project";
 import Industries from "@/components/industries";
-
-import Footer from "@/components/footer";
+import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
