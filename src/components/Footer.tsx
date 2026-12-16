@@ -5,6 +5,8 @@ import Link from 'next/link';
 
 export default function FooterPage() {
   const [consultationStatus, setConsultationStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
 
   const handleConsultationSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,19 +35,41 @@ export default function FooterPage() {
     }
   };
 
-  const handleNewsletterSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleNewsletterSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '').trim();
     const email = String(formData.get('email') ?? '').trim();
-    if (!email) return;
+    const consent = formData.get('consent') === 'on';
+    const website = String(formData.get('website') ?? '');
 
-    const subject = encodeURIComponent('LGC product and tech updates');
-    const body = encodeURIComponent(
-      'Please add this email address to the Legit Creations product and technology updates list:\\n\\n' + email,
-    );
+    if (!name || !email || !consent || website) return;
 
-    window.location.href =
-      'mailto:legitcre@legitcreations.com.ng?subject=' + subject + '&body=' + body;
+    setNewsletterStatus('submitting');
+    setNewsletterMessage('');
+
+    try {
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, consent, website }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'We could not complete your subscription.');
+      }
+
+      setNewsletterStatus('success');
+      setNewsletterMessage(result.message || 'You’re subscribed. Thank you for joining LGC updates.');
+      form.reset();
+    } catch (error) {
+      setNewsletterStatus('error');
+      setNewsletterMessage(
+        error instanceof Error ? error.message : 'Something went wrong. Please try again.',
+      );
+    }
   };
 
   return (
@@ -217,8 +241,7 @@ export default function FooterPage() {
           justify-content: center;
           padding: clamp(34px, 5vw, 66px);
           background: var(--surface);
-        }
-        .form-intro {
+        }        .form-intro {
           max-width: 34ch;
           margin: 0 0 34px;
           color: var(--ink-soft);
@@ -437,8 +460,7 @@ export default function FooterPage() {
           text-wrap: balance;
         }
         .statement-heading em {
-          color: var(--bronze-light);
-          font-family: Georgia, 'Times New Roman', serif;
+          color: var(--bronze-light);          font-family: Georgia, 'Times New Roman', serif;
           font-weight: 400;
           letter-spacing: -0.055em;
         }
@@ -495,9 +517,28 @@ export default function FooterPage() {
           font-weight: 400;
           letter-spacing: -0.02em;
         }
+        .newsletter-fields {
+          display: grid;
+          gap: 9px;
+          width: min(100%, 360px);
+        }
+        .newsletter-name {
+          width: 100%;
+          min-height: 48px;
+          padding: 0 15px;
+          color: var(--ink);
+          background: #FDFBF7;
+          border: 1px solid rgba(232, 180, 125, 0.38);
+          outline: none;
+          font-size: 0.78rem;
+        }
+        .newsletter-name:focus,
+        .newsletter-form input:focus {
+          box-shadow: inset 0 0 0 1px var(--bronze);
+        }
         .newsletter-form {
           display: flex;
-          width: min(100%, 360px);
+          width: 100%;
           min-height: 52px;
           overflow: hidden;
           border: 1px solid rgba(232, 180, 125, 0.38);
@@ -513,6 +554,35 @@ export default function FooterPage() {
           border: 0;
           outline: none;
           font-size: 0.78rem;
+        }
+        .newsletter-consent {
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+          width: min(100%, 360px);
+          margin-top: 10px;
+          color: rgba(253, 251, 247, 0.62);
+          text-align: left;
+          font-size: 0.68rem;
+          line-height: 1.5;
+        }
+        .newsletter-consent input {
+          flex: 0 0 auto;
+          width: 14px;
+          height: 14px;
+          margin: 2px 0 0;
+          accent-color: var(--bronze);
+        }
+        .newsletter-consent a {
+          color: var(--bronze-light);
+          text-underline-offset: 3px;
+        }
+        .newsletter-honeypot {
+          position: absolute;
+          left: -10000px;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
         }
         .newsletter-form input::placeholder {
           color: #8F847A;
@@ -657,8 +727,7 @@ export default function FooterPage() {
             padding: 30px;
           }
           .consultation-visual h1 {
-            max-width: 12ch;
-            margin: 46px 0 36px;
+            max-width: 12ch;            margin: 46px 0 36px;
             padding: 0;
             font-size: clamp(2.6rem, 11vw, 3.7rem);
           }
@@ -867,21 +936,48 @@ export default function FooterPage() {
 
             <div className="newsletter-col">
               <p className="newsletter-title">Get product &amp; tech updates</p>
-              <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
-                <label
-                  htmlFor="newsletter-email"
-                  style={{ position: 'absolute', left: '-9999px' }}
-                >
-                  Email address
+              <form onSubmit={handleNewsletterSubmit} aria-label="LGC newsletter subscription">
+                <div className="newsletter-fields">
+                  <label htmlFor="newsletter-name" className="sr-only">Your name</label>
+                  <input
+                    className="newsletter-name"
+                    id="newsletter-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    maxLength={100}
+                    placeholder="Your name"
+                    required
+                  />
+                  <div className="newsletter-form">
+                    <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                    <input
+                      id="newsletter-email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      placeholder="Email address"
+                      required
+                    />
+                    <button type="submit" disabled={newsletterStatus === 'submitting'}>
+                      {newsletterStatus === 'submitting' ? 'Joining...' : 'Subscribe'}
+                    </button>
+                  </div>
+                </div>
+                <label className="newsletter-consent">
+                  <input type="checkbox" name="consent" required />
+                  <span>I agree to receive product, technology and company updates from Legit Creations. I can unsubscribe at any time.</span>
                 </label>
-                <input
-                  id="newsletter-email"
-                  name="email"
-                  type="email"
-                  placeholder="email"
-                  required
-                />
-                <button type="submit">Subscribe</button>
+                <div className="newsletter-honeypot" aria-hidden="true">
+                  <label htmlFor="newsletter-website">Leave this field empty</label>
+                  <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+                {newsletterMessage && (
+                  <p className="newsletter-status" role={newsletterStatus === 'error' ? 'alert' : 'status'}>
+                    {newsletterMessage}
+                  </p>
+                )}
               </form>
               <div className="footer-contact-lines">
                 <a className="footer-phone" href="tel:+2348152337246">
@@ -897,8 +993,7 @@ export default function FooterPage() {
               <p className="office-address">
                 LEGIT CREATIONS LTD (RC 9721319)
                 <br />
-                Kiagbodo, Delta State, Nigeria
-              </p>
+                Kiagbodo, Delta State, Nigeria              </p>
               <p className="office-hours">Mon–Fri · 9:00 AM–6:00 PM WAT</p>
 
               <div className="social-row" aria-label="Social Links">
