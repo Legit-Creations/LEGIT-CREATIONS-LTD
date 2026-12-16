@@ -1,7 +1,6 @@
 import { createHash, createHmac, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { escapeHtml } from "@/lib/contact-validation";
 import { newsletterDb } from "@/lib/newsletter-db";
 
 export const runtime = "nodejs";
