@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { escapeHtml } from "@/lib/contact-validation";
@@ -13,6 +13,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function digest(value: string) {
   return createHash("sha256").update(value).digest("hex");
+}
+
+function createUnsubscribeToken(email: string) {
+  const secret = process.env.NEWSLETTER_UNSUBSCRIBE_SECRET;
+  if (!secret) throw new Error("Newsletter unsubscribe signing is not configured.");
+  return createHmac("sha256", secret).update(email).digest("base64url");
 }
 
 export async function POST(request: Request) {
@@ -52,14 +58,14 @@ export async function POST(request: Request) {
   if (email.length > 254 || !EMAIL_PATTERN.test(email)) {
     return NextResponse.json({ success: false, error: "Please enter a valid email address." }, { status: 400 });
   }
-  if (!process.env.RESEND_API_KEY) {
+  if (!process.env.RESEND_API_KEY || !process.env.NEWSLETTER_UNSUBSCRIBE_SECRET) {
     console.error("Newsletter confirmation unavailable: RESEND_API_KEY is not configured.");
     return NextResponse.json({ success: false, error: "Subscriptions are temporarily unavailable." }, { status: 503 });
   }
 
   try {
     const confirmationToken = randomBytes(32).toString("base64url");
-    const unsubscribeToken = randomBytes(32).toString("base64url");
+    const unsubscribeToken = createUnsubscribeToken(email);
     const confirmationHash = digest(confirmationToken);
     const unsubscribeHash = digest(unsubscribeToken);
     const sql = newsletterDb();
