@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen w-full overflow-x-clip bg-white text-[#171717]">
+    <main data-scroll-presence="true" className="min-h-screen w-full overflow-x-clip bg-white text-[#171717]">
       <Header />
       <Hero />
       <Services />
