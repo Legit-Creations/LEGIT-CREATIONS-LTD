@@ -39,7 +39,7 @@ export async function GET(request: Request) {
     }
 
     return new Response(
-      "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Subscription confirmed</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>You're subscribed.</h1><p>Your email has been confirmed. You'll receive product and technology updates from Legit Creations Ltd. You can unsubscribe from any update email.</p><a href=\"https://www.legitcreations.com.ng\">Visit LGC</a></body></html>",
+      "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Subscription confirmed</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>You're subscribed.</h1><p>Your email has been confirmed. You'll receive product and technology updates from Legit Creations Ltd. You can unsubscribe from any update email.</p><a href=\"" + siteUrl + "\">Visit LGC</a></body></html>",
       { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
     );
   } catch (error) {
