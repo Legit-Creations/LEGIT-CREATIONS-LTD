@@ -271,7 +271,14 @@
       font-weight: 400;
       letter-spacing: -.055em;
     }
-
+    .identity{padding:125px clamp(22px,10vw,150px);display:block;grid-template-columns:.85fr 1.15fr;gap:10vw;background:#f4efe7}
+    .identity h2{margin:24px 0 0;font-size:clamp(42px,5vw,68px);max-width:500px}
+    .identity-copy{padding-top:32px}
+    .identity-copy p{max-width:650px;color:#625b54;font-size:14px;line-height:2}
+    .identity-copy p.lead{font-size:18px;line-height:1.75;color:#2c2520}
+    .identity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+    .identity-stats strong{display:block;font-size:11px;color:var(--brown);line-height:1.5}
+    .identity-stats span{display:block;margin-top:6px;font-size:9px;line-height:1.6;color:#8b8178}
     /* Footer */
     .site-footer {
       position: relative;
@@ -461,32 +468,25 @@
       <div class="consultation-form-wrap">
         <p class="form-intro">What you’re building, and we’ll guide you to the best options</p>
 
-        <form action="/api/inquiry" method="post">
-          <div class="field">
-            <label for="full-name">Full Name</label>
-            <input id="full-name" name="fullName" type="text" placeholder="Marvis Ayewumi" required />
-          </div>
-
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="client@example.com" required />
-          </div>
-
-          <div class="field">
-            <label for="phone">Your Phone</label>
-            <input id="phone" name="phone" type="tel" placeholder="+234 (0) 800 000 0000" />
-          </div>
-
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us about your software, commerce, or system goals..."></textarea>
-          </div>
-
-          <button class="submit-btn" type="submit">Get My Options</button>
-        </form>
       </div>
     </div>
   </section>
+    <section class="identity" id="identity">
+      <div>
+        <div class="eyebrow reveal">01 — The company</div>
+        <h2 class="display reveal delay-1">We are Legit Creations.</h2>
+      </div>
+      <div class="identity-copy">
+        <p class="lead reveal">A technology company working at the intersection of digital products, commerce and intelligent business systems.</p>
+        <p class="reveal delay-1">Legit Creations Ltd. helps businesses translate ideas and operational requirements into useful digital experiences. Our work brings together product engineering, digital commerce and practical systems integration — with a focus on clarity, usefulness and dependable execution.</p>
+        <p class="reveal delay-2">Operating from Nigeria, we bring a West African perspective to the way businesses adopt and use technology. We believe good technology should solve a real problem, fit the way people work and create room for progress.</p>
+        <div class="identity-stats reveal delay-3">
+          <div><strong>Nigeria</strong><span>Our operating base</span></div>
+          <div><strong>West Africa</strong><span>Our regional perspective</span></div>
+          <div><strong>Technology</strong><span>Our field of work</span></div>
+        </div>
+      </div>
+    </section>
 
   <section class="statement-band" aria-label="Brand Statement">
     <h2 class="statement-heading">Let’s build your <em>digital</em> infrastructure</h2>
