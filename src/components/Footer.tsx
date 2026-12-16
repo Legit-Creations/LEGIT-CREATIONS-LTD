@@ -33,19 +33,34 @@ export default function FooterPage() {
     }
   };
 
-  const handleNewsletterSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  const handleNewsletterSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const email = String(formData.get('email') ?? '').trim();
+
     if (!email) return;
+    setNewsletterStatus('submitting');
 
-    const subject = encodeURIComponent('LGC product and tech updates');
-    const body = encodeURIComponent(
-      'Please add this email address to the Legit Creations product and technology updates list:\\n\\n' + email,
-    );
+    try {
+      const response = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          website: String(formData.get('website') ?? ''),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to subscribe');
 
-    window.location.href =
-      'mailto:legitcre@legitcreations.com.ng?subject=' + subject + '&body=' + body;
+      setNewsletterStatus('success');
+      form.reset();
+    } catch {
+      setNewsletterStatus('error');
+    }
   };
 
   return (
@@ -878,11 +893,27 @@ export default function FooterPage() {
                   id="newsletter-email"
                   name="email"
                   type="email"
-                  placeholder="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="Your email address"
                   required
+                  disabled={newsletterStatus === 'submitting'}
                 />
-                <button type="submit">Subscribe</button>
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label htmlFor="newsletter-website">Leave this field empty</label>
+                  <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
+                <button type="submit" disabled={newsletterStatus === 'submitting'}>
+                  {newsletterStatus === 'submitting' ? 'Joining...' : 'Subscribe'}
+                </button>
               </form>
+              <p className="newsletter-status" aria-live="polite">
+                {newsletterStatus === 'success'
+                  ? 'Check your inbox to confirm your subscription.'
+                  : newsletterStatus === 'error'
+                    ? 'We could not process your subscription. Please try again.'
+                    : 'By subscribing, you agree to receive LGC product and technology updates. Unsubscribe anytime.'}
+              </p>
               <div className="footer-contact-lines">
                 <a className="footer-phone" href="tel:+2348152337246">
                   +234 (0) 815 233 7246
