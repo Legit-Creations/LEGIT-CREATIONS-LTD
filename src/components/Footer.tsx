@@ -48,7 +48,7 @@ export default function FooterPage() {
   };
 
   return (
-    <div className="lc-footer-page">
+    <div id="lgc" className="lc-footer-page">
       <style>{`
         .lc-footer-page {
           --canvas: #FDFBF7;
@@ -737,7 +737,7 @@ export default function FooterPage() {
         }
       `}</style>
 
-      <section className="consultation-band" id="lgc" aria-label="Project Inquiry">
+      <section className="consultation-band" aria-label="Project Inquiry">
         <div className="consultation-card">
           <div className="consultation-visual">
             <div className="visual-index" aria-hidden="true">
@@ -806,7 +806,7 @@ export default function FooterPage() {
         </div>
       </section>
 
-      <section className="identity" id="identity">
+      <section className="identity" aria-label="Company identity">
         <div>
           <div className="eyebrow">01 — The company</div>
           <h2 className="display">We are Legit Creations.</h2>
