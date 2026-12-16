@@ -107,7 +107,11 @@ const styles = `
 .lgc-industries .capability-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 28px 0; padding: 0; list-style: none; }
 .lgc-industries .capability-list li { padding-top: 14px; border-top: 1px solid var(--industry-line-dark); color: var(--industry-brown); font-family: var(--font-alata),sans-serif; font-size: 14px; line-height: 1.45; }
 .lgc-industries .capability-list li span { display: block; margin-bottom: 8px; color: var(--industry-gold); font-family: var(--font-inter),Inter,sans-serif; font-size: 12px; font-weight: 600; }
-.lgc-industries .closing-section { padding-block: clamp(68px,9vw,118px); background: var(--industry-light); border-bottom: 1px solid var(--industry-line); }
+.lgc-industries .closing-section { padding-block: clamp(68px,9vw,118px); background: radial-gradient(ellipse at 12% 18%,rgba(217,138,65,.09),transparent 46%),#1B0C07; border-top: 1px solid #3B261D; border-bottom: 1px solid #3B261D; }
+.lgc-industries .closing-section .industry-eyebrow { color: #D98A41; }
+.lgc-industries .closing-section .industry-eyebrow::before { background: currentColor; }
+.lgc-industries .closing-section .closing-title { color: #FDFBF7; }
+.lgc-industries .closing-section .closing-description { color: #C9B9AC; }
 .lgc-industries .closing-inner { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; }
 .lgc-industries .closing-title { max-width: 720px; margin: 20px 0 16px; color: #000; font-family: var(--font-alata),sans-serif; font-size: var(--type-display); font-weight: 400; letter-spacing: -.055em; line-height: 1.08; }
 .lgc-industries .closing-description { max-width: 560px; margin: 0; color: var(--industry-soft); font-size: 16px; line-height: 1.78; }
