@@ -767,57 +767,6 @@ export default function FooterPage() {
             <p className="form-intro">
               Share what you’re building, and we’ll guide you to the best options.
             </p>
-            <form onSubmit={handleConsultationSubmit}>
-              <div className="field">
-                <label htmlFor="client-name">Your Name</label>
-                <input
-                  id="client-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  maxLength={100}
-                  placeholder="Adaobi Okafor"
-                  required
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="client-email">Work Email</label>
-                <input
-                  id="client-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  maxLength={254}
-                  placeholder="adaobi@company.com"
-                  required
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="project-details">Project Scope &amp; Goals</label>
-                <textarea
-                  id="project-details"
-                  name="details"
-                  minLength={10}
-                  maxLength={2000}
-                  rows={3}
-                  placeholder="Briefly describe your product, system, or timeline..."
-                  required
-                />
-              </div>
-              <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
-                <label htmlFor="website">Leave this field empty</label>
-                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-              </div>
-              <button className="submit-btn" type="submit" disabled={consultationStatus === 'submitting'}>
-                {consultationStatus === 'submitting' ? 'Sending...' : 'Request Consultation'}
-              </button>
-              {consultationStatus === 'success' && (
-                <p role="status" className="form-intro">Thank you. Your project enquiry has been received.</p>
-              )}
-              {consultationStatus === 'error' && (
-                <p role="alert" className="form-intro">We could not send your enquiry. Please try again or contact us directly.</p>
-              )}
-            </form>
           </div>
         </div>
       </section>
