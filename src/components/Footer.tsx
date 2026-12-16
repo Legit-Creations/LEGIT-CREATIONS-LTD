@@ -1,17 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  CheckCircle2,
   Github,
   Send,
   Youtube,
 } from "lucide-react";
 import { SERVICE_INQUIRY_OPTIONS } from "@/data/services";
 
-type SubmissionState = "idle" | "submitting" | "success" | "error";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/Legit-Creations", icon: "github" },
@@ -50,39 +48,20 @@ function SocialIcon({ name }: { name: (typeof socialLinks)[number]["icon"] }) {
 }
 
 export default function Footer() {
-  const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
 
-  async function handleInquiry(event: FormEvent<HTMLFormElement>) {
+  function handleInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submissionState === "submitting") return;
+    const formData = new FormData(event.currentTarget);
+    const params = new URLSearchParams();
 
-    const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form).entries());
-
-    setSubmissionState("submitting");
-    setErrorMessage("");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const result = (await response.json()) as { success?: boolean; error?: string };
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || "We could not send your message. Please try again.");
+    for (const [key, value] of formData.entries()) {
+      if (typeof value === "string" && value.trim()) {
+        params.set(key === "message" ? "message" : key, value.trim());
       }
-
-      form.reset();
-      setSubmissionState("success");
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : "Something went wrong. Please try again.",
-      );
-      setSubmissionState("error");
     }
+
+    // Carry the completed enquiry into the full Contact page for final review and sending.
+    window.location.assign(`/contact?${params.toString()}`);
   }
 
   function handleNewsletter(event: FormEvent<HTMLFormElement>) {
@@ -123,25 +102,10 @@ export default function Footer() {
 
           <div className="flex flex-col justify-center bg-white px-7 py-9 sm:px-10 lg:px-[66px]">
             <p className="mb-8 max-w-[34ch] text-[0.96rem] leading-[1.7] text-[#5E5148]">
-              What you’re building, and we’ll guide you to the best options
+              Share what you’re building, and we’ll guide you to the best options.
             </p>
 
-            {submissionState === "success" ? (
-              <div role="status" aria-live="polite" className="py-6">
-                <CheckCircle2 className="h-7 w-7 text-[#D98A41]" strokeWidth={1.5} />
-                <h3 className="mt-5 font-[var(--font-alata)] text-2xl text-[#201914]">Message received.</h3>
-                <p className="mt-3 text-sm leading-7 text-[#5E5148]">
-                  Thank you for contacting Legit Creations Ltd. Your enquiry has been sent to our team.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmissionState("idle")}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#2A1006] underline decoration-[#D98A41] underline-offset-4"
-                >
-                  Send another message <ArrowUpRight size={15} />
-                </button>
-              </div>
-            ) : (
+            <>
               <form onSubmit={handleInquiry} className="space-y-5">
                 <div>
                   <label htmlFor="footer-name" className="mb-2 block text-[0.73rem] font-semibold tracking-[0.015em] text-[#201914]">Full Name</label>
@@ -173,11 +137,12 @@ export default function Footer() {
                   <input id="footer-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
                 {errorMessage && <p role="alert" aria-live="assertive" className="text-sm text-red-700">{errorMessage} You can also email operations@legitcreations.com.ng.</p>}
-                <button type="submit" disabled={submissionState === "submitting"} className="group mt-2 inline-flex min-h-[54px] w-full items-center justify-between gap-5 border border-[#2A1006] bg-[#2A1006] px-5 text-left text-[0.82rem] font-semibold text-white transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#E8B47D] hover:bg-[#E8B47D] hover:text-[#2A1006] disabled:cursor-wait disabled:opacity-60">
-                  {submissionState === "submitting" ? "Sending..." : "Get My Options"}
+                <button type="submit" className="group mt-2 inline-flex min-h-[54px] w-full items-center justify-between gap-5 border border-[#2A1006] bg-[#2A1006] px-5 text-left text-[0.82rem] font-semibold text-white transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-[#E8B47D] hover:bg-[#E8B47D] hover:text-[#2A1006] disabled:cursor-wait disabled:opacity-60">
+                  Get My Options
                   <ArrowUpRight size={18} className="text-[#E8B47D] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#2A1006]" />
                 </button>
               </form>
+            </>
             )}
           </div>
         </div>

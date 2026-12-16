@@ -11,6 +11,13 @@ import {
 
 interface GetaQuoteProps {
   initialService?: ServiceSlug;
+  initialValues?: {
+    name?: string;
+    email?: string;
+    organization?: string;
+    inquiry?: string;
+    message?: string;
+  };
   companyName: string;
   contactEmail: string;
   inquiryOptions: readonly { value: string; label: string }[];
@@ -20,6 +27,7 @@ type SubmissionState = "idle" | "submitting" | "success" | "error";
 
 export default function GetaQuote({
   initialService,
+  initialValues,
   companyName,
   contactEmail,
   inquiryOptions,
@@ -148,6 +156,7 @@ export default function GetaQuote({
                       required
                       maxLength={100}
                       autoComplete="name"
+                      defaultValue={initialValues?.name}
                       placeholder="Your name"
                       className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-sm outline-none transition-colors placeholder:text-black/25 focus:border-[#B08A32]"
                     />
@@ -163,6 +172,7 @@ export default function GetaQuote({
                       required
                       maxLength={254}
                       autoComplete="email"
+                      defaultValue={initialValues?.email}
                       placeholder="you@company.com"
                       className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-sm outline-none transition-colors placeholder:text-black/25 focus:border-[#B08A32]"
                     />
@@ -179,6 +189,7 @@ export default function GetaQuote({
                     type="text"
                     maxLength={120}
                     autoComplete="organization"
+                    defaultValue={initialValues?.organization}
                     placeholder="Company or organization (optional)"
                     className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-sm outline-none transition-colors placeholder:text-black/25 focus:border-[#B08A32]"
                   />
@@ -191,7 +202,7 @@ export default function GetaQuote({
                   <select
                     id="inquiry"
                     name="inquiry"
-                    defaultValue={initialService ?? ""}
+                    defaultValue={initialValues?.inquiry ?? initialService ?? ""}
                     required
                     className="mt-3 w-full border-b border-black/15 bg-transparent px-0 py-3 text-sm outline-none focus:border-[#B08A32]"
                   >
@@ -213,6 +224,7 @@ export default function GetaQuote({
                     rows={7}
                     minLength={10}
                     maxLength={2000}
+                    defaultValue={initialValues?.message}
                     placeholder="Tell us what you would like to discuss..."
                     className="mt-3 w-full resize-none border border-black/10 bg-[#FAFAF8] p-4 text-sm leading-7 outline-none transition-colors placeholder:text-black/25 focus:border-[#B08A32]"
                   />

@@ -25,17 +25,37 @@ export const metadata: Metadata = {
 };
 
 interface ContactPageProps {
-  searchParams: Promise<{ service?: string | string[] }>;
+  searchParams: Promise<{
+    service?: string | string[];
+    name?: string | string[];
+    email?: string | string[];
+    organization?: string | string[];
+    inquiry?: string | string[];
+    message?: string | string[];
+  }>;
 }
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const { service: serviceParam } = await searchParams;
-  const serviceSlug = Array.isArray(serviceParam) ? serviceParam[0] : serviceParam;
+  const params = await searchParams;
+  const first = (value?: string | string[]) =>
+    Array.isArray(value) ? value[0] : value;
+  const serviceSlug = first(params.service);
+  const requestedInquiry = first(params.inquiry);
   const service = serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+  const validInquiry = SERVICE_INQUIRY_OPTIONS.some(
+    (option) => option.value === requestedInquiry,
+  );
 
   return (
     <GetaQuote
       initialService={service?.slug}
+      initialValues={{
+        name: first(params.name),
+        email: first(params.email),
+        organization: first(params.organization),
+        inquiry: validInquiry ? requestedInquiry : undefined,
+        message: first(params.message),
+      }}
       companyName={BRAND.legalName}
       contactEmail={BRAND.email}
       inquiryOptions={SERVICE_INQUIRY_OPTIONS}
