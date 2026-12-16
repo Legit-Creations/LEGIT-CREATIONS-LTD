@@ -10,8 +10,6 @@ export const dynamic = "force-dynamic";
 const CONSENT_TEXT =
   "I agree to receive product and technology updates from Legit Creations Ltd by email. I can unsubscribe at any time.";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://www.legitcreations.com.ng";
 
 function digest(value: string) {
   return createHash("sha256").update(value).digest("hex");
@@ -113,9 +111,10 @@ export async function POST(request: Request) {
     // A confirmed subscriber or a recent pending request gets the same neutral response.
     if (!subscriber) return NextResponse.json({ success: true });
 
-    const confirmUrl = new URL("/api/newsletter/confirm", SITE_URL);
+    const siteUrl = new URL(request.url).origin;
+    const confirmUrl = new URL("/api/newsletter/confirm", siteUrl);
     confirmUrl.searchParams.set("token", confirmationToken);
-    const unsubscribeUrl = new URL("/api/newsletter/unsubscribe", SITE_URL);
+    const unsubscribeUrl = new URL("/api/newsletter/unsubscribe", siteUrl);
     unsubscribeUrl.searchParams.set("token", unsubscribeToken);
 
     const resend = new Resend(process.env.RESEND_API_KEY);
