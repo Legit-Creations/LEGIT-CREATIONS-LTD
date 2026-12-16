@@ -17,6 +17,7 @@ export async function GET(request: Request) {
 
   try {
     const sql = newsletterDb();
+    const siteUrl = new URL(request.url).origin;
     await sql`
       UPDATE public.newsletter_subscribers
       SET status = 'unsubscribed',
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
     `;
 
     return new Response(
-      "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Unsubscribed</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>You're unsubscribed.</h1><p>This email address will no longer receive LGC newsletter updates.</p><a href=\"https://www.legitcreations.com.ng\">Return to LGC</a></body></html>",
+      "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Unsubscribed</title><body style=\"font-family:Arial,sans-serif;padding:48px;color:#201914\"><h1>You're unsubscribed.</h1><p>This email address will no longer receive LGC newsletter updates.</p><a href=\"" + siteUrl + "\">Return to LGC</a></body></html>",
       { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
     );
   } catch (error) {
