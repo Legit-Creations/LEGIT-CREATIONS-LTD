@@ -326,10 +326,10 @@ export default function TermsPage() {
         </div>
 
         <div className="space-y-9 text-[0.96rem] leading-8 text-[#40362F]">
-          {sections.map((section) => (
-            <section key={section.title} aria-labelledby={section.title}>
+          {sections.map((section, index) => (
+            <section key={section.title} aria-labelledby={`terms-section-${index}`}>
               <h2
-                id={section.title}
+                id={`terms-section-${index}`}
                 className="mb-3 font-[var(--font-alata)] text-xl font-normal leading-snug text-[#2A1006] sm:text-2xl"
               >
                 {section.title}
