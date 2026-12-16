@@ -40,30 +40,30 @@
   ],
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "framer-motion": "^12.26.2",
-    "lucide-react": "^0.562.0",
-    "next": "16.2.9",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "resend": "^6.20.0"
+    "@vercel/speed-insights": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.92.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resend": "^6.45.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "19.2.17",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.4",
     "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.9",
-    "tailwindcss": "^4",
-    "terser": "^5.48.0",
-    "typescript": "^5"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "^4.3.5",
+    "terser": "^5.51.4",
+    "typescript": "^6.0.3"
   },
   "allowScripts": {
     "es5-ext@0.10.64": true,
     "unrs-resolver@1.11.1": true
   },
   "overrides": {
-    "@types/react": "19.2.17"
+    "@types/react": "19.3.4"
   }
 }
