@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <title>Legit Creations LTD — Project Consultation &amp; Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #FDFBF7;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EFE8;
+      --ink: #201914;
+      --ink-soft: #5E5148;
+      --muted: #887C72;
+      --line: rgba(42, 16, 6, .14);
+      --line-light: rgba(255, 255, 255, .16);
+      --brown: #2A1006;
+      --brown-deep: #1B0C07;
+      --bronze: #D98A41;
+      --bronze-light: #E8B47D;
+      --font-display: "Alata", sans-serif;
+      --font-body: "Inter", sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    ::selection { color: var(--brown); background: rgba(217, 138, 65, .28); }
+
+    /* Project consultation */
+    .consultation-band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(64px, 8vw, 112px) 24px clamp(58px, 7vw, 92px);
+      background:
+        radial-gradient(ellipse at 8% 12%, rgba(217,138,65,.10), transparent 34%),
+        linear-gradient(180deg, #FDFBF7 0%, #F4EFE8 100%);
+    }
+    .consultation-band::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: min(52vw, 680px);
+      aspect-ratio: 1;
+      right: -24%;
+      top: -58%;
+      border: 1px solid rgba(42,16,6,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(42,16,6,.018), 0 0 0 84px rgba(42,16,6,.014), 0 0 0 126px rgba(42,16,6,.01);
+      pointer-events: none;
+    }
+    .consultation-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      width: min(100%, 1040px);
+      min-height: 540px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(42,16,6,.09);
+      box-shadow: 0 34px 90px rgba(42,16,6,.12), 0 4px 16px rgba(42,16,6,.045);
+    }
+    .consultation-visual {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      padding: clamp(32px, 4.5vw, 58px);
+      overflow: hidden;
+      color: #FDFBF7;
+      background:
+        radial-gradient(ellipse at 78% 78%, rgba(217,138,65,.22), transparent 35%),
+        linear-gradient(145deg, #35180C 0%, #2A1006 54%, #1B0C07 100%);
+    }
+    .consultation-visual::before,
+    .consultation-visual::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(232,180,125,.25);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .consultation-visual::before {
+      width: 440px;
+      height: 440px;
+      right: -190px;
+      bottom: -145px;
+      box-shadow: 0 0 0 26px rgba(232,180,125,.035), 0 0 0 58px rgba(232,180,125,.025), 0 0 0 92px rgba(232,180,125,.018);
+    }
+    .consultation-visual::after {
+      width: 230px;
+      height: 230px;
+      right: -84px;
+      bottom: -42px;
+      border-color: rgba(232,180,125,.36);
+    }
+    .visual-index {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(253,251,247,.64);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .visual-index::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--bronze);
+    }
+    .consultation-visual h1 {
+      max-width: 10ch;
+      margin: auto 0;
+      padding: 54px 0;
+      color: #FDFBF7;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.8vw, 4.25rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+    .visual-rule {
+      width: 54px;
+      height: 2px;
+      background: var(--bronze);
+    }
+    .consultation-form-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(34px, 5vw, 66px);
+      background: var(--surface);
+    }
+    .form-intro {
+      max-width: 34ch;
+      margin: 0 0 34px;
+      color: var(--ink-soft);
+      font-size: .96rem;
+      line-height: 1.7;
+    }
+    .field { margin-bottom: 22px; }
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: .73rem;
+      font-weight: 600;
+      letter-spacing: .015em;
+    }
+    .field input,
+    .field textarea {
+      display: block;
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 0 11px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      font-size: .86rem;
+      transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: #A69B91; opacity: 1; }
+    .field input:focus,
+    .field textarea:focus {
+      border-bottom-color: var(--bronze);
+      box-shadow: 0 1px 0 var(--bronze);
+    }
+    .field textarea { min-height: 72px; resize: vertical; }
+    .submit-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 8px;
+      padding: 0 20px;
+      color: #fff;
+      background: var(--brown);
+      border: 1px solid var(--brown);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      transition: color .3s var(--ease), background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+    }
+    .submit-btn::after {
+      content: "↗";
+      color: var(--bronze-light);
+      font-size: 1.1rem;
+      transition: transform .3s var(--ease);
+    }
+    .submit-btn:hover {
+      color: var(--brown);
+      background: var(--bronze-light);
+      border-color: var(--bronze-light);
+      transform: translateY(-2px);
+    }
+    .submit-btn:hover::after { color: var(--brown); transform: translate(2px, -2px); }
+
+    /* Brand statement */
+    .statement-band {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      min-height: clamp(230px, 27vw, 350px);
+      padding: 72px 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 115%, rgba(217,138,65,.19), transparent 52%),
+        linear-gradient(135deg, #35180C, #2A1006 58%, #1B0C07);
+    }
+    .statement-band::before,
+    .statement-band::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 520px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(232,180,125,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .statement-band::before { left: -360px; top: -300px; box-shadow: 0 0 0 36px rgba(232,180,125,.025), 0 0 0 72px rgba(232,180,125,.018); }
+    .statement-band::after { right: -380px; bottom: -390px; }
+    .statement-heading {
+      max-width: 1050px;
+      margin: 0;
+      color: #FDFBF7;
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.2vw, 5.7rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+    .statement-heading em {
+      color: var(--bronze-light);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -.055em;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      padding: 76px 28px 26px;
+      color: #FDFBF7;
+      background: #160B07;
+    }
+    .footer-inner { width: min(100%, 1180px); margin: 0 auto; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.35fr .9fr;
+      gap: clamp(28px, 5vw, 76px);
+      align-items: start;
+      padding-bottom: 62px;
+    }
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .footer-nav a {
+      display: inline-block;
+      width: fit-content;
+      color: rgba(253,251,247,.78);
+      text-decoration: none;
+      font-size: .82rem;
+      transition: color .25s var(--ease), transform .25s var(--ease);
+    }
+    .footer-nav a:hover { color: var(--bronze-light); transform: translateX(3px); }
+    .newsletter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .newsletter-title {
+      margin: 0 0 18px;
+      color: #FDFBF7;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+    .newsletter-form {
+      display: flex;
+      width: min(100%, 360px);
+      min-height: 52px;
+      overflow: hidden;
+      border: 1px solid rgba(232,180,125,.38);
+      background: #FDFBF7;
+    }
+    .newsletter-form input {
+      flex: 1;
+      width: 0;
+      min-width: 0;
+      padding: 0 15px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      outline: none;
+      font-size: .78rem;
+    }
+    .newsletter-form input::placeholder { color: #8F847A; opacity: 1; }
+    .newsletter-form button {
+      flex: 0 0 auto;
+      padding: 0 17px;
+      color: #FDFBF7;
+      background: var(--brown);
+      border: 0;
+      border-left: 1px solid rgba(42,16,6,.18);
+      cursor: pointer;
+      font-size: .76rem;
+      font-weight: 600;
+      transition: color .25s var(--ease), background .25s var(--ease);
+    }
+    .newsletter-form button:hover { color: var(--brown); background: var(--bronze-light); }
+    .footer-contact-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 30px;
+    }
+    .footer-phone {
+      color: #FDFBF7;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.015em;
+    }
+    .footer-email {
+      color: rgba(253,251,247,.58);
+      text-decoration: none;
+      font-size: .78rem;
+      border-bottom: 1px solid rgba(232,180,125,.32);
+      padding-bottom: 3px;
+      transition: color .25s var(--ease);
+    }
+    .footer-email:hover { color: var(--bronze-light); }
+    .office-col {
+      color: rgba(253,251,247,.58);
+      text-align: right;
+      font-size: .78rem;
+    }
+    .office-address {
+      margin: 0 0 13px;
+      color: rgba(253,251,247,.9);
+      line-height: 1.7;
+    }
+    .office-hours { margin: 0 0 24px; font-size: .74rem; }
+    .social-row { display: flex; justify-content: flex-end; gap: 9px; align-items: center; }
+    .social-row a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      color: rgba(253,251,247,.84);
+      border: 1px solid rgba(253,251,247,.25);
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: .65rem;
+      font-weight: 700;
+      transition: color .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+    }
+    .social-row a:hover {
+      color: var(--brown);
+      background: var(--bronze-light);
+      border-color: var(--bronze-light);
+      transform: translateY(-3px);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(253,251,247,.14);
+      color: rgba(253,251,247,.48);
+      font-size: .7rem;
+    }
+    .footer-brand-mark { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: rgba(253,251,247,.76); font-weight: 500; }
+    .footer-brand-mark span:first-child { color: #FDFBF7; font-family: var(--font-display); font-size: .9rem; }
+    .footer-bottom > div:last-child { color: var(--bronze-light); letter-spacing: .025em; }
+
+    @media (max-width: 760px) {
+      .consultation-band { padding: 42px 16px 54px; }
+      .consultation-card { grid-template-columns: 1fr; }
+      .consultation-visual { min-height: 270px; padding: 30px; }
+      .consultation-visual h1 { max-width: 12ch; margin: 46px 0 36px; padding: 0; font-size: clamp(2.6rem, 11vw, 3.7rem); }
+      .consultation-form-wrap { padding: 34px 28px 38px; }
+      .form-intro { margin-bottom: 28px; }
+      .field { margin-bottom: 19px; }
+      .statement-band { min-height: 240px; padding: 58px 22px; }
+      .site-footer { padding: 54px 24px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 42px; padding-bottom: 42px; }
+      .footer-nav { align-items: center; text-align: center; }
+      .newsletter-col { order: -1; }
+      .office-col { text-align: center; }
+      .social-row { justify-content: center; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 10px; }
+      .footer-brand-mark { justify-content: center; }
+    }
+    @media (max-width: 380px) {
+      .consultation-form-wrap { padding-inline: 22px; }
+      .newsletter-form button { padding-inline: 12px; }
+      .footer-brand-mark { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="consultation-band" aria-label="Project Inquiry">
+    <div class="consultation-card">
+      <div class="consultation-visual">
+        <div class="visual-index" aria-hidden="true">LEGIT CREATIONS LTD</div>
+        <h1>Tell us about your project &amp; systems</h1>
+        <div class="visual-rule" aria-hidden="true"></div>
+      </div>
+
+      <div class="consultation-form-wrap">
+        <p class="form-intro">What you’re building, and we’ll guide you to the best options</p>
+
+        <form action="/api/inquiry" method="post">
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" placeholder="Marvis Ayewumi" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="client@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">Your Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+234 (0) 800 000 0000" />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your software, commerce, or system goals..."></textarea>
+          </div>
+
+          <button class="submit-btn" type="submit">Get My Options</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement-band" aria-label="Brand Statement">
+    <h2 class="statement-heading">Let’s build your <em>digital</em> infrastructure</h2>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <nav aria-label="Footer Navigation">
+          <ul class="footer-nav">
+            <li><a href="/services">Services</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/industries">Industries We Serve</a></li>
+            <li><a href="/contact">Contacts</a></li>
+            <li><a href="/terms">Terms and Conditions</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+          </ul>
+        </nav>
+
+        <div class="newsletter-col">
+          <p class="newsletter-title">Get product &amp; tech updates</p>
+          <form class="newsletter-form" action="/api/subscribe" method="post">
+            <label for="newsletter-email" style="position:absolute;left:-9999px;">Email address</label>
+            <input id="newsletter-email" name="email" type="email" placeholder="email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+
+          <div class="footer-contact-lines">
+            <a class="footer-phone" href="tel:+2348152337246">+234 (0) 815 233 7246</a>
+            <a class="footer-email" href="mailto:legitcre@legitcreations.com.ng">legitcre@legitcreations.com.ng</a>
+          </div>
+        </div>
+
+        <div class="office-col">
+          <p class="office-address">
+            LEGIT CREATIONS LTD (RC 9721319)<br />
+            Kiagbodo, Delta State, Nigeria
+          </p>
+          <p class="office-hours">Mon–Fri · 9:00 AM–6:00 PM WAT</p>
+
+          <div class="social-row" aria-label="Social Links">
+            <a href="https://t.me/legitcreationsltd" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a>
+            <a href="https://github.com/Legit-Creations/LEGIT-CREATIONS-LTD" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+            <a href="https://legitcreations.com.ng" target="_blank" rel="noopener noreferrer" aria-label="Website">LC</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand-mark">
+          <span>Legit Creations</span>
+          <span>&copy; 2026 LEGIT CREATIONS LTD. All rights reserved.</span>
+        </div>
+        <div>Performance is the Product</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
