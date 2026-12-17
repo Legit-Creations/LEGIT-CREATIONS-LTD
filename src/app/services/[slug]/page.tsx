@@ -89,6 +89,76 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\\\u003c");
 
+  if (service.slug === "digital-product-engineering") {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
+        <main className="overflow-hidden bg-[#F7F8FC] text-[#101321]">
+          <nav aria-label="Breadcrumb" className="mx-auto flex w-full max-w-[1440px] items-center gap-2 px-6 pb-7 pt-8 text-[10px] font-semibold uppercase tracking-[0.18em] text-black/50 sm:px-10 lg:px-16">
+            <Link href="/services" className="hover:text-[#E32636]">Services</Link><ChevronRight aria-hidden="true" className="h-3 w-3" /><span aria-current="page" className="text-black">Digital Product Engineering</span>
+          </nav>
+          <section className="relative isolate flex min-h-[690px] w-full items-center overflow-hidden bg-[linear-gradient(118deg,#10172E_0%,#172D61_43%,#39245D_72%,#171322_100%)] text-white sm:min-h-[760px]">
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_90%,rgba(255,67,100,0.52),transparent_38%),radial-gradient(ellipse_at_82%_12%,rgba(61,130,255,0.58),transparent_40%),radial-gradient(ellipse_at_58%_68%,rgba(133,91,255,0.24),transparent_42%)]" />
+            <div aria-hidden="true" className="absolute -right-32 top-12 h-[34rem] w-[34rem] rounded-full border border-white/10 motion-safe:animate-[spin_70s_linear_infinite] sm:h-[48rem] sm:w-[48rem]" />
+            <div aria-hidden="true" className="absolute -right-16 top-28 h-[27rem] w-[27rem] rounded-full border border-[#E32636]/30 motion-safe:animate-[spin_55s_linear_infinite_reverse] sm:h-[39rem] sm:w-[39rem]" />
+            <div aria-hidden="true" className="absolute right-[12%] top-[24%] h-40 w-40 rounded-full bg-[#235BDC]/30 blur-3xl sm:h-64 sm:w-64" />
+            <div aria-hidden="true" className="absolute bottom-[10%] left-[22%] h-36 w-36 rounded-full bg-[#E32636]/25 blur-3xl sm:h-56 sm:w-56" />
+            <div className="relative mx-auto w-full max-w-[1440px] px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
+              <p className="mb-9 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/65 sm:text-xs"><span className="h-2 w-2 rounded-full bg-[#E32636]" />01 / Design, engineering & delivery</p>
+              <h1 className="max-w-6xl font-brand text-[clamp(3.6rem,10.5vw,10rem)] leading-[0.88] tracking-[-0.075em]">Ideas into<span className="block text-[#F5F7FA]"><span className="text-[#E32636]"> digital</span> products.</span></h1>
+              <p className="mt-7 max-w-3xl font-brand text-xl leading-snug text-white/85 sm:text-2xl">{service.outcomeHeadline}</p>
+              <div className="mt-12 grid gap-8 border-t border-white/20 pt-7 md:grid-cols-[1fr_auto] md:items-end">
+                <p className="max-w-2xl text-base leading-[1.8] text-white/70 sm:text-lg">{service.summary}</p>
+                <Link href={SERVICE_CONTACT.href + "?service=" + service.slug} className="group inline-flex w-fit items-center gap-4 border-b border-[#E32636] pb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-[#E32636]">Build with us<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+              </div>
+              <p className="mt-20 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">{BRAND.legalName}<span className="mx-2 text-[#E32636]">/</span>Efficiency is the product.</p>
+            </div>
+          </section>
+          <section className="relative w-full overflow-hidden bg-[linear-gradient(135deg,#FBFCFF_0%,#F1F4FB_52%,#FFF5F6_100%)] py-24 sm:py-32 lg:py-40">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-16 h-80 w-80 rounded-full bg-[#FF6F8D]/14 blur-[100px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#6C83F6]/16 blur-[110px]" />
+            <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-16">
+              <div><p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E32636]">02 / The opportunity</p><h2 className="font-brand text-[clamp(2.8rem,6vw,6.2rem)] leading-[0.96] tracking-[-0.065em]">Good ideas deserve <span className="bg-gradient-to-r from-[#315FE8] via-[#7658D6] to-[#E24C78] bg-clip-text text-transparent">better execution.</span></h2></div>
+              <div className="flex flex-col justify-end"><p className="max-w-2xl text-xl leading-[1.55] tracking-[-0.025em] text-black/75 sm:text-2xl">A digital product should make something easier, clearer or more useful. We bring the thinking and the engineering together to turn business requirements into dependable digital experiences.</p>
+                <ul className="mt-12 space-y-7">{service.painPoints.map((point, index) => <li key={point} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-black/15 pt-5 text-sm leading-[1.75] text-black/70 sm:text-base"><span className="font-semibold tabular-nums text-[#235BDC]">0{index + 1}</span><span>{point}</span></li>)}</ul>
+              </div>
+            </div>
+          </section>
+          <section className="relative w-full overflow-hidden bg-[linear-gradient(125deg,#E9EFFB_0%,#F3F0FA_48%,#FCEEF1_100%)] py-24 sm:py-32 lg:py-40">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-[#8D7CF6]/20 blur-[100px]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -left-28 bottom-0 h-80 w-80 rounded-full bg-[#FF7891]/20 blur-[100px]" />
+            <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
+              <div className="mb-16 grid gap-8 lg:grid-cols-2 lg:items-end"><div><p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#235BDC]">03 / What we engineer</p><h2 className="max-w-3xl font-brand text-[clamp(2.8rem,6vw,6rem)] leading-[0.96] tracking-[-0.065em]">From first sketch to <span className="text-[#E32636]">real-world release.</span></h2></div><p className="max-w-xl text-base leading-[1.8] text-black/65 sm:text-lg">A connected process, not disconnected hand-offs. Each stage gives the next one a clearer direction.</p></div>
+              <div className="border-t border-black/20">{service.deliverables.map((item, index) => <article key={item.title} className="group grid gap-5 border-b border-black/20 py-8 transition-all duration-500 hover:bg-white/45 sm:py-10 md:grid-cols-[5rem_0.8fr_1.2fr] md:gap-8"><p className="font-brand text-2xl tracking-[-0.05em] text-[#235BDC]">0{index + 1}</p><h3 className="max-w-md font-brand text-2xl leading-tight tracking-[-0.04em] sm:text-3xl">{item.title}</h3><p className="max-w-2xl text-sm leading-[1.8] text-black/65 sm:text-base">{item.description}</p></article>)}</div>
+            </div>
+          </section>
+          <section className="relative w-full overflow-hidden bg-[linear-gradient(112deg,#244BC7_0%,#4257D5_38%,#7047C8_70%,#B43C83_100%)] py-24 text-white sm:py-32 lg:py-40">
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_10%_100%,rgba(102,220,255,0.22),transparent_38%),radial-gradient(ellipse_at_88%_10%,rgba(255,127,171,0.28),transparent_42%)]" />
+            <div aria-hidden="true" className="absolute -right-24 -top-36 h-[34rem] w-[34rem] rounded-full border border-white/25 shadow-[0_0_100px_rgba(190,180,255,0.2)] sm:h-[48rem] sm:w-[48rem]" />
+            <div className="relative mx-auto grid w-full max-w-[1440px] gap-14 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-16">
+              <div><p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white/65">04 / How we work</p><h2 className="font-brand text-[clamp(2.8rem,6vw,6rem)] leading-[0.96] tracking-[-0.065em]">Clarity at every <span className="bg-gradient-to-r from-[#C6D6FF] via-[#E6C9FF] to-[#FFC5D0] bg-clip-text text-transparent">stage.</span></h2></div>
+              <ol className="border-t border-white/30">{service.processSteps.map((step, index) => <li key={step.title} className="grid gap-3 border-b border-white/30 py-7 sm:grid-cols-[4rem_1fr] sm:gap-6 sm:py-8"><span className="text-sm font-semibold tabular-nums text-white/60">0{index + 1}</span><div><h3 className="font-brand text-2xl tracking-[-0.035em] sm:text-3xl">{step.title}</h3><p className="mt-3 max-w-2xl text-sm leading-[1.8] text-white/75 sm:text-base">{step.description}</p></div></li>)}</ol>
+            </div>
+          </section>
+          <section className="relative w-full overflow-hidden bg-[linear-gradient(135deg,#FBFCFF_0%,#F0F4FB_58%,#FFF5F6_100%)] py-24 sm:py-32 lg:py-36">
+            <div aria-hidden="true" className="pointer-events-none absolute right-0 top-10 h-72 w-72 rounded-full bg-[#7A8FF5]/15 blur-[90px]" />
+            <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-6 sm:px-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-16">
+              <div><p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E32636]">05 / Useful to know</p><h2 className="font-brand text-[clamp(2.8rem,5vw,5rem)] leading-[0.96] tracking-[-0.065em]">Questions, <span className="text-[#235BDC]">answered.</span></h2></div>
+              <div className="border-t border-black/20">{service.faqs.map((faq) => <details key={faq.question} className="group border-b border-black/20 py-6"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-brand text-lg leading-snug tracking-[-0.02em] sm:text-xl"><span>{faq.question}</span><span aria-hidden="true" className="text-2xl font-light text-[#E32636] transition-transform duration-300 group-open:rotate-45">+</span></summary><p className="max-w-3xl pt-5 pr-8 text-sm leading-[1.85] text-black/65 sm:text-base">{faq.answer}</p></details>)}</div>
+            </div>
+          </section>
+          <section className="relative w-full overflow-hidden bg-[linear-gradient(120deg,#10162C_0%,#171B38_48%,#27172F_100%)] py-24 text-white sm:py-32 lg:py-40">
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_88%_100%,rgba(69,119,255,0.48),transparent_44%),radial-gradient(ellipse_at_0%_0%,rgba(255,77,117,0.38),transparent_42%),radial-gradient(ellipse_at_52%_45%,rgba(139,91,231,0.16),transparent_50%)]" />
+            <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16"><p className="mb-8 text-[10px] font-bold uppercase tracking-[0.22em] text-white/55">06 / Start a conversation</p><h2 className="max-w-5xl font-brand text-[clamp(3.2rem,8vw,8rem)] leading-[0.9] tracking-[-0.07em]">Let’s make your next idea <span className="text-[#E32636]">work.</span></h2>
+              <div className="mt-14 flex flex-col gap-8 border-t border-white/20 pt-8 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/55">{BRAND.legalName}</p><a href={"mailto:" + SERVICE_CONTACT.email} className="mt-3 inline-block text-sm text-white/75 transition-colors hover:text-white">{SERVICE_CONTACT.email}</a></div><Link href={SERVICE_CONTACT.href + "?service=" + service.slug} className="group inline-flex w-fit items-center gap-4 border-b border-[#E32636] pb-3 text-sm font-semibold uppercase tracking-[0.15em] transition-colors hover:text-[#F4B7BE]">Discuss your project<ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link></div>
+            </div>
+          </section>
+        </main>
+      </>
+    );
+  }
+
+
   if (isCommerce) {
     return (
       <main className="commerce-page min-h-screen overflow-hidden bg-[#F5F6F8] text-[#111318]">
