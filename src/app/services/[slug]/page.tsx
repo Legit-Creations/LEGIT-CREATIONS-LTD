@@ -69,7 +69,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   if (!service) notFound();
 
   const isCommerce = service.slug === "commerce-solutions";
-  const isDigitalProductEngineering = service.slug === "digital-product-engineering";
   const pageUrl = toSiteUrl(`/services/${service.slug}`);
   const titleWords = service.title.split(" ");
   const finalTitleWord = titleWords.pop() ?? service.title;
