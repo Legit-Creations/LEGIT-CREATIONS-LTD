@@ -90,7 +90,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
 
   return (
-    <main className={isCommerce ? "min-h-screen bg-white text-black [&_*]:!text-black" : "min-h-screen bg-[#F1EEE9] text-[#290F05]"}>
+    <main className={isCommerce ? "commerce-page min-h-screen bg-[#F5F6F8] text-[#111318]" : "min-h-screen bg-[#F1EEE9] text-[#290F05]"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
@@ -127,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
-                className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] ${isCommerce ? "border border-black/20 bg-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5]" : "bg-[#290F05] text-[#F1EEE9] hover:bg-[#543426]"}`}
+                className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] ${isCommerce ? "border border-[#111318]/20 bg-[#DCE7FF] shadow-[0_12px_30px_rgba(17,19,24,0.12)] hover:bg-[#F5F6F8]" : "bg-[#290F05] text-[#F1EEE9] hover:bg-[#543426]"}`}
               >
                 Discuss your project
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
