@@ -68,6 +68,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   if (!service) notFound();
 
+  const isCommerce = service.slug === "commerce-solutions";
   const pageUrl = toSiteUrl(`/services/${service.slug}`);
   const titleWords = service.title.split(" ");
   const finalTitleWord = titleWords.pop() ?? service.title;
@@ -89,7 +90,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
 
   return (
-    <main className="min-h-screen bg-[#F1EEE9] text-[#290F05]">
+    <main className={isCommerce ? "min-h-screen bg-white text-black [&_*]:!text-black" : "min-h-screen bg-[#F1EEE9] text-[#290F05]"}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd }}
@@ -104,7 +105,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <span aria-current="page" className="text-[#634B3F]">{service.title}</span>
         </nav>
 
-        <header className="relative overflow-hidden rounded-[1.5rem] bg-[#EAE3DB] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+        <header className={`relative overflow-hidden rounded-[1.5rem] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20 ${isCommerce ? "bg-white shadow-[0_24px_60px_rgba(0,0,0,0.10)]" : "bg-[#EAE3DB]"}`}>
           <div aria-hidden="true" className="absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#B98255]/20 sm:h-96 sm:w-96" />
           <div className="relative max-w-4xl">
             <p className="mb-6 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#946C00] sm:text-xs">
@@ -126,7 +127,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href={`${SERVICE_CONTACT.href}?service=${service.slug}`}
-                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#290F05] px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F1EEE9] transition-colors hover:bg-[#543426] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41]"
+                className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D98A41] ${isCommerce ? "border border-black/20 bg-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] hover:bg-[#F5F5F5]" : "bg-[#290F05] text-[#F1EEE9] hover:bg-[#543426]"}`}
               >
                 Discuss your project
                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -151,7 +152,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {service.painPoints.map((point) => (
-                <li key={point} className="flex gap-3 rounded-xl border border-[#E0D6CC] bg-[#F7F4F0] p-5 text-[length:var(--type-body)] leading-[1.65] text-[#634B3F]">
+                <li key={point} className={`flex gap-3 rounded-xl border border-[#E0D6CC] p-5 text-[length:var(--type-body)] leading-[1.65] ${isCommerce ? "bg-white shadow-[0_18px_45px_rgba(0,0,0,0.09)]" : "bg-[#F7F4F0]"}`}>
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E9DED2] text-[#A76536]">
                     <Check aria-hidden="true" className="h-3 w-3" />
                   </span>
@@ -171,7 +172,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
           <div className="mt-9 grid gap-4 sm:grid-cols-2">
             {service.deliverables.map((item, index) => (
-              <article key={item.title} className="rounded-xl border border-[#E0D6CC] bg-[#F7F4F0] p-6 sm:p-7">
+              <article key={item.title} className={`rounded-xl border border-[#E0D6CC] p-6 sm:p-7 ${isCommerce ? "bg-white shadow-[0_18px_45px_rgba(0,0,0,0.09)] transition-shadow hover:shadow-[0_26px_60px_rgba(0,0,0,0.14)]" : "bg-[#F7F4F0]"}`}>
                 <p className="text-[10px] font-semibold tabular-nums tracking-[0.15em] text-[#A76536]">0{index + 1}</p>
                 <h3 className="mt-5 font-brand text-xl leading-snug text-[#290F05]">{item.title}</h3>
                 <p className="mt-3 text-[length:var(--type-body)] leading-[1.75] text-[#765D50]">{item.description}</p>
@@ -187,7 +188,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </h2>
           <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.processSteps.map((step, index) => (
-              <li key={step.title} className="rounded-xl border border-[#E0D6CC] bg-[#EAE3DB] p-5 sm:p-6">
+              <li key={step.title} className={`rounded-xl border border-[#E0D6CC] p-5 sm:p-6 ${isCommerce ? "bg-white shadow-[0_18px_45px_rgba(0,0,0,0.09)]" : "bg-[#EAE3DB]"}`}>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A76536]">Step 0{index + 1}</p>
                 <h3 className="mt-5 font-brand text-lg leading-snug text-[#290F05]">{step.title}</h3>
                 <p className="mt-3 text-[length:var(--type-body)] leading-[1.65] text-[#765D50]">{step.description}</p>
@@ -197,7 +198,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </section>
 
         <section aria-label="Company information" className="border-b border-[#D8CBBF] py-8">
-          <div className="flex flex-col gap-3 rounded-xl border border-[#D8CBBF] bg-[#EAE3DB] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className={`flex flex-col gap-3 rounded-xl border border-[#D8CBBF] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7 ${isCommerce ? "bg-white shadow-[0_18px_45px_rgba(0,0,0,0.09)]" : "bg-[#EAE3DB]"}`}>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#44291D]">{SERVICE_CONTACT.companyName}</p>
               {SERVICE_CONTACT.registrationNumber ? (
