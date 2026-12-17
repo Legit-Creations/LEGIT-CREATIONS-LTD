@@ -87,7 +87,106 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     url: pageUrl,
   };
 
-  const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
+  const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\\\u003c");
+
+  if (isCommerce) {
+    return (
+      <main className="commerce-page min-h-screen overflow-hidden bg-[#F5F6F8] text-[#111318]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
+        <nav aria-label="Breadcrumb" className="mx-auto flex max-w-[1440px] items-center gap-2 px-5 py-5 text-[11px] uppercase tracking-[0.14em] text-[#111318]/55 sm:px-10">
+          <Link href="/services" className="hover:text-[#111318]">Services</Link>
+          <ChevronRight aria-hidden="true" className="h-3 w-3" />
+          <span aria-current="page">Commerce Solutions</span>
+        </nav>
+
+        <section className="relative isolate min-h-[690px] overflow-hidden bg-[#F5F6F8] px-5 pb-20 pt-14 sm:px-10 sm:pt-20 lg:min-h-[760px] lg:px-16">
+          <div aria-hidden="true" className="absolute -right-40 top-0 -z-10 h-[620px] w-[620px] rounded-full bg-[#DCE7FF] blur-[2px]" />
+          <div aria-hidden="true" className="absolute right-[9%] top-[16%] -z-10 h-[420px] w-[420px] rounded-full border border-[#111318]/10" />
+          <div className="mx-auto grid max-w-[1440px] items-center gap-14 lg:grid-cols-[0.92fr_1.08fr]">
+            <div className="relative z-10 max-w-2xl">
+              <p className="mb-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111318]/60">LGC / Commerce infrastructure</p>
+              <h1 className="font-brand text-[clamp(3.4rem,7.8vw,7.8rem)] leading-[0.92] tracking-[-0.075em]">Commerce that <span className="block">moves <span className="underline decoration-[#DCE7FF] decoration-[0.18em] underline-offset-[0.12em]">business.</span></span></h1>
+              <p className="mt-8 max-w-xl text-lg leading-[1.7] text-[#111318]/70 sm:text-xl">{service.summary}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <Link href={`${SERVICE_CONTACT.href}?service=${service.slug}`} className="group inline-flex min-h-14 items-center gap-4 rounded-full bg-[#111318] px-7 text-sm font-semibold text-[#F5F6F8] transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111318]">Build your commerce system <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+                <Link href="#commerce-capabilities" className="text-sm font-semibold underline decoration-[#111318]/30 underline-offset-4 hover:decoration-[#111318]">Explore capabilities</Link>
+              </div>
+              <p className="mt-12 text-xs uppercase tracking-[0.16em] text-[#111318]/45">Strategy · Storefront · Conversion · Operations</p>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[720px]">
+              <div className="relative overflow-hidden rounded-[2rem] bg-[#DCE7FF] p-3 shadow-[0_40px_100px_rgba(17,19,24,0.16)] sm:p-5">
+                <div className="overflow-hidden rounded-[1.4rem] bg-[#F5F6F8]">
+                  <div className="flex items-center justify-between border-b border-[#111318]/10 px-5 py-4">
+                    <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#111318]"/><span className="text-xs font-bold tracking-tight">MERCHANT / OVERVIEW</span></div>
+                    <span className="text-[10px] uppercase tracking-[0.12em] text-[#111318]/45">Live workspace</span>
+                  </div>
+                  <div className="grid grid-cols-[1fr_auto] gap-4 p-5 sm:p-7">
+                    <div><p className="text-xs text-[#111318]/55">Total sales</p><p className="mt-2 text-4xl font-semibold tracking-[-0.06em] sm:text-5xl">₦8.42m</p><p className="mt-2 text-xs text-[#111318]/55">Illustrative storefront dashboard</p></div>
+                    <div className="self-start rounded-full bg-[#DCE7FF] px-3 py-2 text-[10px] font-semibold">+18.6%</div>
+                  </div>
+                  <div className="px-5 pb-6 sm:px-7">
+                    <div className="flex h-36 items-end gap-2 border-b border-[#111318]/10 pb-2 sm:h-48">{[34,48,42,62,55,78,66,92,73,100,83,96].map((h,i)=><div key={i} className="flex-1 rounded-t-md bg-[#111318]" style={{height:`${h}%`,opacity:0.28+(i/12)*0.65}} />)}</div>
+                    <div className="mt-5 grid grid-cols-3 gap-3">
+                      <div><p className="text-[10px] uppercase text-[#111318]/45">Orders</p><p className="mt-1 text-xl font-semibold">1,284</p></div>
+                      <div><p className="text-[10px] uppercase text-[#111318]/45">Conversion</p><p className="mt-1 text-xl font-semibold">3.8%</p></div>
+                      <div><p className="text-[10px] uppercase text-[#111318]/45">AOV</p><p className="mt-1 text-xl font-semibold">₦6.5k</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -bottom-7 -left-3 rounded-2xl bg-[#111318] px-5 py-4 text-[#F5F6F8] shadow-xl sm:-left-8"><p className="text-[10px] uppercase tracking-[0.14em] text-[#F5F6F8]/55">Designed around</p><p className="mt-1 text-lg font-semibold">More than a storefront.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#111318] px-5 py-20 text-[#F5F6F8] sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div><p className="text-[11px] uppercase tracking-[0.2em] text-[#DCE7FF]/65">Commerce, connected</p><h2 className="mt-6 max-w-xl font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-6xl">Your store is only one part of the system.</h2></div>
+            <div className="grid gap-8 sm:grid-cols-2">
+              {service.painPoints.slice(0,4).map((point,i)=><div key={point} className="border-t border-[#F5F6F8]/20 pt-5"><p className="text-xs text-[#DCE7FF]/60">0{i+1}</p><p className="mt-4 text-lg leading-relaxed text-[#F5F6F8]/85">{point}</p></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="commerce-capabilities" className="px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111318]/50">The commerce stack</p>
+            <h2 className="mt-5 max-w-3xl font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-6xl">Everything your customers touch. Everything your team runs.</h2>
+            <div className="mt-16 divide-y divide-[#111318]/15 border-y border-[#111318]/15">
+              {service.deliverables.map((item,index)=><article key={item.title} className="grid gap-4 py-8 sm:grid-cols-[100px_0.8fr_1.2fr] sm:items-start sm:py-10"><p className="text-sm text-[#111318]/40">0{index+1} /</p><h3 className="font-brand text-2xl leading-tight tracking-[-0.035em] sm:text-3xl">{item.title}</h3><p className="max-w-2xl text-base leading-[1.75] text-[#111318]/65">{item.description}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#DCE7FF] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+            <div><p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111318]/55">Built to convert</p><h2 className="mt-5 max-w-2xl font-brand text-4xl leading-[1.02] tracking-[-0.055em] sm:text-6xl">A smoother path from discovery to checkout.</h2><p className="mt-7 max-w-xl text-lg leading-[1.7] text-[#111318]/70">We shape the shopping journey around clarity, speed and trust—so customers can find what they need and complete their purchase without friction.</p></div>
+            <div className="relative border-y border-[#111318]/20 py-7">
+              {["Discover products","Understand the offer","Choose with confidence","Checkout and return"].map((item,i)=><div key={item} className="flex items-center justify-between gap-4 border-b border-[#111318]/15 py-5 last:border-0"><div className="flex items-center gap-5"><span className="text-xs text-[#111318]/45">0{i+1}</span><span className="text-lg font-medium sm:text-xl">{item}</span></div><ArrowRight className="h-5 w-5" /></div>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-[11px] uppercase tracking-[0.2em] text-[#111318]/50">How we work</p><h2 className="mt-5 font-brand text-4xl leading-tight tracking-[-0.05em] sm:text-5xl">From business need to a better way to sell.</h2></div><div className="divide-y divide-[#111318]/15 border-y border-[#111318]/15">{service.processSteps.map((step,i)=><div key={step.title} className="grid gap-3 py-6 sm:grid-cols-[70px_0.7fr_1.3fr]"><span className="text-xs text-[#111318]/45">0{i+1}</span><h3 className="text-lg font-semibold">{step.title}</h3><p className="leading-relaxed text-[#111318]/65">{step.description}</p></div>)}</div></div>
+          </div>
+        </section>
+
+        <section className="bg-[#111318] px-5 py-20 text-[#F5F6F8] sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[1fr_0.8fr]">
+            <div><p className="text-[11px] uppercase tracking-[0.2em] text-[#DCE7FF]/60">Questions, answered</p><h2 className="mt-5 font-brand text-4xl leading-tight tracking-[-0.05em] sm:text-5xl">Before we build your next commerce system.</h2></div>
+            <div className="divide-y divide-[#F5F6F8]/20 border-y border-[#F5F6F8]/20">{service.faqs.map((faq)=><details key={faq.question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-medium marker:content-none">{faq.question}<span className="text-2xl font-light text-[#DCE7FF] transition-transform group-open:rotate-45">+</span></summary><p className="max-w-2xl pt-4 leading-[1.75] text-[#F5F6F8]/65">{faq.answer}</p></details>)}</div>
+          </div>
+        </section>
+
+        <section className="bg-[#DCE7FF] px-5 py-24 sm:px-10 lg:px-16 lg:py-32">
+          <div className="mx-auto max-w-[1440px]"><p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111318]/55">{BRAND.legalName} / Commerce Solutions</p><h2 className="mt-7 max-w-5xl font-brand text-[clamp(3rem,8vw,7.5rem)] leading-[0.94] tracking-[-0.07em]">Ready to make commerce work harder?</h2><div className="mt-10 flex flex-wrap items-center gap-6"><Link href={`${SERVICE_CONTACT.href}?service=${service.slug}`} className="group inline-flex min-h-14 items-center gap-4 rounded-full bg-[#111318] px-7 text-sm font-semibold text-[#F5F6F8] transition-transform hover:-translate-y-1">Talk to our team <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link><a href={`mailto:${SERVICE_CONTACT.email}`} className="text-sm font-medium underline underline-offset-4">{SERVICE_CONTACT.email}</a></div></div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className={isCommerce ? "commerce-page min-h-screen bg-[#F5F6F8] text-[#111318]" : "min-h-screen bg-[#F1EEE9] text-[#290F05]"}>
