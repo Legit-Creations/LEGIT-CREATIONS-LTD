@@ -87,7 +87,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     url: pageUrl,
   };
 
-  const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\\\u003c");
+  const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\u003c");
 
   if (service.slug === "intelligent-systems-automation") {
     return (
