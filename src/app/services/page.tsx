@@ -1,119 +1,123 @@
 import Link from "next/link";
-import { ArrowRight, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { SERVICES, SERVICE_CONTACT } from "@/data/services";
+
+const serviceLayouts = [
+  "lg:col-span-7 lg:min-h-[420px]",
+  "lg:col-span-5 lg:min-h-[420px]",
+  "lg:col-span-12 lg:min-h-[300px] lg:flex-row lg:items-end",
+];
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#FAF8F5] text-[#140B07]">
-      <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:px-12">
-        {/* Editorial Hero — clean, open, zero decorative lines */}
-        <header className="max-w-4xl">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-[#9A5A2A]">
-            Legit Creations
-          </p>
-          <h1 className="font-brand text-[clamp(2.8rem,6.8vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em] text-[#140B07]">
-            Built to work.
-            <span className="block">
-              <span className="font-[Georgia,Times_New_Roman,serif] font-normal italic">
-                Designed to
-              </span>{" "}
-              <span className="text-[#C87533]">scale.</span>
-            </span>
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-[#59463C]">
-            Digital products, commerce platforms, and automated systems engineered
-            around real business goals.
-          </p>
-          <Link
-            href={SERVICE_CONTACT.href}
-            className="group mt-9 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#140B07] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:bg-[#3A2318] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C87533]"
-          >
-            Get a quote
-            <ArrowRight
-              aria-hidden="true"
-              className="h-4 w-4 transition-transform group-hover:translate-x-1"
-            />
-          </Link>
+    <main className="min-h-screen bg-[#FAF8F5] text-[#171310]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-16 sm:px-8 sm:pb-32 sm:pt-24 lg:px-14 lg:pt-28">
+        <header className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(240px,360px)] lg:items-end lg:gap-16">
+          <div>
+            <p className="mb-8 text-[11px] font-bold uppercase tracking-[0.22em] text-[#A65E2E]">
+              Legit Creations <span className="mx-2 text-[#C8BDB4]">/</span> What we do
+            </p>
+            <h1 className="max-w-[980px] font-brand text-[clamp(3.5rem,8.2vw,8rem)] font-medium leading-[0.94] tracking-[-0.065em] text-[#171310]">
+              Good technology.
+              <span className="block font-[Georgia,Times_New_Roman,serif] font-normal italic tracking-[-0.06em] text-[#A65E2E]">
+                Better business.
+              </span>
+            </h1>
+          </div>
+          <div className="max-w-sm pb-2 lg:justify-self-end">
+            <p className="text-lg leading-8 text-[#65584F] sm:text-xl sm:leading-9">
+              We design, build and connect digital systems that help businesses
+              work better and move forward.
+            </p>
+            <Link
+              href={SERVICE_CONTACT.href}
+              className="group mt-7 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[#171310] transition-colors hover:text-[#A65E2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A65E2E]"
+            >
+              Start a project
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#171310] text-white transition-transform group-hover:translate-x-1">
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+            </Link>
+          </div>
         </header>
 
-        {/* Services Grid — luminous white cards, no borders or harsh lines */}
-        <section
-          aria-labelledby="services-list-heading"
-          className="mt-20 sm:mt-24"
-        >
-          <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <h2
-              id="services-list-heading"
-              className="font-brand text-3xl font-medium tracking-[-0.03em] text-[#140B07] sm:text-4xl"
-            >
-              Services
-            </h2>
-            <p className="text-sm font-medium text-[#705B50]">
-              Three core disciplines. One focused partner.
+        <section aria-labelledby="services-heading" className="mt-24 sm:mt-32 lg:mt-40">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#A65E2E]">
+                Our capabilities
+              </p>
+              <h2
+                id="services-heading"
+                className="font-brand text-3xl font-medium tracking-[-0.045em] sm:text-4xl"
+              >
+                Three ways we create value.
+              </h2>
+            </div>
+            <p className="max-w-xs text-sm leading-6 text-[#76685E] sm:text-right">
+              Focused expertise, shaped around the work your business needs done.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            {SERVICES.map((service) => (
+          <div className="grid gap-5 lg:grid-cols-12">
+            {SERVICES.map((service, index) => (
               <article
                 key={service.slug}
-                className="group flex min-h-full flex-col rounded-2xl bg-white p-8 shadow-[0_4px_24px_rgba(20,11,7,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_38px_rgba(20,11,7,0.08)]"
+                className={`group flex flex-col justify-between gap-12 rounded-[22px] bg-white p-7 shadow-[0_8px_40px_rgba(37,25,17,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_54px_rgba(37,25,17,0.09)] sm:p-10 lg:p-12 ${serviceLayouts[index] ?? "lg:col-span-12"}`}
               >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-bold tabular-nums tracking-[0.16em] text-[#C87533]">
+                <div className="flex items-center justify-between gap-6">
+                  <span className="font-[Georgia,Times_New_Roman,serif] text-2xl italic text-[#B46A38]">
                     {service.number}
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C776B]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#918278]">
                     {service.eyebrow}
                   </span>
                 </div>
 
-                <h3 className="mt-10 font-brand text-2xl font-medium leading-tight tracking-[-0.025em] text-[#140B07]">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm font-semibold leading-6 text-[#8C5229]">
-                  {service.outcomeHeadline}
-                </p>
-                <p className="mt-4 flex-1 text-[15px] leading-7 text-[#5E4A40]">
-                  {service.summary}
-                </p>
-
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="mt-10 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#140B07] transition-colors group-hover:text-[#C87533] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C87533]"
-                  aria-label={`Explore ${service.title}`}
-                >
-                  View details
-                  <MoveUpRight
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
+                <div className={index === 2 ? "grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-end lg:gap-16" : "max-w-xl"}>
+                  <div>
+                    <h3 className="max-w-[620px] font-brand text-[clamp(2rem,3.5vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.05em] text-[#171310]">
+                      {service.title}
+                    </h3>
+                  </div>
+                  <div className={index === 2 ? "max-w-2xl" : "mt-5"}>
+                    <p className="text-base leading-7 text-[#65584F] sm:text-[17px] sm:leading-8">
+                      {service.summary}
+                    </p>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      aria-label={`Explore ${service.title}`}
+                      className="mt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.13em] text-[#171310] transition-colors hover:text-[#A65E2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A65E2E]"
+                    >
+                      Explore service
+                      <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </Link>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
         </section>
 
-        {/* High-Contrast Dark CTA Band — clean editorial anchor */}
-        <section className="mt-20 sm:mt-24">
-          <div className="flex flex-col gap-8 rounded-2xl bg-[#140B07] p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-12">
-            <div className="max-w-xl">
-              <h2 className="font-brand text-3xl font-medium leading-tight tracking-[-0.03em] sm:text-4xl">
-                Ready to build?
+        <section className="mt-24 sm:mt-32">
+          <div className="overflow-hidden rounded-[24px] bg-[#171310] px-7 py-12 text-white sm:px-12 sm:py-16 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:px-16">
+            <div className="max-w-2xl">
+              <p className="mb-5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#D99A68]">
+                The next step
+              </p>
+              <h2 className="font-brand text-[clamp(2.5rem,5vw,4.8rem)] font-medium leading-[1] tracking-[-0.055em]">
+                Have a business challenge worth solving?
               </h2>
-              <p className="mt-3 text-base leading-7 text-[#D4C7BE]">
-                Share your scope and timeline. We will respond with a clear plan.
+              <p className="mt-6 max-w-lg text-base leading-7 text-[#D1C7C0]">
+                Tell us what needs to work better. We’ll help define a practical way forward.
               </p>
             </div>
             <Link
               href={SERVICE_CONTACT.href}
-              className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#140B07] transition-all hover:bg-[#F3EAE2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C87533]"
+              className="group mt-9 inline-flex min-h-12 shrink-0 items-center justify-center gap-4 rounded-full bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-[#171310] transition-colors hover:bg-[#F0E7DF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D99A68] lg:mt-0"
             >
-              {SERVICE_CONTACT.href === "/contact" ? "Get a quote" : "Contact us"}
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-              />
+              Talk to our team
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </section>
