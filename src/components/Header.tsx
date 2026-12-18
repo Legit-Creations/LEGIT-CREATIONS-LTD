@@ -304,8 +304,7 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      style={{ marginBottom: 'calc(-1 * var(--lgc-header-height, 113px))' }}
-      className={`sticky top-0 z-50 w-full bg-[#E9E9E9]/72 pt-[env(safe-area-inset-top)] backdrop-blur-xl [-webkit-backdrop-filter:blur(20px)_saturate(155%)] supports-[backdrop-filter]:bg-[#E9E9E9]/72 transition-[box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isScrolled ? "shadow-[0_10px_30px_rgba(41,15,5,0.16)]" : "shadow-none"}` }
+      className={`-mb-[var(--lgc-header-height,113px)] sticky top-0 z-50 w-full bg-[#E9E9E9]/72 pt-[env(safe-area-inset-top)] backdrop-blur-xl [-webkit-backdrop-filter:blur(20px)_saturate(155%)] supports-[backdrop-filter]:bg-[#E9E9E9]/72 transition-[box-shadow,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isScrolled ? "shadow-[0_10px_30px_rgba(41,15,5,0.16)]" : "shadow-none"}` }
       data-scrolled={isScrolled ? 'true' : 'false'}
     >
       {/* Main header */}
