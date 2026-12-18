@@ -149,7 +149,7 @@ export default function FooterPage() {
               <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
                 <label
                   htmlFor="newsletter-email"
-                  style={{ position: 'absolute', left: '-9999px' }}
+                  className="sr-only"
                 >
                   Email address
                 </label>
@@ -163,7 +163,7 @@ export default function FooterPage() {
                   required
                   disabled={newsletterStatus === 'submitting'}
                 />
-                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
                   <label htmlFor="newsletter-website">Leave this field empty</label>
                   <input id="newsletter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
