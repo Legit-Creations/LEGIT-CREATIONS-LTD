@@ -125,7 +125,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <div className="grid grid-cols-[42px_1fr] font-mono text-[11px] leading-[2.1] sm:grid-cols-[52px_1fr] sm:text-xs">
                   <div className="select-none border-r border-white/10 px-3 py-5 text-right text-white/25 sm:px-4">{[1,2,3,4,5,6,7,8,9,10].map((n)=><div key={n}>{n}</div>)}</div>
                   <div className="overflow-hidden px-4 py-5 sm:px-6">
-                    <p><span className="text-[#8FB5FF]">workflow</span> <span className="text-white/65">:</span> <span className="text-[#D5E2FF]">"lead-intake"</span></p>
+                    <p><span className="text-[#8FB5FF]">workflow</span> <span className="text-white/65">:</span> <span className="text-[#D5E2FF]">&quot;lead-intake&quot;</span></p>
                     <p><span className="text-[#8FB5FF]">trigger</span><span className="text-white/65">:</span> <span className="text-[#D5E2FF]">new_form_submission</span></p>
                     <p><span className="text-[#8FB5FF]">steps</span><span className="text-white/65">:</span></p>
                     <p className="pl-5 text-white/70">- validate_contact</p>
@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     <p className="pl-5 text-white/70">- classify_request</p>
                     <p className="pl-5 text-white/70">- <span className="text-[#8FE0B2]">route_to_team</span></p>
                     <p><span className="text-[#8FB5FF]">review</span><span className="text-white/65">:</span> <span className="text-[#E5BD65]">human_if_needed</span></p>
-                    <p><span className="text-[#8FB5FF]">status</span><span className="text-white/65">:</span> <span className="text-[#8FE0B2]">"configured"</span></p>
+                    <p><span className="text-[#8FB5FF]">status</span><span className="text-white/65">:</span> <span className="text-[#8FE0B2]">&quot;configured&quot;</span></p>
                     <p className="mt-3 border-t border-white/10 pt-3 text-white/40"># A clearer route from input to action.</p>
                   </div>
                 </div>
