@@ -89,6 +89,116 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const safeJsonLd = JSON.stringify(serviceJsonLd).replace(/</g, "\\\\u003c");
 
+  if (service.slug === "intelligent-systems-automation") {
+    return (
+      <main className="min-h-screen overflow-hidden bg-white text-[#111318]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
+
+        <nav aria-label="Breadcrumb" className="mx-auto flex max-w-[1440px] items-center gap-2 px-5 py-5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#111318]/50 sm:px-10 lg:px-16">
+          <Link href="/services" className="transition-colors hover:text-[#244A91]">Services</Link>
+          <ChevronRight aria-hidden="true" className="h-3 w-3" />
+          <span aria-current="page" className="text-[#111318]">Intelligent Systems &amp; Automation</span>
+        </nav>
+
+        <section className="relative isolate overflow-hidden bg-[#0D1B3A] text-white">
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(70,117,205,0.28),transparent_42%),linear-gradient(135deg,transparent_45%,rgba(255,255,255,0.035)_45%,rgba(255,255,255,0.035)_46%,transparent_46%)]" />
+          <div aria-hidden="true" className="absolute -right-40 top-10 h-[34rem] w-[34rem] rounded-full border border-white/[0.08] sm:h-[48rem] sm:w-[48rem]" />
+          <div className="relative mx-auto grid min-h-[680px] max-w-[1440px] items-center gap-14 px-5 py-20 sm:px-10 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:px-16 lg:py-28">
+            <div className="max-w-3xl">
+              <p className="mb-8 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B9CCF2]"><span className="h-2 w-2 rounded-full bg-[#79A7F8]" />03 / Systems, intelligence &amp; integration</p>
+              <h1 className="font-brand text-[clamp(3.2rem,7.7vw,7.8rem)] leading-[0.94] tracking-[-0.075em]">Make your systems <span className="block text-[#8FB5FF]">work together.</span></h1>
+              <p className="mt-8 max-w-2xl text-lg leading-[1.75] text-white/75 sm:text-xl">{service.summary}</p>
+              <div className="mt-10 flex flex-wrap items-center gap-6">
+                <Link href={`${SERVICE_CONTACT.href}?service=${service.slug}`} className="group inline-flex min-h-14 items-center gap-4 rounded-md bg-[#8FB5FF] px-6 text-sm font-semibold text-[#0D1B3A] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Discuss an automation project <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+                <Link href="#systems-capabilities" className="text-sm font-semibold text-white/75 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white">Explore capabilities</Link>
+              </div>
+              <p className="mt-14 border-t border-white/15 pt-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/45">{BRAND.legalName}<span className="mx-2 text-[#8FB5FF]">/</span>Efficiency is the product.</p>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[610px]">
+              <div className="overflow-hidden rounded-lg border border-white/15 bg-[#101F41] shadow-[0_35px_100px_rgba(0,0,0,0.35)]">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-5">
+                  <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[#F07178]"/><span className="h-2.5 w-2.5 rounded-full bg-[#E5BD65]"/><span className="h-2.5 w-2.5 rounded-full bg-[#6FC69A]"/></div>
+                  <span className="font-mono text-[10px] text-white/45">workflow.config</span>
+                  <span className="rounded border border-[#6FC69A]/30 px-2 py-1 font-mono text-[9px] text-[#8FE0B2]">● READY</span>
+                </div>
+                <div className="grid grid-cols-[42px_1fr] font-mono text-[11px] leading-[2.1] sm:grid-cols-[52px_1fr] sm:text-xs">
+                  <div className="select-none border-r border-white/10 px-3 py-5 text-right text-white/25 sm:px-4">{[1,2,3,4,5,6,7,8,9,10].map((n)=><div key={n}>{n}</div>)}</div>
+                  <div className="overflow-hidden px-4 py-5 sm:px-6">
+                    <p><span className="text-[#8FB5FF]">workflow</span> <span className="text-white/65">:</span> <span className="text-[#D5E2FF]">"lead-intake"</span></p>
+                    <p><span className="text-[#8FB5FF]">trigger</span><span className="text-white/65">:</span> <span className="text-[#D5E2FF]">new_form_submission</span></p>
+                    <p><span className="text-[#8FB5FF]">steps</span><span className="text-white/65">:</span></p>
+                    <p className="pl-5 text-white/70">- validate_contact</p>
+                    <p className="pl-5 text-white/70">- enrich_record</p>
+                    <p className="pl-5 text-white/70">- classify_request</p>
+                    <p className="pl-5 text-white/70">- <span className="text-[#8FE0B2]">route_to_team</span></p>
+                    <p><span className="text-[#8FB5FF]">review</span><span className="text-white/65">:</span> <span className="text-[#E5BD65]">human_if_needed</span></p>
+                    <p><span className="text-[#8FB5FF]">status</span><span className="text-white/65">:</span> <span className="text-[#8FE0B2]">"configured"</span></p>
+                    <p className="mt-3 border-t border-white/10 pt-3 text-white/40"># A clearer route from input to action.</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-3 border-t border-white/10 bg-[#0A1630]">
+                  {[["01","TRIGGER"],["02","PROCESS"],["03","OUTCOME"]].map(([n,label])=><div key={n} className="border-r border-white/10 px-3 py-4 last:border-0 sm:px-5"><p className="font-mono text-[10px] text-[#8FB5FF]">{n}</p><p className="mt-1 text-[9px] font-semibold tracking-[0.12em] text-white/55">{label}</p></div>)}
+                </div>
+              </div>
+              <div className="absolute -bottom-6 -left-2 hidden rounded-md border border-[#D6E2F8] bg-white px-4 py-3 text-[#111318] shadow-xl sm:block sm:-left-7"><p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#244A91]/60">Designed for your operations</p><p className="mt-1 text-sm font-semibold">Less repetition. Better flow.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-b border-[#DCE2EC] bg-[#F6F8FB] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-24">
+            <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#315A9D]">01 / The operational gap</p><h2 className="mt-6 max-w-xl font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-6xl">Your tools should move work forward, not slow it down.</h2></div>
+            <div><p className="max-w-2xl text-lg leading-[1.75] text-[#111318]/65">When information is scattered and routine work depends on manual hand-offs, good teams lose time to avoidable friction. We look at the whole workflow before deciding what should connect, change or become automated.</p><div className="mt-10 divide-y divide-[#111318]/15 border-y border-[#111318]/15">{service.painPoints.map((point,index)=><div key={point} className="grid gap-3 py-5 sm:grid-cols-[56px_1fr]"><span className="font-mono text-xs text-[#315A9D]">0{index+1}</span><p className="max-w-2xl text-base leading-[1.7] text-[#111318]/75">{point}</p></div>)}</div></div>
+          </div>
+        </section>
+
+        <section id="systems-capabilities" className="bg-white px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end"><div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#315A9D]">02 / What we connect</p><h2 className="mt-6 max-w-2xl font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-6xl">Practical intelligence. Built around real work.</h2></div><p className="max-w-xl text-base leading-[1.8] text-[#111318]/60 sm:text-lg">Not automation for its own sake. We identify the right intervention, connect the tools involved and keep the workflow understandable for the people who rely on it.</p></div>
+            <div className="mt-14 divide-y divide-[#DCE2EC] border-y border-[#DCE2EC]">
+              {service.deliverables.map((item,index)=><article key={item.title} className="group grid gap-5 py-8 transition-colors hover:bg-[#F6F8FB] sm:grid-cols-[76px_0.85fr_1.15fr] sm:gap-8 sm:py-10"><p className="font-mono text-sm text-[#315A9D]">0{index+1}</p><div><h3 className="font-brand text-2xl leading-tight tracking-[-0.04em] sm:text-3xl">{item.title}</h3><p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#315A9D]/65">LGC capability</p></div><p className="max-w-2xl text-sm leading-[1.85] text-[#111318]/65 sm:text-base">{item.description}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#0D1B3A] px-5 py-20 text-white sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9ABAF4]">03 / The workflow</p><h2 className="mt-6 max-w-xl font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-6xl">A connected path from trigger to outcome.</h2><p className="mt-6 max-w-md text-base leading-[1.8] text-white/60">Every workflow is scoped around the systems, permissions and review points that matter to your business.</p></div>
+            <div className="relative">
+              <div aria-hidden="true" className="absolute bottom-10 left-[19px] top-10 w-px bg-[#8FB5FF]/35 sm:left-[23px]" />
+              <ol className="relative space-y-8">{service.processSteps.map((step,index)=><li key={step.title} className="grid grid-cols-[40px_1fr] gap-5 sm:grid-cols-[48px_1fr] sm:gap-7"><span className="z-10 grid h-10 w-10 place-items-center rounded-full border border-[#8FB5FF]/50 bg-[#0D1B3A] font-mono text-xs text-[#AFC8F6] sm:h-12 sm:w-12">0{index+1}</span><div className="border-b border-white/15 pb-8"><h3 className="font-brand text-2xl tracking-[-0.035em] sm:text-3xl">{step.title}</h3><p className="mt-3 max-w-2xl text-sm leading-[1.8] text-white/65 sm:text-base">{step.description}</p></div></li>)}</ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#F6F8FB] px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+            <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#315A9D]">04 / Built with care</p><h2 className="mt-6 max-w-md font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-5xl">Useful automation needs clear boundaries.</h2></div>
+            <div className="grid gap-px overflow-hidden border border-[#DCE2EC] bg-[#DCE2EC] sm:grid-cols-2">
+              {[["Human oversight","Keep people involved where judgement, approval or sensitive decisions matter."],["Access & permissions","Connect only the systems and data required for the agreed workflow."],["Exception handling","Plan what happens when information is missing, a service is unavailable or a task needs review."],["Documentation","Make the delivered process understandable, testable and easier to maintain."]].map(([title,description])=><article key={title} className="bg-white p-6 sm:p-8"><h3 className="font-brand text-xl tracking-[-0.03em]">{title}</h3><p className="mt-3 text-sm leading-[1.75] text-[#111318]/60">{description}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white px-5 py-20 sm:px-10 lg:px-16 lg:py-28">
+          <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+            <div><p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#315A9D]">05 / Common questions</p><h2 className="mt-6 max-w-lg font-brand text-4xl leading-[1.04] tracking-[-0.055em] sm:text-5xl">A few things worth knowing.</h2></div>
+            <div className="divide-y divide-[#DCE2EC] border-y border-[#DCE2EC]">{service.faqs.map((faq)=><details key={faq.question} className="group py-6"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-semibold marker:content-none sm:text-lg"><span>{faq.question}</span><span aria-hidden="true" className="font-mono text-xl font-normal text-[#315A9D] transition-transform group-open:rotate-45">+</span></summary><p className="max-w-3xl pt-4 pr-8 text-sm leading-[1.85] text-[#111318]/65 sm:text-base">{faq.answer}</p></details>)}</div>
+          </div>
+        </section>
+
+        <section className="bg-[#DCE7F8] px-5 py-24 sm:px-10 lg:px-16 lg:py-32">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#244A91]">{BRAND.legalName} / Intelligent Systems &amp; Automation</p>
+            <h2 className="mt-7 max-w-5xl font-brand text-[clamp(3rem,7.5vw,7.2rem)] leading-[0.94] tracking-[-0.07em]">Ready to make everyday work flow better?</h2>
+            <div className="mt-10 flex flex-wrap items-center gap-6"><Link href={`${SERVICE_CONTACT.href}?service=${service.slug}`} className="group inline-flex min-h-14 items-center gap-4 rounded-md bg-[#0D1B3A] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#244A91]">Plan your workflow <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link><a href={`mailto:${SERVICE_CONTACT.email}`} className="text-sm font-medium text-[#0D1B3A] underline decoration-[#0D1B3A]/30 underline-offset-4 hover:decoration-[#0D1B3A]">{SERVICE_CONTACT.email}</a></div>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   if (service.slug === "digital-product-engineering") {
     return (
       <>
