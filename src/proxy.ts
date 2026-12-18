@@ -11,16 +11,8 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(destination, 308);
   }
 
-  // Preserve the existing administrative route protection.
-  if (request.nextUrl.pathname.startsWith("/admin")) {
-    const authCookie = request.cookies.get("auth-token");
-
-    if (!authCookie) {
-      return NextResponse.redirect(new URL("/login", request.url));
-    }
-  }
-
-  // Preserve the security headers previously added by middleware.
+  // Newsletter administration validates its own signed session cookie
+  // in the server component. Do not apply the obsolete auth-token gate here.
   const response = NextResponse.next();
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "DENY");
