@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment } from "react";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   type Variants,
@@ -87,18 +86,6 @@ function ArrowUpRight() {
   );
 }
 
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
-      <path
-        d="m6 6 12 12M18 6 6 18"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -120,53 +107,7 @@ function ServiceDivider() {
 }
 
 export default function Services() {
-  const [expandedImage, setExpandedImage] = useState<Service | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (!expandedImage) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setExpandedImage(null);
-        return;
-      }
-
-      if (event.key !== "Tab") return;
-
-      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusable?.length) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      if (previousFocus?.isConnected) previousFocus.focus();
-    };
-  }, [expandedImage]);
 
   const motionProps = prefersReducedMotion
     ? {}
@@ -359,12 +300,7 @@ export default function Services() {
                     <span className="h-1.5 w-10 rounded-full bg-[#E6DDD3]" />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setExpandedImage(service)}
-                    aria-label={`Expand image: ${service.imageAlt}`}
-                    className="relative block h-full min-h-[230px] w-full cursor-zoom-in overflow-hidden rounded-[1.1rem] text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#D98A41]"
-                  >
+                  <div className="relative block h-full min-h-[230px] w-full overflow-hidden rounded-[1.1rem]">
                     <Image
                       src={service.image}
                       alt={service.imageAlt}
@@ -376,29 +312,7 @@ export default function Services() {
                       } transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none`}
                     />
 
-                    {/* Bottom Frosted Overlay Controls */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-[#1E130E]/55 via-[#1E130E]/15 to-transparent px-4 pb-3.5 pt-12">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#3B2E28]/55 px-3.5 py-1.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition-all duration-300 group-hover:bg-[#290F05]/80">
-                        <span>View image</span>
-                      </span>
-
-                      <span className="grid h-8 w-8 place-items-center rounded-full border border-white/35 bg-white/25 text-white shadow-sm backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          className="h-3.5 w-3.5"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7l-4-4m10 10 4 4M13 7l4-4M7 13l-4 4"
-                            stroke="currentColor"
-                            strokeWidth="1.4"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </button>
+                  </div>
                 </motion.div>
               </motion.article>
 
@@ -443,70 +357,6 @@ export default function Services() {
         </motion.div>
       </div>
 
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {expandedImage && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#160D09]/90 p-4 backdrop-blur-md sm:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-            onMouseDown={(event) => {
-              if (event.target === event.currentTarget) setExpandedImage(null);
-            }}
-            role="presentation"
-          >
-            <motion.div
-              ref={dialogRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label={`Expanded image: ${expandedImage.title}`}
-              className="relative flex max-h-[92svh] w-full max-w-[1180px] flex-col overflow-hidden rounded-2xl bg-[#F7F2EC] shadow-2xl"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.99 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E4DBD0] px-4 py-3 sm:px-6">
-                <div className="min-w-0">
-                  <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#A76536]">
-                    {expandedImage.eyebrow}
-                  </p>
-                  <p className="mt-1 truncate font-brand text-base font-bold text-[#290F05] sm:text-lg">
-                    {expandedImage.title}
-                  </p>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={() => setExpandedImage(null)}
-                  aria-label="Close expanded image"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EAE1D7] text-[#290F05] transition-colors hover:bg-[#DDD1C4] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#D98A41]"
-                >
-                  <CloseIcon />
-                </button>
-              </div>
-
-              <div className="relative min-h-0 flex-1 bg-[#EFE8DF]">
-                <Image
-                  src={expandedImage.image}
-                  alt={expandedImage.imageAlt}
-                  width={1800}
-                  height={1400}
-                  sizes="(max-width: 1180px) 100vw, 1180px"
-                  className="h-full max-h-[calc(92svh-100px)] w-full object-contain"
-                />
-              </div>
-
-              <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#E4DBD0] px-4 py-3 text-[10px] text-[#765D50] sm:px-6">
-                <span className="uppercase tracking-[0.12em]">Legit Creations Ltd.</span>
-                <span>Press Esc or tap outside to close</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
