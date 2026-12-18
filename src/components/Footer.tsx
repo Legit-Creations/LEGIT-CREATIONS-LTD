@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import styles from './FooterPage.module.css';
+import './FooterPage.module.css';
 
 export default function FooterPage() {
   const [consultationStatus, setConsultationStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -65,7 +65,7 @@ export default function FooterPage() {
   };
 
   return (
-    <div id="lgc" className={`${styles.page} lc-footer-page`}>
+    <div id="lgc" className="lc-footer-page">
       
 
       <section className="consultation-band" aria-label="Project Inquiry">
