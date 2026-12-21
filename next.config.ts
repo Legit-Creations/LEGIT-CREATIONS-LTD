@@ -86,6 +86,11 @@ const nextConfig: NextConfig = {
         hostname: "6a8vioqz79gk6zhf.public.blob.vercel-storage.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
     ],
   },
 };
