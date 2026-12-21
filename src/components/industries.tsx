@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import "./industries.module.css";
 
 import { useEffect, useRef, useState } from "react";
@@ -143,11 +144,11 @@ export default function Industries() {
           </div>
 
           <figure className="industry-panel industry-image hero-image" data-industry-reveal>
-            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85" alt="Contemporary retail product display" fetchPriority="high" />
+            <Image src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=85" alt="Contemporary retail product display" fill sizes="(max-width: 680px) 100vw, 50vw" priority />
             <figcaption>Commerce / Digital experiences</figcaption>
           </figure>
           <figure className="industry-panel industry-image support-image" data-industry-reveal>
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Contemporary architectural interior with natural materials" loading="lazy" />
+            <Image src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Contemporary architectural interior with natural materials" fill sizes="(max-width: 680px) 100vw, 50vw" />
             <figcaption>Business / Built environments</figcaption>
           </figure>
 
