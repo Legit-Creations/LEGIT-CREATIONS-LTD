@@ -29,11 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.6,
     },
-    {
-      url: new URL("/about", SITE_URL).toString(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
     ...SERVICES.map(({ slug }) => ({
       url: new URL(`/services/${slug}`, SITE_URL).toString(),
       changeFrequency: "daily" as const,

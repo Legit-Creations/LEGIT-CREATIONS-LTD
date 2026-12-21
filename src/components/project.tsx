@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import "./project.module.css";
 
 import { useEffect, useRef, useState } from "react";
@@ -170,11 +171,13 @@ export default function Project() {
       
 
       <div className="lgc-project-banner">
-        <img
+        <Image
           src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg"
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
-          fetchPriority="high"
-          decoding="async"
+          width={1920}
+          height={720}
+          sizes="100vw"
+          priority
         />
       </div>
 
@@ -205,17 +208,17 @@ export default function Project() {
           aria-label="Open Eagles' Market Consults homepage"
           onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.homepage); }}
         >
-          <img
+          <Image
             src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg"
             alt="Boutique shelves displaying curated handbags, wallets, and footwear"
             className="projectEmc__bg"
-            loading="lazy"
-            decoding="async"
+            fill
+            sizes="(max-width: 768px) 100vw, 80vw"
           />
           <div className="projectEmc__overlay" />
           <div className="projectEmc__center">
             <div className="projectEmc__badge">
-              <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png" alt="Eagles' Market Consults logo" loading="lazy" decoding="async" />
+              <Image src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8182.png" alt="Eagles' Market Consults logo" width={96} height={96} sizes="96px" />
             </div>
             <h3 className="projectEmc__title">Eagles’ Market Consults</h3>
           </div>
@@ -230,9 +233,9 @@ export default function Project() {
         <div className="lgc-category-flex">
           <a href={destinations.automobiles.url} className="lgc-category-card"
             aria-label="Automobiles" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.automobiles); }}>
-            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8187.jpeg"
+            <Image src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8187.jpeg"
               alt="Explore the automobiles catalog at Eagles Market Consults, including sedans and SUVs."
-              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+              className="lgc-category-card__bg" fill sizes="(max-width: 768px) 100vw, 33vw" />
             <div className="lgc-category-card__scrim" />
             <div className="lgc-category-card__content">
               <span className="lgc-category-card__label">Automobiles</span>
@@ -242,9 +245,9 @@ export default function Project() {
 
           <a href={destinations.home.url} className="lgc-category-card"
             aria-label="Home Products" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.home); }}>
-            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8186.jpeg"
+            <Image src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8186.jpeg"
               alt="Discover furniture, decor, appliances, and accessories at Eagles Market Consults."
-              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+              className="lgc-category-card__bg" fill sizes="(max-width: 768px) 100vw, 33vw" />
             <div className="lgc-category-card__scrim" />
             <div className="lgc-category-card__content">
               <span className="lgc-category-card__label">Home Products</span>
@@ -254,9 +257,9 @@ export default function Project() {
 
           <a href={destinations.realestate.url} className="lgc-category-card"
             aria-label="Real Estates" onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.realestate); }}>
-            <img src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8188.jpeg"
+            <Image src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8188.jpeg"
               alt="Explore property listings from Eagles Market Consults."
-              className="lgc-category-card__bg" loading="lazy" decoding="async" />
+              className="lgc-category-card__bg" fill sizes="(max-width: 768px) 100vw, 33vw" />
             <div className="lgc-category-card__scrim" />
             <div className="lgc-category-card__content">
               <span className="lgc-category-card__label">Real Estates</span>
