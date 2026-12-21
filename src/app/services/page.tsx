@@ -1,6 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { BRAND, SITE_URL, generatePageMetadata } from "@/config/branding";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { SERVICES, SERVICE_CONTACT } from "@/data/services";
+
+export const metadata: Metadata = {
+  ...generatePageMetadata(
+    "Services",
+    `Explore digital product engineering, commerce solutions, and intelligent systems and automation from ${BRAND.legalName}.`,
+    ["software development services Nigeria", "e-commerce solutions West Africa", "business automation"],
+  ),
+  alternates: { canonical: new URL("/services", SITE_URL).toString() },
+  openGraph: {
+    type: "website",
+    url: new URL("/services", SITE_URL).toString(),
+    title: `Services | ${BRAND.name}`,
+    description: `Digital product engineering, commerce solutions, and intelligent systems from ${BRAND.legalName}.`,
+  },
+};
 
 const serviceLayouts = [
   "lg:col-span-7 lg:min-h-[420px]",
