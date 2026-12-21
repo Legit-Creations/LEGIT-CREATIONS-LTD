@@ -171,11 +171,13 @@ export default function Project() {
       
 
       <div className="lgc-project-banner">
-        <img
+        <Image
           src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/project-banner.jpeg"
           alt="Hand holding a stylus over a drawing tablet next to a laptop"
-          fetchPriority="high"
-          decoding="async"
+          width={1920}
+          height={720}
+          sizes="100vw"
+          priority
         />
       </div>
 
@@ -206,12 +208,12 @@ export default function Project() {
           aria-label="Open Eagles' Market Consults homepage"
           onClick={(event) => { event.preventDefault(); setActiveDestination(destinations.homepage); }}
         >
-          <img
+          <Image
             src="https://6a8vioqz79gk6zhf.public.blob.vercel-storage.com/IMG_8183.jpeg"
             alt="Boutique shelves displaying curated handbags, wallets, and footwear"
             className="projectEmc__bg"
-            loading="lazy"
-            decoding="async"
+            fill
+            sizes="(max-width: 768px) 100vw, 80vw"
           />
           <div className="projectEmc__overlay" />
           <div className="projectEmc__center">
