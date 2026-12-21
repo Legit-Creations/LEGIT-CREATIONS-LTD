@@ -210,7 +210,7 @@ export default function FooterPage() {
                 <a className="footer-phone" href="tel:+2348152337246">
                   +234 (0) 815 233 7246
                 </a>
-                <a className="footer-email" href="mailto:legitcre@legitcreations.com.ng">
+                <a className="footer-email" href="mailto:operations@legitcreations.com.ng">
                   legitcre@legitcreations.com.ng
                 </a>
               </div>
