@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Alata, Arimo, Inter, Lato, Questrial } from "next/font/google";
 import "./globals.css";
-import ClientProtector from "@/components/ClientProtector";
 import {
   METADATA_TEMPLATES,
   generateOrganizationSchema,
@@ -137,9 +136,6 @@ export default function RootLayout({
       className={`${inter.variable} ${questrial.variable} ${arimo.variable} ${lato.variable} ${alata.variable} scroll-smooth`}
     >
       <body className="antialiased bg-obsidian text-bone selection:bg-gold/30">
-        {/* Client-side protection */}
-        <ClientProtector />
-
         {/* Application */}
         {children}
 
