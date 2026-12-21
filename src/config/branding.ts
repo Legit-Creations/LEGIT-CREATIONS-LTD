@@ -70,7 +70,7 @@ export const BRAND: BrandConfig = {
   logo: "/logo.jpeg",
   favicon: "/favicon.ico",
   ogImage: "/logo.jpeg",
-  email: "legitcre@legitcreations.com.ng",
+  email: "operations@legitcreations.com.ng",
 
   descriptions: {
     short:
