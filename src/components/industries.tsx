@@ -91,7 +91,7 @@ export default function Industries() {
   };
 
   return (
-    <section id="industries" className="lgc-industries" aria-label="Industries served by Legit Creations">
+    <section id="industries" className="lgc-industries border-0 border-t border-[#E7DED4]" aria-label="Industries served by Legit Creations">
       
       <div className="industry-shell">
         <div className="industry-grid">
