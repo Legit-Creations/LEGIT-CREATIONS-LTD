@@ -82,6 +82,34 @@ export default function FooterPage() {
             <p className="form-intro">
               Share what you’re building, and we’ll guide you to the best options.
             </p>
+            <form className="consultation-form" onSubmit={handleConsultationSubmit}>
+              <div className="field">
+                <label htmlFor="consultation-name">Full name</label>
+                <input id="consultation-name" name="name" type="text" autoComplete="name" maxLength={100} required placeholder="Your name" />
+              </div>
+              <div className="field">
+                <label htmlFor="consultation-email">Email address</label>
+                <input id="consultation-email" name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" />
+              </div>
+              <div className="field">
+                <label htmlFor="consultation-details">Tell us about your project</label>
+                <textarea id="consultation-details" name="details" minLength={10} maxLength={2000} rows={4} required placeholder="What would you like to build or improve?" />
+              </div>
+              <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label htmlFor="consultation-website">Leave this field empty</label>
+                <input id="consultation-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              <button className="submit-btn" type="submit" disabled={consultationStatus === 'submitting'}>
+                {consultationStatus === 'submitting' ? 'Sending...' : 'Send project enquiry'}
+              </button>
+              <p className="newsletter-status" role="status" aria-live="polite">
+                {consultationStatus === 'success'
+                  ? 'Thank you. Your enquiry has been sent to our team.'
+                  : consultationStatus === 'error'
+                    ? 'We could not send your enquiry. Please try again or email operations@legitcreations.com.ng.'
+                    : 'Your details will be sent securely to the LGC team.'}
+              </p>
+            </form>
           </div>
         </div>
       </section>
@@ -136,8 +164,8 @@ export default function FooterPage() {
             <nav aria-label="Footer Navigation">
               <ul className="footer-nav">
                 <li><Link href="/services">Services</Link></li>
-                <li><Link href="/projects">Projects</Link></li>
-                <li><Link href="/industries">Industries We Serve</Link></li>
+                <li><Link href="/#projects">Projects</Link></li>
+                <li><Link href="/#industries">Industries We Serve</Link></li>
                 <li><Link href="/contact">Contacts</Link></li>
                 <li><Link href="/terms">Terms and Conditions</Link></li>
                 <li><Link href="/privacy">Privacy Policy</Link></li>
