@@ -65,8 +65,6 @@ const services = [
   },
 ] as const;
 
-type Service = (typeof services)[number];
-
 function ArrowUpRight() {
   return (
     <svg
