@@ -65,7 +65,7 @@ export default function FooterPage() {
   };
 
   return (
-    <div id="lgc" className="lc-footer-page">
+    <div id="lgc" className="lc-footer-page border-0 border-t border-[#E7DED4]">
       
 
       <section className="consultation-band" aria-label="Project Inquiry">
