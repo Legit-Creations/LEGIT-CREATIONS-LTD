@@ -1,4 +1,4 @@
-
+ 
 # dependencies
 /node_modules
 /.pnp
@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# cloudflare workers
+.wrangler
+.dev.vars*
+!.dev.vars.example
