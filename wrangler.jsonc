@@ -17,6 +17,11 @@
       "service": "legit-creations-ltd"
     }
   ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
   "observability": {
     "enabled": true
   }
